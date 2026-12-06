@@ -16,48 +16,7 @@ const appChoices = [
 ];
 const initial = appChoices[isTad ? 1 : 0];
 
-const faqs = [
-	{
-		question: "Do I need internet on site?",
-		answer:
-			"You need an internet connection for cloud features and syncing. Some screens may remain visible briefly if your signal drops, but you should reconnect before relying on new information being saved.",
-	},
-	{
-		question: "Does this replace my accountant?",
-		answer:
-			"It replaces the shoebox, not the accountant. Come year-end, one tap can send a tidy monthly report with receipts, mileage, VAT, dividends and the rest, giving your accountant cleaner records to work from.",
-	},
-	{
-		question: "What if I need to switch phones or jack it in?",
-		answer:
-			"If you’re switching devices or leaving TGD Trades, check which records you can export from your account. Contact support if you need help exporting your records or cancelling your subscription.",
-	},
-	{
-		question: "Is my customer data safe?",
-		answer:
-			"We use technical and organisational safeguards designed to protect account and customer information, including encrypted connections and access controls. No online service can guarantee absolute security; see the Privacy Notice for more detail.",
-	},
-	{
-		question: "I am not great with tech. Will I get lost?",
-		answer:
-			"TGD Trades is designed to be straightforward on a phone, tablet or computer. The guided screens and AI Assistant can help with everyday tasks, but important information should always be checked before you rely on it.",
-	},
-	{
-		question: "Can it help with my business records?",
-		answer:
-			"It can help you organise jobs, receipts, mileage and reports for your records and accountant. It does not guarantee tax or Making Tax Digital compliance, so check your setup and submissions with HMRC guidance or a qualified accountant.",
-	},
-	{
-		question: "Can I bring my last few months' records in from another app?",
-		answer:
-			"Where an import tool is available in your account, you can bring in supported CSV records. Check the preview carefully before confirming an import, and contact us if your existing export uses a different format.",
-	},
-	{
-		question: "What happens if I lose my phone?",
-		answer:
-			"Your records are linked to your account rather than only to one phone. Use another supported device to sign in, change any credentials that may be exposed, and contact us promptly if you suspect unauthorised access.",
-	},
-];
+
 ---
 
 <!doctype html>
@@ -111,7 +70,7 @@ const faqs = [
 						</div>
 					</div>
 					<form id="tgd-form" action="/api/enquiry" method="post">
-						<label class="enquiry-trap" aria-hidden="true">Leave this blank<input name="Website" type="text" tabindex="-1" autocomplete="off" /></label>
+						<label class="enquiry-trap" aria-hidden="true">Leave this blank<input name="tgd_check" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore /></label>
 						<label class="full">
 							What's it about?
 							<select name="App" data-app-choice>
@@ -155,20 +114,7 @@ const faqs = [
 				</div>
 			</section>
 
-			<section class="faq-section" aria-labelledby="faq-title">
-				<p class="eyebrow">Questions and answers</p>
-				<h2 id="faq-title">What trades usually ask first</h2>
-				<div class="faq-list">
-					{
-						faqs.map((item) => (
-							<article>
-								<h3>{item.question}</h3>
-								<p>{item.answer}</p>
-							</article>
-						))
-					}
-				</div>
-			</section>
+			
 		</main>
 		<Footer />
 	</body>

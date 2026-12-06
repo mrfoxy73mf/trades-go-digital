@@ -13,8 +13,17 @@ export const prerender = false;
     <title>Trades Go Digital | TGD Trades &amp; TAD The Business</title>
     <meta
       name="description"
-      content="Explore TGD Trades and TAD The Business, compare their features and find support for TGD Trades."
+      content="Business apps for UK trades. TGD Trades is in invite-only beta with 10 founding places; TAD The Business, for growing teams, is coming soon."
     />
+    <!-- Icon, search and link-sharing details (the other pages get these from BaseHead) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://trades-go-digital.co.uk/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://trades-go-digital.co.uk/" />
+    <meta property="og:title" content="Trades Go Digital | TGD Trades &amp; TAD The Business" />
+    <meta property="og:description" content="Business apps for UK trades. TGD Trades is in invite-only beta with 10 founding places." />
+    <meta property="og:image" content="https://trades-go-digital.co.uk/images/trades-go-digital-logo-stripe.png" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="tgd-home-office">
     <Header />
@@ -24,18 +33,18 @@ export const prerender = false;
 <p class="eyebrow">Business software built around real work</p>
 <h1>Run the work.<br />Keep the business connected.</h1>
 <p class="hero-text">Manage jobs, customers, paperwork and day-to-day admin with TGD Trades or TAD The Business.</p>
-<div class="hero-actions"><a class="button button-primary" href="#platforms">Choose your platform</a><a class="button button-secondary" href="/pricing/">View TGD Trades pricing</a></div>
+<div class="hero-actions"><a class="button button-primary" href="#platforms">Choose your platform</a><a class="button button-secondary" href="/pricing/">View pricing</a></div>
 <ul class="hero-proof" aria-label="Our approach"><li>Designed for UK businesses</li><li>Clear product choices</li><li>Friendly UK support</li></ul>
 </div></div></section>
 <section id="explore" class="section products-section"><div class="container">
 <div id="platforms" class="products-heading"><p class="eyebrow">Business apps</p><h2>Choose the system that fits your business.</h2><p>Each platform has a clear purpose. Start with the one that matches how your business operates today.</p></div>
 <div class="product-grid platform-grid">
-<article class="product-card featured-product"><span class="product-tag">For sole traders and small trade businesses</span><h3>TGD Trades</h3><p>Manage customers, quotes, jobs, invoices, supplier orders and business records in one connected office.</p><a class="button button-primary" href="/tgd/">Explore TGD Trades</a></article>
-<article class="product-card"><span class="product-tag">For growing teams and multi-user operations</span><h3>TAD The Business</h3><p>Coordinate staff, jobs, customers, expenses, wages and supplier paperwork across the wider business.</p><a class="button button-primary" href="/tad-the-business/">Explore TAD The Business</a></article>
+<article class="product-card featured-product"><span class="product-tag">For sole traders and small trade businesses</span><h3>TGD Trades</h3><p class="product-status">Invite-only beta · 10 founding places</p><p>Manage customers, quotes, jobs, invoices, supplier orders and business records in one connected office.</p><a class="button button-primary" href="/tgd/">Explore TGD Trades</a></article>
+<article class="product-card"><span class="product-tag">For growing teams and multi-user operations</span><h3>TAD The Business</h3><p class="product-status">Coming soon</p><p>Coordinate staff, jobs, customers, expenses, wages and supplier paperwork across the wider business.</p><a class="button button-primary" href="/tad-the-business/">Explore TAD The Business</a></article>
 </div>
-<div class="support-strip"><div><h3>Support for TGD Trades</h3><p>Find help getting started, using the app or contacting the support team.</p></div><a class="button button-primary" href="/support-centre/">Visit the Support Centre</a></div>
+<div class="support-strip"><div><h3>Support</h3><p>Help with TGD Trades, and answers about TAD The Business before it launches.</p></div><a class="button button-primary" href="/support-centre/">Visit the Support Centre</a></div>
 </div></section>
-<section class="section solution-section"><div class="container story-copy"><p class="eyebrow">About Trades Go Digital</p><h2>Built from a real business need.</h2><p>Trades Go Digital began with a tradesperson who needed help organising jobs, customers, paperwork and enquiries. A few practical spreadsheets grew into software shaped around everyday work.</p><p>Today, that same approach runs through our business apps: help people spend less time on admin and more time on their business.</p><div class="magic-room"><h2>Let’s find your next step.</h2><p>See TGD Trades pricing or tell us what your business needs.</p><div class="hero-actions"><a class="button button-primary" href="/pricing/">View TGD Trades pricing</a><a class="button button-secondary" href="/contact/#tgd-enquiry">Talk to us</a></div><p class="terms-note">Read our <a href="/terms-and-conditions/">Terms &amp; Conditions</a> for the details of using our services.</p></div></div></section>
+<section class="section solution-section"><div class="container story-copy"><p class="eyebrow">About Trades Go Digital</p><h2>Built from a real business need.</h2><p>Trades Go Digital began with a tradesperson who needed help organising jobs, customers, paperwork and enquiries. A few practical spreadsheets grew into software shaped around everyday work.</p><p>Today, that same approach runs through our business apps: help people spend less time on admin and more time on their business.</p><div class="magic-room"><h2>Let’s find your next step.</h2><p>See our pricing or tell us what your business needs.</p><div class="hero-actions"><a class="button button-primary" href="/pricing/">View pricing</a><a class="button button-secondary" href="/contact/#tgd-enquiry">Talk to us</a></div><p class="terms-note">Read our <a href="/terms-and-conditions/">Terms &amp; Conditions</a> for the details of using our services.</p></div></div></section>
 </main>
     <Footer />
   </body>
@@ -468,6 +477,7 @@ body.tgd-home-office main h1,body.tgd-home-office main h2,body.tgd-home-office m
 body.tgd-home-office .hero-text,body.tgd-home-office .hero-proof,body.tgd-home-office .product-card p,body.tgd-home-office .products-heading>p:last-child{color:#334155}
 body.tgd-home-office .eyebrow,body.tgd-home-office .product-tag{color:#984000}
 body.tgd-home-office .hero-proof li::before{color:#984000}
+body.tgd-home-office .product-card p.product-status{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:#fff1e6;color:#9a3412;font-size:.78rem;font-weight:800}
 body.tgd-home-office main .section{padding:44px 0}
 body.tgd-home-office footer{background:transparent;border:0;padding:40px 16px;color:#d8e6f3}
 body.tgd-home-office footer .footer-main,body.tgd-home-office footer .footer-bottom{width:min(1180px,100%);background:rgba(7,17,31,.94);color:#c7d8e8}

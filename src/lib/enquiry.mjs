@@ -14,13 +14,17 @@ function respond(request, body, status = 200) {
 }
 
 export async function handleEnquiry(request, env, send = fetch) {
- const fail = (status, error = FAILURE) => respond(request, { sent: false, error }, status);
+ // Each failure is logged with a short reason (never the message or any key) so it shows in the Cloudflare logs.
+ const fail = (status, error = FAILURE, reason = error) => {
+  console.error(`Enquiry not sent (${status}): ${reason}`);
+  return respond(request, { sent: false, error }, status);
+ };
  const url = new URL(request.url);
- if (request.headers.get("Origin") !== url.origin) return fail(403);
+ if (request.headers.get("Origin") !== url.origin) return fail(403, FAILURE, "origin mismatch");
  const type = request.headers.get("Content-Type") || "";
- if (!type.startsWith("multipart/form-data") && !type.startsWith("application/x-www-form-urlencoded")) return fail(415);
+ if (!type.startsWith("multipart/form-data") && !type.startsWith("application/x-www-form-urlencoded")) return fail(415, FAILURE, `unsupported content type ${type.split(";")[0]}`);
  if (Number(request.headers.get("Content-Length")) > 16000) return fail(413, "Your message is too long. Please shorten it and try again.");
- if (!env.RESEND_API_KEY) return fail(503);
+ if (!env.RESEND_API_KEY) return fail(503, FAILURE, "RESEND_API_KEY is not set");
  try {
   if (env.TRAFFIC_MAP_RATE_LIMITER) {
    const key = `enquiry:${request.headers.get("CF-Connecting-IP") || "unknown"}`;
@@ -30,7 +34,7 @@ export async function handleEnquiry(request, env, send = fetch) {
   const raw = await request.text();
   if (raw.length > 16000) return fail(413, "Your message is too long. Please shorten it and try again.");
   const data = await new Request(url, { method: "POST", headers: { "Content-Type": type }, body: raw }).formData();
-  if (data.get("Website")) return fail(400);
+  if (data.get("tgd_check")) return fail(400, FAILURE, "spam trap field was filled in");
   const values = {};
   for (const [name, max] of Object.entries(fields)) {
    const value = data.get(name);
@@ -56,11 +60,14 @@ export async function handleEnquiry(request, env, send = fetch) {
    }),
    signal: AbortSignal.timeout(15000),
   });
-  if (!response.ok) return fail(502);
+  if (!response.ok) {
+   const detail = await response.json().catch(() => null);
+   return fail(502, FAILURE, `Resend rejected the email: ${response.status} ${detail?.name || ""} ${detail?.message || ""}`.trim());
+  }
   const result = await response.json().catch(() => null);
-  if (!result?.id) return fail(502);
+  if (!result?.id) return fail(502, FAILURE, "Resend reply had no email id");
   return respond(request, { sent: true });
- } catch {
-  return fail(502);
+ } catch (error) {
+  return fail(502, FAILURE, `sending failed: ${error?.name || ""} ${error?.message || error}`);
  }
 }
