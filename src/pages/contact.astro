@@ -57,16 +57,16 @@ const faqs = [
 	<head>
 		<BaseHead
 			title={`Contact | ${SITE_TITLE}`}
-			description="Contact Trades Go Digital about TGD Trades, the business operating system for UK trade businesses."
+			description="Apply for one of 10 founding places in the TGD Trades invite-only beta, or contact Trades Go Digital with a question."
 		/>
 	</head>
 	<body>
 		<Header />
 		<main>
 			<section class="contact-hero">
-				<p class="eyebrow">Contact &amp; Show Interest</p>
-				<h1>Show your interest in TGD Trades.</h1>
-				<p>Tell us about your trade business and we will contact you with launch information.</p>
+				<p class="eyebrow">Invite-only beta · 10 founding places</p>
+				<h1>Apply for a TGD Trades beta place.</h1>
+				<p>We're opening TGD Trades to a small founding group of 10 trade businesses. Tell us about your business below. If you're selected, we'll send you a personal invite code to create your account. Got a question instead? Use the same form or email us.</p>
 				<a class="email-card" href={`mailto:${CONTACT_EMAIL}`}>
 					<span>Email Trades Go Digital</span>
 					<strong>{CONTACT_EMAIL}</strong>
@@ -88,8 +88,8 @@ const faqs = [
 							</svg>
 						</div>
 						<div>
-							<p class="message-lead">Interested in TGD Trades?</p>
-							<p class="message-sub">Tell us what you would want TGD Trades to help with.</p>
+							<p class="message-lead">Apply for a beta place</p>
+							<p class="message-sub">Tell us about your trade and what you'd want TGD Trades to help with.</p>
 						</div>
 					</div>
 					<form id="tgd-form" action="/api/enquiry" method="post">
@@ -114,18 +114,18 @@ const faqs = [
 							Message
 							<textarea
 								name="Message" maxlength="4000"
-								placeholder="Tell us what you want to know about TGD Trades."
+								placeholder="How many people work in your business, and what takes up most of your admin time?"
 								required
 							></textarea>
 						</label>
 						<button type="submit" disabled={!enquiryReady}>
-							<span>Send message</span>
+							<span>Send application</span>
 							<span aria-hidden="true">-&gt;</span>
 						</button>
 						<p class="form-note">
 							{enquiryReady ? "Your message is sent directly to" : "Online enquiries are temporarily unavailable. Please email"} <strong>{CONTACT_EMAIL}</strong>.
 						</p>
-					<p id="enquiry-status" class="form-note" role="status" aria-live="polite">{enquirySent ? "Thank you — your message has been sent. We will reply using the details you provided." : ""}</p>
+					<p id="enquiry-status" class="form-note" role="status" aria-live="polite">{enquirySent ? "Thank you — your application has been sent. We'll reply using the details you provided, and if you're selected we'll send your personal invite code." : ""}</p>
 					</form>
 					<p class="safe-note">We will use your details to respond to your enquiry and handle them as described in our <a href="/terms-and-conditions#privacy-notice">Privacy Notice</a>.</p>
 				</div>

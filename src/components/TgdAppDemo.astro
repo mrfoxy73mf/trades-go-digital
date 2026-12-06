@@ -1,0 +1,845 @@
+---
+// Interactive TGD Trades demo for the public website.
+// Everything here is made-up sample data for a fictional business. It never talks to the real app.
+---
+
+<div class="tgd-demo" data-tgd-demo>
+	<div class="tgd-demo-chrome" aria-hidden="true">
+		<span class="dot"></span><span class="dot"></span><span class="dot"></span>
+		<span class="url">app.trades-go-digital.co.uk</span>
+		<span class="badge">Demo · sample data</span>
+	</div>
+
+	<div class="tgd-demo-app" inert>
+		<aside class="tgd-demo-side" aria-label="Demo app menu">
+			<div class="brand"><img src="/images/trades-go-digital-logo-stripe.png" alt="" /><small>Hughes Plumbing &amp; Heating</small></div>
+			<p class="group">Overview</p>
+			<button type="button" class="nav overview is-active" data-go="dashboard" aria-pressed="true">Dashboard</button>
+			<p class="group">AI</p>
+			<button type="button" class="nav ai" data-go="assistant" aria-pressed="false">AI Assistant</button>
+			<p class="group">Workflow</p>
+			<button type="button" class="nav work" data-go="calendar" aria-pressed="false">Work Calendar</button>
+			<button type="button" class="nav work" data-go="jobs" aria-pressed="false">Jobs</button>
+			<button type="button" class="nav work" data-go="quotes" aria-pressed="false">Quotes</button>
+			<p class="group">Resources</p>
+			<button type="button" class="nav res" data-go="stock" aria-pressed="false">Van Stock</button>
+			<button type="button" class="nav res" data-go="office" aria-pressed="false">Business Office</button>
+			<p class="group">Help</p>
+			<button type="button" class="nav help" data-go="support" aria-pressed="false">Help &amp; Support</button>
+		</aside>
+
+		<div class="tgd-demo-main">
+			<header class="tgd-demo-top">
+				<h3 data-demo-title>Dashboard</h3>
+				<span class="hint">Click around: nothing here is saved</span>
+				<button type="button" class="help-btn" data-help-open aria-expanded="false"><span aria-hidden="true">?</span> Help &amp; Guide</button>
+			</header>
+
+			<!-- DASHBOARD -->
+			<section class="screen is-active" data-screen="dashboard" aria-label="Dashboard">
+				<div class="sysbar"><span><i></i>// SYSTEM ONLINE · <b data-today-short></b></span><span>4 JOBS · £3,860.00 OUTSTANDING</span></div>
+				<button type="button" class="parts" data-go="stock"><span class="ico">📦</span><span><b>2 parts orders ready to review</b><small>Screwfix · City Plumbing. Review the list and send to your supplier.</small></span><span class="chev">›</span></button>
+				<div class="today">
+					<div class="today-head"><span><small>Good morning</small><b data-today-long></b> · 2 jobs booked</span><span class="val"><small>Value today</small><b>£3,575.00</b></span></div>
+					<button type="button" class="today-job" data-go="jobs"><span><b>Mrs A. Patel</b> <em class="chip private">Private</em> Bathroom refit · day 2 of 3</span><span class="amt">£3,480.00</span></button>
+					<button type="button" class="today-job" data-go="jobs"><span><b>Mr D. Clarke</b> <em class="chip private">Private</em> Annual boiler service</span><span class="amt">£95.00</span></button>
+				</div>
+				<button type="button" class="speak" data-go="assistant"><span class="mic">🎙</span><span><b>Tap to Speak</b><small>Log a job, check income, or ask anything. Hands free.</small></span></button>
+				<div class="tiles">
+					<div class="tile t-orange"><small>Month to date</small><b>£6,240.00</b><span>Payments received</span></div>
+					<div class="tile t-blue"><small>You keep</small><b>£5,910.00</b><span>After agency fees</span></div>
+					<div class="tile t-green"><small>Profit</small><b>£4,385.20</b><span>Keep − Expenses</span></div>
+					<div class="tile t-amber"><small>Outstanding</small><b>£3,860.00</b><span>Money owed</span></div>
+					<div class="tile t-green"><small>Receipts missing</small><b>1</b><span>Snap it to file it</span></div>
+					<div class="tile t-green"><small>Unsent invoices</small><b>0</b><span>All invoices delivered</span></div>
+				</div>
+				<div class="chart">
+					<p><b>Monthly income</b><small>Last 6 months</small></p>
+					<div class="bars" data-bars></div>
+				</div>
+			</section>
+
+			<!-- AI ASSISTANT -->
+			<section class="screen" data-screen="assistant" aria-label="AI Assistant">
+				<div class="ai-box">
+					<p class="ai-sub">Ask trade questions, get business summaries, or tell me to prepare quotes. <b>Try asking:</b></p>
+					<div class="chips" data-ai-chips>
+						<button type="button" data-ask="income">What's my income this month?</button>
+						<button type="button" data-ask="chase">Write a polite chase email for an overdue invoice</button>
+						<button type="button" data-ask="pipe">What size copper pipe for a central heating circuit?</button>
+						<button type="button" data-ask="quote">Prepare a new quote</button>
+					</div>
+					<div class="chat" data-chat><div class="msg bot">Hi Dave, how can I help with TGD Trades today?</div></div>
+					<div class="ai-input"><span>🎙</span><span class="fake-input">Ask anything or tap the mic</span><span class="send">➤</span></div>
+				</div>
+			</section>
+
+			<!-- WORK CALENDAR -->
+			<section class="screen" data-screen="calendar" aria-label="Work Calendar">
+				<div class="cal-head"><b data-cal-month></b><span class="btn-orange">+ Schedule new job</span></div>
+				<div class="cal" data-cal></div>
+				<p class="note">Each job keeps its own colour across every booked day.</p>
+			</section>
+
+			<!-- JOBS -->
+			<section class="screen" data-screen="jobs" aria-label="Jobs">
+				<div class="jobs" data-jobs></div>
+			</section>
+
+			<!-- QUOTES -->
+			<section class="screen" data-screen="quotes" aria-label="Quotes">
+				<div class="quote">
+					<div class="q-build">
+						<p class="panel-title">Build Quote</p>
+						<label>Client name<input data-q-client value="Mrs A. Patel" maxlength="40" /></label>
+						<p class="lbl">Items from your van stock &amp; materials</p>
+						<div data-q-items></div>
+						<label>Labour (£)<input data-q-labour type="number" min="0" step="10" value="1450" /></label>
+						<button type="button" class="btn-orange wide" data-q-send>Send quote to customer</button>
+					</div>
+					<div class="q-preview">
+						<p class="panel-title">Live Preview</p>
+						<div class="paper">
+							<div class="paper-head"><span><b>Hughes Plumbing &amp; Heating</b><small>VAT GB 123 4567 89</small></span><span class="doc">QUOTE<small data-today-short></small></span></div>
+							<p class="to">To: <b data-q-to></b></p>
+							<table><thead><tr><th>Description</th><th>Qty</th><th>Amount</th></tr></thead><tbody data-q-lines></tbody></table>
+							<div class="totals"><span>Subtotal<b data-q-sub></b></span><span>VAT (20%)<b data-q-vat></b></span><span class="grand">Total<b data-q-total></b></span></div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- VAN STOCK -->
+			<section class="screen" data-screen="stock" aria-label="Van Stock">
+				<div class="stock-bar"><span><b>Auto Parts Ordering is on.</b> Low items are added to a draft order for you to review.</span><button type="button" class="btn-orange" data-draft>Review draft order</button></div>
+				<table class="stock"><thead><tr><th>Item</th><th>Supplier</th><th>In van</th><th>Price</th><th></th></tr></thead><tbody data-stock></tbody></table>
+			</section>
+
+			<!-- BUSINESS OFFICE -->
+			<section class="screen" data-screen="office" aria-label="Business Office">
+				<div class="o-boxes">
+					<div class="obox warn"><small>£ Outstanding</small><b>£3,860.00</b><span>From unpaid invoices</span></div>
+					<div class="obox"><small>Mailroom attention</small><b>0</b><span>Mailroom is clear</span></div>
+					<div class="obox warn"><small>Receipts missing</small><b>1</b><span>Snap it to file it</span></div>
+					<div class="obox"><small>Unsent invoices</small><b>0</b><span>All invoices delivered</span></div>
+				</div>
+				<label class="o-search"><span aria-hidden="true">🔍</span><input type="search" placeholder="Search all documents…" aria-label="Search all documents" data-o-search /></label>
+				<div class="o-results" data-o-results hidden></div>
+				<div class="folders" data-folders></div>
+			</section>
+
+			<!-- HELP & SUPPORT -->
+			<section class="screen" data-screen="support" aria-label="Help &amp; Support">
+				<div class="support">
+					<nav class="sup-nav" aria-label="Help and support pages">
+						<button type="button" class="is-active" data-sup="welcome">Welcome</button>
+						<button type="button" data-sup="videos">Video Help</button>
+						<button type="button" data-sup="setup">Set up my company</button>
+						<button type="button" data-sup="news">Monthly News</button>
+						<button type="button" data-sup="contact">Support</button>
+						<button type="button" data-sup="feedback">Feedback</button>
+						<button type="button" data-sup="refer">Refer a friend</button>
+					</nav>
+					<div class="sup-body">
+						<div class="sup-page is-active" data-sup-page="welcome">
+							<h4>Welcome to TGD Trades!</h4>
+							<p>We're pleased to have you with us. TGD Trades brings your jobs, paperwork and business records together, giving you more time to focus on your trade.</p>
+							<p>Take a look around at your own pace. This menu has your company setup, monthly news and everything you need to get help or share feedback.</p>
+							<div class="sup-card"><b>Write your own quotation terms</b><p>Save your own terms as a business default for every quote, or change them for a single job. Your customer agrees to them before accepting a quote.</p><button type="button" class="btn-orange" data-toast-msg="Demo only. In TGD Trades this opens your quotation terms.">Set up quotation terms</button></div>
+						</div>
+						<div class="sup-page" data-sup-page="videos">
+							<h4>Video Help</h4>
+							<p>Short walk-throughs for each part of the app.</p>
+							<div class="vids" data-vids></div>
+						</div>
+						<div class="sup-page" data-sup-page="setup">
+							<h4>Set up my company</h4>
+							<p>Tick off each step. Most trades are set up in about 20 minutes.</p>
+							<div class="progress"><i data-setup-bar></i></div>
+							<p class="progress-txt" data-setup-txt></p>
+							<div data-setup></div>
+						</div>
+						<div class="sup-page" data-sup-page="news">
+							<h4>Monthly News</h4>
+							<div data-news></div>
+						</div>
+						<div class="sup-page" data-sup-page="contact">
+							<h4>Support</h4>
+							<p>Stuck on something? Most answers are below. If not, send us a message and a real person will reply.</p>
+							<p class="lbl">How do I…</p>
+							<div class="faq" data-sup-faq></div>
+							<p class="lbl">Message the support team</p>
+							<div class="sup-form">
+								<select aria-label="What do you need help with?"><option>Quotes &amp; invoices</option><option>Jobs &amp; calendar</option><option>Business Office</option><option>My subscription</option><option>Something else</option></select>
+								<textarea rows="3" aria-label="Your message" placeholder="Tell us what you need help with…"></textarea>
+								<button type="button" class="btn-orange" data-toast-msg="Demo only. In TGD Trades this goes straight to our support team, and you'll get a reply by email.">Send message</button>
+							</div>
+							<p class="note">Or email <b>hello@trades-go-digital.co.uk</b></p>
+						</div>
+						<div class="sup-page" data-sup-page="feedback">
+							<h4>Feedback</h4>
+							<p>Tell us what's working and what isn't. Beta feedback shapes what we build next.</p>
+							<div class="stars" role="group" aria-label="Rate TGD Trades" data-stars>
+								<button type="button" data-star="1" aria-label="1 star">★</button><button type="button" data-star="2" aria-label="2 stars">★</button><button type="button" data-star="3" aria-label="3 stars">★</button><button type="button" data-star="4" aria-label="4 stars">★</button><button type="button" data-star="5" aria-label="5 stars">★</button>
+							</div>
+							<div class="sup-form">
+								<textarea rows="4" aria-label="Your feedback" placeholder="What would make TGD Trades better for you?"></textarea>
+								<button type="button" class="btn-orange" data-toast-msg="Thanks! Demo only, so nothing was sent. In the app your feedback goes straight to the TGD team.">Send feedback</button>
+							</div>
+						</div>
+						<div class="sup-page" data-sup-page="refer">
+							<h4>Refer a friend</h4>
+							<p>Know another trade who's drowning in paperwork? Share your code and they'll get a head start.</p>
+							<div class="refer"><span>Your referral code</span><b>HUGHES-TGD</b><button type="button" class="btn-orange" data-toast-msg="Demo only. In the app this copies your personal referral link.">Copy link</button></div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<!-- Help & Guide side panel (one guide per screen, like the real app) -->
+		<aside class="help-drawer" aria-label="Help and guide" data-help hidden>
+			<div class="help-head"><span><small>Help &amp; Guide</small><b data-help-title></b></span><button type="button" class="help-x" data-help-close aria-label="Close help">✕</button></div>
+			<button type="button" class="help-hub" data-go="support">Welcome, Support &amp; Feedback</button>
+			<div class="help-tabs" role="tablist" aria-label="Help options">
+				<button type="button" role="tab" aria-selected="true" data-help-tab="guide">Guide</button>
+				<button type="button" role="tab" aria-selected="false" data-help-tab="ai">Ask AI</button>
+			</div>
+			<div class="help-pane" data-help-pane="guide">
+				<p data-help-desc></p>
+				<div class="help-new"><small>What's new</small><ul data-help-new></ul></div>
+				<p class="lbl">How do I…</p>
+				<div class="faq" data-help-faq></div>
+				<p class="note">Missing something? Tell us via <button type="button" class="link" data-go="support">Help &amp; Support</button>.</p>
+			</div>
+			<div class="help-pane" data-help-pane="ai" hidden>
+				<p>Ask the AI anything about this page, in plain English. It knows how every part of TGD Trades works.</p>
+				<button type="button" class="btn-orange" data-go="assistant">Open the AI Assistant</button>
+			</div>
+		</aside>
+	</div>
+
+	<div class="tgd-demo-start" data-start>
+		<button type="button" data-open><span aria-hidden="true">▶</span> Open the demo app</button>
+		<p>Explore the dashboard, quotes, calendar, van stock, Business Office, Help &amp; Support and the AI Assistant. Sample data, no sign-up.</p>
+	</div>
+	<div class="tgd-demo-toast" role="status" aria-live="polite" data-toast></div>
+</div>
+
+<script>
+	const root = document.querySelector<HTMLElement>("[data-tgd-demo]");
+	if (root) {
+		const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+		const $$ = <T extends Element = HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
+		const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
+		const today = new Date();
+		const dayOff = (n: number) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + n);
+		const fmtShort = (d: Date) => d.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short" }).toUpperCase();
+		$$("[data-today-short]").forEach((el) => (el.textContent = fmtShort(today)));
+		$("[data-today-long]").textContent = today.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" });
+
+		// Toast
+		let toastTimer = 0;
+		const toast = (msg: string) => {
+			const t = $("[data-toast]");
+			t.textContent = msg;
+			t.classList.add("show");
+			clearTimeout(toastTimer);
+			toastTimer = window.setTimeout(() => t.classList.remove("show"), 3600);
+		};
+
+		// Open the demo
+		const app = $(".tgd-demo-app");
+		$("[data-open]").addEventListener("click", () => {
+			root.classList.add("is-open");
+			app.removeAttribute("inert");
+			$<HTMLButtonElement>(".nav.is-active").focus({ preventScroll: true });
+		});
+
+		// Navigation
+		const titles: Record<string, string> = { dashboard: "Dashboard", assistant: "AI Assistant", calendar: "Work Calendar", jobs: "Jobs", quotes: "Quotes", stock: "Van Stock", office: "Business Office", support: "Help & Support" };
+		let current = "dashboard";
+		const go = (name: string) => {
+			current = name;
+			renderHelp();
+			$$("[data-screen]").forEach((s) => s.classList.toggle("is-active", s.dataset.screen === name));
+			$$(".nav").forEach((b) => {
+				const on = b.dataset.go === name;
+				b.classList.toggle("is-active", on);
+				b.setAttribute("aria-pressed", String(on));
+				// On phones the menu is a sideways-scrolling row: bring the chosen tab into view
+				const side = b.parentElement!;
+				if (on && side.scrollWidth > side.clientWidth) side.scrollTo({ left: b.offsetLeft - 10, behavior: "smooth" });
+			});
+			$("[data-demo-title]").textContent = titles[name];
+			$(".tgd-demo-main").scrollTop = 0;
+		};
+		root.addEventListener("click", (e) => {
+			if (!root.classList.contains("is-open")) return;
+			const el = e.target as HTMLElement;
+			const target = el.closest<HTMLElement>("[data-go]");
+			if (target) {
+				if (target.closest("[data-help]")) setHelp(false);
+				go(target.dataset.go!);
+			}
+			const msg = el.closest<HTMLElement>("[data-toast-msg]");
+			if (msg) toast(msg.dataset.toastMsg!);
+		});
+
+		// FAQ list markup shared by the Help & Guide panel and the Support page
+		const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+		const faqHtml = (list: [string, string][]) => list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+
+		// Help & Guide side panel
+		const guides: Record<string, { desc: string; news: string[]; faq: [string, string][] }> = {
+			dashboard: {
+				desc: "Your day at a glance: today's jobs, money in, money owed and anything that needs your attention.",
+				news: ["Parts orders ready to review now show at the top", "Tap to Speak works from the dashboard"],
+				faq: [
+					["What do the tiles show?", "Money received this month, what you keep after agency fees, profit after expenses, money still owed, missing receipts and unsent invoices."],
+					["Can I talk to it instead of typing?", "Yes. Tap to Speak lets you log a job, check income or ask a question hands free."],
+				],
+			},
+			assistant: {
+				desc: "An assistant that knows your business. Ask about income, get emails written, check trade questions or start a quote.",
+				news: ["Can now prepare a quote from a voice note"],
+				faq: [
+					["Can it see my figures?", "Yes, your own jobs, invoices and payments, so it can answer questions like \"what am I owed?\". It never sees other businesses' data."],
+					["Does it send anything by itself?", "No. It drafts, you check and send."],
+				],
+			},
+			calendar: {
+				desc: "Every booked job on one calendar. Multi-day jobs keep the same colour on each day.",
+				news: ["Customers can pick a start date when they accept a quote"],
+				faq: [
+					["How do I book a job?", "Use + Schedule new job, or accept a quote and pick the days."],
+					["Can a job run over several days?", "Yes. Book the days it needs and it shows on each one in the same colour."],
+				],
+			},
+			jobs: {
+				desc: "Every job from quote to paid, with its status, value and paperwork in one place.",
+				news: ["Agency fee splits are applied automatically"],
+				faq: [
+					["What do the status colours mean?", "Quote accepted, booked, in progress, invoiced and paid. Each job moves along as you work."],
+					["Where do the documents go?", "Quotes, job sheets and invoices are filed in the Business Office under the job."],
+				],
+			},
+			quotes: {
+				desc: "Build a quote from your van stock and labour, see it as your customer will, and send it.",
+				news: ["Write your own quotation terms", "Customers can accept online"],
+				faq: [
+					["Can the customer accept online?", "Yes. They get a link, read your terms, accept the quote and choose a date."],
+					["Is VAT added for me?", "If you're VAT registered, VAT is worked out on every line."],
+				],
+			},
+			stock: {
+				desc: "What's in your van, what it costs and what's running low.",
+				news: ["Auto Parts Ordering builds a draft order when items run low"],
+				faq: [
+					["Does it order parts by itself?", "No. It builds a draft order. You review it and send it to your supplier."],
+					["Can I use more than one supplier?", "Yes. Each item remembers its supplier, and orders are split by supplier."],
+				],
+			},
+			office: {
+				desc: "Your central filing cabinet. Quotes, invoices, certificates, receipts and other paperwork are organised by job, category and tax year.",
+				news: ["PIN-protected unlock with idle-timeout", "Financial group: tax year archives, payslips and vouchers under one folder"],
+				faq: [
+					["What's the PIN for?", "The Business Office holds your most private paperwork, so it unlocks with your PIN and locks itself again when it's left idle."],
+					["What do the four boxes show?", "Money still owed on unpaid invoices, post in the mailroom that needs you, receipts you haven't scanned and invoices you haven't sent."],
+					["How does the search work?", "Type a name, address, job or document type and it searches every folder at once."],
+					["How does auto-filing work?", "When you send a quote or invoice, finish a certificate or snap a receipt, it's filed in the right folder for you."],
+					["What's the Recycle Bin?", "Deleted records and documents wait here for 30 days, so you can restore them, then they're removed for good."],
+				],
+			},
+			support: {
+				desc: "Updates, video guides, company setup, support and feedback in one place.",
+				news: ["Monthly News now lives here"],
+				faq: [["How do I contact support?", "Open Support, pick a topic and send a message. A real person replies by email."]],
+			},
+		};
+		const drawer = $("[data-help]");
+		const helpBtn = $("[data-help-open]");
+		const renderHelp = () => {
+			const g = guides[current];
+			$("[data-help-title]").textContent = titles[current];
+			$("[data-help-desc]").textContent = g.desc;
+			$("[data-help-new]").innerHTML = g.news.map((n) => `<li>${esc(n)}</li>`).join("");
+			$("[data-help-faq]").innerHTML = faqHtml(g.faq);
+		};
+		const setHelp = (open: boolean) => {
+			drawer.hidden = !open;
+			helpBtn.setAttribute("aria-expanded", String(open));
+			if (open) $<HTMLButtonElement>("[data-help-close]").focus({ preventScroll: true });
+		};
+		helpBtn.addEventListener("click", () => setHelp(drawer.hidden));
+		$("[data-help-close]").addEventListener("click", () => {
+			setHelp(false);
+			helpBtn.focus({ preventScroll: true });
+		});
+		$$<HTMLButtonElement>("[data-help-tab]").forEach((tab) =>
+			tab.addEventListener("click", () => {
+				$$("[data-help-tab]").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+				$$("[data-help-pane]").forEach((p) => (p.hidden = p.dataset.helpPane !== tab.dataset.helpTab));
+			}),
+		);
+		renderHelp();
+
+		// Business Office
+		const taxYear = (offset: number) => {
+			const y = today.getFullYear() - (today.getMonth() < 3 || (today.getMonth() === 3 && today.getDate() < 6) ? 1 : 0) + offset;
+			return `${y}/${String(y + 1).slice(2)}`;
+		};
+		const folders = [
+			{ name: "Jobs", desc: "Quotes · Invoices · Job sheets · Paid records", color: "#f97316", badge: "5", docs: ["Quote Q-2041 · Mrs A. Patel · Bathroom refit", "Job sheet · Mr D. Clarke · Boiler service", "Invoice INV-1042 · Riverside Lettings", "Paid · INV-1039 · Mr & Mrs Jones"] },
+			{ name: "Employees", desc: "Open the Employees register: add or edit staff & subbies", color: "#38bdf8", badge: "Open", docs: ["Dave Hughes · Owner", "Liam Carter · Apprentice", "Sam Price · Subcontractor (CIS)"] },
+			{ name: "Certificates", desc: "Gas Safe · Electrical · CP12 · EICR · EIC · MEIWC", color: "#a855f7", badge: "", docs: ["CP12 Gas Safety Record · 14 Elm Road", "Boiler service record · Mr D. Clarke", "Benchmark commissioning · Ms R. Ahmed"] },
+			{ name: "Vehicle Documents", desc: "MOT · V5 logbook · Service records · Vehicle insurance", color: "#14b8a6", badge: "", docs: ["MOT certificate · Ford Transit Custom", "V5C logbook · Ford Transit Custom", "Van insurance policy"] },
+			{ name: "Business Insurance", desc: "Public liability · Employer's liability · Tools cover", color: "#ef4444", badge: "", docs: ["Public liability · £2m cover", "Employer's liability certificate", "Tools in transit cover"] },
+			{ name: "Clients", desc: "Open the Clients register: add or edit customer records", color: "#22c55e", badge: "Open", docs: ["Mrs A. Patel · 3 jobs", "Riverside Lettings · agency · 12 jobs", "Mr D. Clarke · 2 jobs"] },
+			{ name: "Financial", desc: "Invoices · Wages · Expenses · Accountant · Tax · Dividends · Archives", color: "#eab308", badge: "Group", docs: [`Tax year ${taxYear(-1)} archive`, "Payslips · Liam Carter", "Expenses · fuel receipts", `Accountant pack · ${taxYear(0)}`] },
+			{ name: "Recycle Bin", desc: "Deleted records and documents, auto-purged after 30 days", color: "#64748b", badge: "", docs: ["Old quote Q-1988 · purged in 27 days"] },
+		];
+		const docBtn = (d: string, folder: string) => `<button type="button" class="o-doc" data-toast-msg="Demo only. In TGD Trades this opens the document so you can view, share or download it."><span>📄</span><span>${esc(d)}<small>${esc(folder)}</small></span></button>`;
+		$("[data-folders]").innerHTML = folders
+			.map(
+				(f) => `<details class="folder" style="--c:${f.color}"><summary><span class="f-ico">📁</span><span><b>${esc(f.name)}</b>${f.badge ? `<em>${esc(f.badge)}</em>` : ""}<small>${esc(f.desc)}</small></span><span class="chev">›</span></summary><div class="f-docs">${f.docs.map((d) => docBtn(d, f.name)).join("")}</div></details>`,
+			)
+			.join("");
+		const results = $("[data-o-results]");
+		$<HTMLInputElement>("[data-o-search]").addEventListener("input", (e) => {
+			const q = (e.target as HTMLInputElement).value.trim().toLowerCase();
+			$("[data-folders]").hidden = Boolean(q);
+			results.hidden = !q;
+			if (!q) return;
+			const hits = folders.flatMap((f) => f.docs.filter((d) => `${d} ${f.name}`.toLowerCase().includes(q)).map((d) => docBtn(d, f.name)));
+			results.innerHTML = hits.length ? `<p class="lbl">${hits.length} result${hits.length === 1 ? "" : "s"}</p>${hits.join("")}` : `<p class="note">Nothing found. Try "Patel", "invoice" or "MOT".</p>`;
+		});
+
+		// Help & Support pages
+		$$<HTMLButtonElement>("[data-sup]").forEach((b) =>
+			b.addEventListener("click", () => {
+				$$("[data-sup]").forEach((x) => x.classList.toggle("is-active", x === b));
+				$$("[data-sup-page]").forEach((p) => p.classList.toggle("is-active", p.dataset.supPage === b.dataset.sup));
+			}),
+		);
+		const vids = [
+			["Welcome to TGD Trades", "2:10"],
+			["Send your first quote", "3:45"],
+			["Book jobs on the Work Calendar", "2:30"],
+			["Business Office tour", "4:05"],
+		];
+		$("[data-vids]").innerHTML = vids
+			.map(([t, len]) => `<button type="button" class="vid" data-toast-msg="Demo only. In TGD Trades this plays the video guide."><span class="thumb"><i>▶</i><small>${len}</small></span><b>${esc(t)}</b></button>`)
+			.join("");
+		const setup = [
+			["Add your logo and business details", true],
+			["Add your VAT number (if registered)", true],
+			["Write your quotation terms", true],
+			["Add your bank details for invoices", false],
+			["Add staff and subcontractors", false],
+			["Set up van stock and suppliers", false],
+		] as const;
+		$("[data-setup]").innerHTML = setup.map(([t, on]) => `<label class="q-item check"><input type="checkbox" ${on ? "checked" : ""} /><span>${esc(t)}</span></label>`).join("");
+		const renderSetup = () => {
+			const boxes = $$<HTMLInputElement>("[data-setup] input");
+			const done = boxes.filter((b) => b.checked).length;
+			($("[data-setup-bar]") as HTMLElement).style.width = `${(done / boxes.length) * 100}%`;
+			$("[data-setup-txt]").textContent = done === boxes.length ? "All done. Your company is ready to go!" : `${done} of ${boxes.length} steps done`;
+		};
+		$("[data-setup]").addEventListener("change", renderSetup);
+		renderSetup();
+		const monthName = (n: number) => new Date(today.getFullYear(), today.getMonth() - n, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+		const news = [
+			[0, "Auto Parts Ordering", "Low van stock now builds a draft order for you to check and send to your supplier."],
+			[0, "Tap to Speak", "Log jobs and ask questions hands free from the dashboard."],
+			[1, "Business Office PIN", "Your Office now unlocks with a PIN and locks itself when left idle."],
+			[1, "Write your own quotation terms", "Save a default set of terms, or change them for one quote."],
+		] as const;
+		$("[data-news]").innerHTML = news.map(([m, t, d]) => `<article class="news"><small>${monthName(m)}</small><b>${esc(t)}</b><p>${esc(d)}</p></article>`).join("");
+		$("[data-sup-faq]").innerHTML = faqHtml([
+			["How do I send my first quote?", "Open Quotes, pick items from your van stock, add labour and press Send. Your customer gets a branded PDF and can accept it online."],
+			["How do I add my staff?", "Open the Business Office, then Employees, and add each person or subcontractor."],
+			["Where are my certificates kept?", "In the Business Office under Certificates, filed against the job and address."],
+			["How do I change my subscription?", "Go to Help & Support, then Subscription & Refunds. You can cancel anytime."],
+		]);
+		$$<HTMLButtonElement>("[data-star]").forEach((s) =>
+			s.addEventListener("click", () => {
+				const n = Number(s.dataset.star);
+				$$<HTMLButtonElement>("[data-star]").forEach((x) => {
+					x.classList.toggle("on", Number(x.dataset.star) <= n);
+					x.setAttribute("aria-pressed", String(Number(x.dataset.star) <= n));
+				});
+			}),
+		);
+
+		// Dashboard chart
+		const months = [4120, 5380, 4760, 6910, 5840, 6240];
+		const max = Math.max(...months);
+		$("[data-bars]").innerHTML = months
+			.map((v, i) => {
+				const m = new Date(today.getFullYear(), today.getMonth() - 5 + i, 1).toLocaleDateString("en-GB", { month: "short" });
+				return `<span style="--h:${Math.round((v / max) * 100)}%" title="${gbp.format(v)}"><i></i><small>${m}</small></span>`;
+			})
+			.join("");
+
+		// Jobs (dates relative to today so the demo never looks out of date)
+		const jobs = [
+			{ who: "Mrs A. Patel", what: "Bathroom refit", status: "In progress", cls: "s-progress", amt: 3480, start: -1, days: 3, color: "#0f766e", detail: "Strip out, first fix, new suite and tiling. Shower valve and basin from van stock." },
+			{ who: "Mr D. Clarke", what: "Annual boiler service", status: "Booked", cls: "s-booked", amt: 95, start: 0, days: 1, color: "#7c3aed", detail: "Combi boiler service. Gas Safe record created on completion." },
+			{ who: "Ms R. Ahmed", what: "Replace two radiators", status: "Quote accepted", cls: "s-quoted", amt: 640, start: 6, days: 1, color: "#ea580c", detail: "Customer accepted the quote online and ticked a date." },
+			{ who: "Riverside Lettings", what: "Kitchen leak repair", status: "Invoiced", cls: "s-invoiced", amt: 285, start: -4, days: 1, color: "#2563eb", detail: "Agency job. Agency fee split applied automatically." },
+			{ who: "Mr & Mrs Jones", what: "Outside tap & hose union", status: "Paid", cls: "s-paid", amt: 140, start: -9, days: 1, color: "#16a34a", detail: "Paid by bank transfer. Records and accounts updated." },
+		];
+		$("[data-jobs]").innerHTML = jobs
+			.map(
+				(j) => `<details class="job"><summary><span class="bar" style="background:${j.color}"></span><span><b>${j.who}</b><small>${j.what} · ${dayOff(j.start).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</small></span><em class="status ${j.cls}">${j.status}</em><span class="amt">${gbp.format(j.amt)}</span></summary><p>${j.detail}</p></details>`,
+			)
+			.join("");
+
+		// Calendar for the current month
+		const first = new Date(today.getFullYear(), today.getMonth(), 1);
+		const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+		const lead = (first.getDay() + 6) % 7;
+		$("[data-cal-month]").textContent = first.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+		let cells = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => `<span class="dow">${d}</span>`).join("");
+		for (let i = 0; i < lead; i++) cells += `<span class="day muted"></span>`;
+		for (let d = 1; d <= daysInMonth; d++) {
+			const date = new Date(today.getFullYear(), today.getMonth(), d);
+			const tags = jobs
+				.filter((j) => {
+					const s = dayOff(j.start);
+					const e = dayOff(j.start + j.days - 1);
+					return date >= new Date(s.toDateString()) && date <= new Date(e.toDateString());
+				})
+				.map((j) => `<i style="background:${j.color}">${j.who.replace(/^(Mrs|Mr|Ms) /, "")}</i>`)
+				.join("");
+			cells += `<span class="day${d === today.getDate() ? " today" : ""}"><b>${d}</b>${tags}</span>`;
+		}
+		$("[data-cal]").innerHTML = cells;
+
+		// Quote builder
+		const items = [
+			{ name: "Thermostatic bar mixer shower", price: 189, qty: 1, on: true },
+			{ name: "Basin & pedestal, white", price: 96, qty: 1, on: true },
+			{ name: "15mm copper pipe, 3m", price: 14.5, qty: 4, on: true },
+			{ name: "15mm push-fit elbows (10 pack)", price: 11.2, qty: 1, on: false },
+			{ name: "Waste removal, van load", price: 120, qty: 1, on: false },
+		];
+		$("[data-q-items]").innerHTML = items
+			.map((it, i) => `<label class="q-item"><input type="checkbox" data-q-i="${i}" ${it.on ? "checked" : ""} /><span>${it.name}</span><small>${it.qty} × ${gbp.format(it.price)}</small></label>`)
+			.join("");
+		const renderQuote = () => {
+			const labour = Math.max(0, Number($<HTMLInputElement>("[data-q-labour]").value) || 0);
+			const lines = items.filter((it) => it.on).map((it) => ({ d: it.name, q: it.qty, a: it.qty * it.price }));
+			if (labour) lines.push({ d: "Labour", q: 1, a: labour });
+			const sub = lines.reduce((s, l) => s + l.a, 0);
+			$("[data-q-lines]").innerHTML = lines.map((l) => `<tr><td>${l.d}</td><td>${l.q}</td><td>${gbp.format(l.a)}</td></tr>`).join("") || `<tr><td colspan="3" class="empty">Add labour or materials</td></tr>`;
+			$("[data-q-sub]").textContent = gbp.format(sub);
+			$("[data-q-vat]").textContent = gbp.format(sub * 0.2);
+			$("[data-q-total]").textContent = gbp.format(sub * 1.2);
+			$("[data-q-to]").textContent = $<HTMLInputElement>("[data-q-client]").value || "Customer";
+		};
+		$$<HTMLInputElement>("[data-q-i]").forEach((cb) =>
+			cb.addEventListener("change", () => {
+				items[Number(cb.dataset.qI)].on = cb.checked;
+				renderQuote();
+			}),
+		);
+		$("[data-q-labour]").addEventListener("input", renderQuote);
+		$("[data-q-client]").addEventListener("input", renderQuote);
+		$("[data-q-send]").addEventListener("click", () => toast("Demo only. In TGD Trades this emails a branded PDF quote, and the customer can accept it online."));
+		renderQuote();
+
+		// Van stock
+		const stock = [
+			{ item: "15mm copper pipe, 3m", sup: "City Plumbing", qty: 2, min: 4, price: 14.5 },
+			{ item: "22mm push-fit elbow", sup: "Screwfix", qty: 1, min: 4, price: 3.42 },
+			{ item: "Tap washer kit", sup: "Toolstation", qty: 6, min: 2, price: 8.29 },
+			{ item: "PTFE tape", sup: "Screwfix", qty: 9, min: 3, price: 0.99 },
+			{ item: "15mm compression elbow", sup: "Screwfix", qty: 7, min: 4, price: 2.15 },
+			{ item: "Lead-free solder 250g", sup: "City Plumbing", qty: 2, min: 1, price: 12.46 },
+		];
+		$("[data-stock]").innerHTML = stock
+			.map((s) => `<tr><td>${s.item}</td><td>${s.sup}</td><td><b>${s.qty}</b></td><td>${gbp.format(s.price)}</td><td>${s.qty < s.min ? '<em class="low">Reorder</em>' : '<em class="ok">OK</em>'}</td></tr>`)
+			.join("");
+		$("[data-draft]").addEventListener("click", () => {
+			const low = stock.filter((s) => s.qty < s.min).map((s) => `${s.min * 2 - s.qty} × ${s.item} (${s.sup})`);
+			toast(`Draft order: ${low.join(", ")}. In the app you review it, then send it to your supplier.`);
+		});
+
+		// AI assistant (canned replies)
+		const replies: Record<string, string> = {
+			income: "So far this month you've been paid £6,240.00 from 7 jobs. £3,860.00 is still outstanding: Mrs Patel's bathroom (£3,480.00, due on completion) and Riverside Lettings (£285.00, sent 4 days ago) plus one small job.",
+			chase: "Subject: Invoice INV-1042, friendly reminder\n\nHi Sarah,\n\nHope you're well. Just a quick note that invoice INV-1042 for £285.00 (kitchen leak repair) is now due. You can pay by bank transfer using the details on the invoice.\n\nThanks very much,\nDave, Hughes Plumbing & Heating",
+			pipe: "On most UK domestic systems the main flow and return from the boiler is 22mm copper, with 15mm tails to each radiator. Older or tight runs sometimes use 10mm or 8mm microbore. Always check the boiler manufacturer's instructions and heat-loss figures for the job.",
+			quote: "Sure, opening Quotes with your materials list ready…",
+		};
+		const chat = $("[data-chat]");
+		let busy = false;
+		$$<HTMLButtonElement>("[data-ask]").forEach((btn) =>
+			btn.addEventListener("click", () => {
+				if (busy) return;
+				busy = true;
+				const key = btn.dataset.ask!;
+				chat.insertAdjacentHTML("beforeend", `<div class="msg me"></div>`);
+				(chat.lastElementChild as HTMLElement).textContent = btn.textContent;
+				chat.insertAdjacentHTML("beforeend", `<div class="msg bot typing"></div>`);
+				const out = chat.lastElementChild as HTMLElement;
+				const text = replies[key];
+				let i = 0;
+				const tick = () => {
+					i = Math.min(text.length, i + 3);
+					out.textContent = text.slice(0, i);
+					chat.scrollTop = chat.scrollHeight;
+					if (i < text.length) window.setTimeout(tick, 16);
+					else {
+						out.classList.remove("typing");
+						busy = false;
+						if (key === "quote") window.setTimeout(() => go("quotes"), 700);
+					}
+				};
+				window.setTimeout(tick, 350);
+			}),
+		);
+	}
+</script>
+
+<style is:global>
+	.tgd-demo{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--orange:#f97316;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;position:relative;width:min(1180px,100%);margin:32px auto 0;border:1px solid rgba(148,163,184,.35);border-radius:16px;overflow:hidden;background:#0b1220;box-shadow:0 30px 90px rgba(0,0,0,.55);font-family:"IBM Plex Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+	.tgd-demo *,.tgd-demo *::before,.tgd-demo *::after{box-sizing:border-box}
+	.tgd-demo button{font:inherit;cursor:pointer}
+	.tgd-demo-chrome{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#111827;border-bottom:1px solid #1f2937;color:#94a3b8;font-size:.78rem}
+	.tgd-demo-chrome .dot{width:11px;height:11px;border-radius:50%;background:#ef4444}.tgd-demo-chrome .dot:nth-child(2){background:#f59e0b}.tgd-demo-chrome .dot:nth-child(3){background:#22c55e}
+	.tgd-demo-chrome .url{margin-left:10px;padding:4px 12px;border-radius:999px;background:#0b1220}
+	.tgd-demo-chrome .badge{margin-left:auto;padding:3px 10px;border-radius:999px;background:rgba(249,115,22,.18);color:#fdba74;font-weight:800;letter-spacing:.04em}
+	.tgd-demo-app{display:grid;grid-template-columns:200px 1fr;height:620px;background:var(--bg);transition:filter .4s ease}
+	.tgd-demo:not(.is-open) .tgd-demo-app{filter:blur(3px) brightness(.72);pointer-events:none;user-select:none}
+	/* Sidebar */
+	.tgd-demo-side{display:flex;flex-direction:column;gap:6px;padding:14px 12px;overflow:auto;background:#e5e7eb;border-right:1px solid #d1d5db}
+	.tgd-demo-side .brand{display:grid;justify-items:center;gap:6px;margin-bottom:6px;padding:10px;border-radius:10px;background:#fff}
+	.tgd-demo-side .brand img{width:120px;height:auto}.tgd-demo-side .brand small{color:#475569;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-align:center;text-transform:uppercase}
+	.tgd-demo-side .group{margin:8px 0 0;color:#64748b;font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+	.tgd-demo .nav{display:flex;align-items:center;min-height:38px;padding:8px 14px;border:2px solid transparent;border-radius:999px;font-size:.84rem;font-weight:800;text-align:left;transition:transform .15s ease,border-color .15s ease}
+	.tgd-demo .nav:hover{transform:translateX(2px)}
+	.tgd-demo .nav.overview{background:#0f172a;color:#e2e8f0}
+	.tgd-demo .nav.ai{background:#2a1f05;color:#fbbf24}
+	.tgd-demo .nav.work{background:#2b1305;color:#fb923c}
+	.tgd-demo .nav.res{background:#06210f;color:#4ade80}
+	.tgd-demo .nav.is-active{border-color:currentColor;box-shadow:0 0 0 3px rgba(249,115,22,.18)}
+	/* Main */
+	.tgd-demo-main{overflow:auto;padding:0 20px 24px;color:var(--ink)}
+	.tgd-demo-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -20px 16px;padding:14px 20px;background:rgba(248,250,252,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+	.tgd-demo-top h3{margin:0;color:var(--ink);font-size:1.25rem;font-weight:800}
+	.tgd-demo-top .hint{color:var(--muted);font-size:.74rem;font-weight:600}
+	.tgd-demo .screen{display:none}.tgd-demo .screen.is-active{display:block;animation:tgd-in .3s ease}
+	@keyframes tgd-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+	.tgd-demo .sysbar{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:8px;background:#030712;color:#e5e7eb;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em}
+	.tgd-demo .sysbar i{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
+	.tgd-demo .parts,.tgd-demo .speak{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:14px 16px;border:0;border-radius:12px;text-align:left}
+	.tgd-demo .parts{background:#0f766e;color:#fff}.tgd-demo .parts small,.tgd-demo .speak small{display:block;opacity:.85;font-size:.76rem}
+	.tgd-demo .parts .ico{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.16)}
+	.tgd-demo .parts .chev{margin-left:auto;font-size:1.4rem}
+	.tgd-demo .speak{background:linear-gradient(90deg,#a5f3fc,#cffafe);color:#155e75}.tgd-demo .speak .mic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.6);font-size:1.2rem}
+	.tgd-demo .today{margin-top:12px;border:1px solid #fde68a;border-radius:12px;background:linear-gradient(90deg,#fffbeb,#fefce8);overflow:hidden}
+	.tgd-demo .today-head{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;font-weight:700}
+	.tgd-demo .today-head small{display:block;color:#a16207;font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+	.tgd-demo .today-head .val{text-align:right}.tgd-demo .today-head .val b{color:#15803d;font-family:var(--mono)}
+	.tgd-demo .today-job{display:flex;justify-content:space-between;gap:10px;width:100%;padding:10px 16px;border:0;border-top:1px solid #fde68a;background:transparent;color:var(--ink);font-size:.84rem;text-align:left}
+	.tgd-demo .today-job:hover{background:rgba(255,255,255,.6)}
+	.tgd-demo .amt{font-family:var(--mono);font-weight:700;white-space:nowrap}
+	.tgd-demo .chip{margin:0 6px;padding:1px 7px;border-radius:6px;background:#dcfce7;color:#166534;font-size:.62rem;font-style:normal;font-weight:800;text-transform:uppercase}
+	.tgd-demo .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+	.tgd-demo .tile{padding:14px 16px;border:1px solid var(--line);border-top:3px solid;border-radius:8px;background:#fff}
+	.tgd-demo .tile small{display:block;color:var(--muted);font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+	.tgd-demo .tile b{display:block;margin:6px 0 2px;font-family:var(--mono);font-size:1.45rem;font-weight:600}
+	.tgd-demo .tile span{color:var(--muted);font-size:.74rem}
+	.tgd-demo .t-orange{border-top-color:#f97316}.tgd-demo .t-blue{border-top-color:#38bdf8}.tgd-demo .t-green{border-top-color:#22c55e}.tgd-demo .t-amber{border-top-color:#f59e0b}
+	.tgd-demo .chart{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:#fff}
+	.tgd-demo .chart p{display:flex;justify-content:space-between;margin:0 0 10px;font-size:.86rem}.tgd-demo .chart small{color:var(--muted)}
+	.tgd-demo .bars{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:end;height:120px}
+	.tgd-demo .bars span{display:grid;grid-template-rows:1fr auto;height:100%;text-align:center}
+	.tgd-demo .bars i{align-self:end;height:var(--h);border-radius:6px 6px 0 0;background:linear-gradient(#fb923c,#f97316)}
+	.tgd-demo .bars small{margin-top:4px;color:var(--muted);font-size:.68rem}
+	/* AI */
+	.tgd-demo .ai-box{display:grid;gap:12px}
+	.tgd-demo .ai-sub{margin:0;color:var(--muted);font-size:.86rem}
+	.tgd-demo .chips{display:flex;flex-wrap:wrap;gap:8px}
+	.tgd-demo .chips button{padding:8px 12px;border:1px solid #fcd34d;border-radius:999px;background:#fffbeb;color:#92400e;font-size:.78rem;font-weight:700}
+	.tgd-demo .chips button:hover{background:#fef3c7}
+	.tgd-demo .chat{display:flex;flex-direction:column;gap:10px;height:300px;padding:14px;overflow:auto;border:1px solid #fdba74;border-radius:12px;background:#fff}
+	.tgd-demo .msg{max-width:82%;padding:10px 14px;border-radius:12px;font-size:.84rem;line-height:1.5;white-space:pre-line}
+	.tgd-demo .msg.bot{align-self:flex-start;background:#f1f5f9}.tgd-demo .msg.me{align-self:flex-end;background:#f97316;color:#fff}
+	.tgd-demo .msg.typing::after{content:"▍";animation:tgd-blink .8s steps(2) infinite}
+	@keyframes tgd-blink{50%{opacity:0}}
+	.tgd-demo .ai-input{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--muted);font-size:.84rem}
+	.tgd-demo .ai-input .fake-input{flex:1}.tgd-demo .ai-input .send{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#fdba74;color:#fff}
+	/* Calendar */
+	.tgd-demo .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:1.05rem}
+	.tgd-demo .btn-orange{display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border:0;border-radius:999px;background:var(--orange);color:#fff;font-size:.8rem;font-weight:800;white-space:nowrap}
+	.tgd-demo .btn-orange.wide{width:100%;margin-top:12px;padding:12px}
+	.tgd-demo .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+	.tgd-demo .dow{color:var(--muted);font-size:.64rem;font-weight:800;letter-spacing:.1em;text-align:center;text-transform:uppercase}
+	.tgd-demo .day{display:flex;flex-direction:column;gap:3px;min-height:68px;padding:6px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:.74rem;overflow:hidden}
+	.tgd-demo .day.muted{background:#f1f5f9;border-style:dashed}
+	.tgd-demo .day.today{border:2px solid var(--orange)}
+	.tgd-demo .day i{padding:2px 5px;border-radius:4px;color:#fff;font-size:.6rem;font-style:normal;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+	.tgd-demo .note{margin:10px 0 0;color:var(--muted);font-size:.74rem}
+	/* Jobs */
+	.tgd-demo .jobs{display:grid;gap:10px}
+	.tgd-demo .job{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+	.tgd-demo .job summary{display:grid;grid-template-columns:6px 1fr auto auto;align-items:center;gap:14px;padding:12px 14px 12px 0;cursor:pointer;list-style:none}
+	.tgd-demo .job summary::-webkit-details-marker{display:none}
+	.tgd-demo .job .bar{align-self:stretch;border-radius:0 4px 4px 0}
+	.tgd-demo .job summary small{display:block;color:var(--muted);font-size:.74rem}
+	.tgd-demo .job p{margin:0;padding:0 14px 14px 20px;color:#334155;font-size:.82rem}
+	.tgd-demo .status{padding:3px 9px;border-radius:999px;font-size:.66rem;font-style:normal;font-weight:800;white-space:nowrap}
+	.tgd-demo .s-progress{background:#ccfbf1;color:#115e59}.tgd-demo .s-booked{background:#ede9fe;color:#5b21b6}.tgd-demo .s-quoted{background:#ffedd5;color:#9a3412}.tgd-demo .s-invoiced{background:#dbeafe;color:#1e40af}.tgd-demo .s-paid{background:#dcfce7;color:#166534}
+	/* Quotes */
+	.tgd-demo .quote{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+	.tgd-demo .q-build,.tgd-demo .q-preview{padding:14px;border:1px solid #fdba74;border-radius:12px;background:#fff}
+	.tgd-demo .panel-title{margin:0 0 10px;font-weight:800}
+	.tgd-demo .q-build label{display:grid;gap:4px;margin-bottom:10px;color:var(--muted);font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+	.tgd-demo .q-build input:not([type=checkbox]){padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;color:var(--ink);font:inherit;font-size:.86rem;letter-spacing:0;text-transform:none}
+	.tgd-demo .lbl{margin:4px 0 6px;color:var(--muted);font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+	.tgd-demo .q-build .q-item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin:0 0 6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:.8rem;font-weight:600;letter-spacing:0;text-transform:none;cursor:pointer}
+	.tgd-demo .q-item small{color:var(--muted);font-family:var(--mono)}
+	.tgd-demo .q-item input{accent-color:var(--orange);width:16px;height:16px}
+	.tgd-demo .paper{padding:16px;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(15,23,42,.08);font-size:.78rem}
+	.tgd-demo .paper-head{display:flex;justify-content:space-between;gap:10px}
+	.tgd-demo .paper-head small{display:block;color:var(--muted);font-size:.64rem}
+	.tgd-demo .doc{font-size:1.1rem;font-weight:900;text-align:right}
+	.tgd-demo .to{margin:12px 0}
+	.tgd-demo table{width:100%;border-collapse:collapse}
+	.tgd-demo .paper th{padding:6px;background:#0f172a;color:#fff;font-size:.6rem;letter-spacing:.08em;text-align:left;text-transform:uppercase}
+	.tgd-demo .paper th:last-child,.tgd-demo .paper td:last-child{text-align:right}
+	.tgd-demo .paper td{padding:6px;border-bottom:1px solid var(--line)}.tgd-demo .paper td:last-child{font-family:var(--mono)}
+	.tgd-demo .paper .empty{color:var(--muted);text-align:center}
+	.tgd-demo .totals{display:grid;gap:4px;margin-top:10px;margin-left:auto;width:min(220px,100%)}
+	.tgd-demo .totals span{display:flex;justify-content:space-between}.tgd-demo .totals b{font-family:var(--mono)}
+	.tgd-demo .totals .grand{padding-top:6px;border-top:2px solid var(--ink);font-size:.92rem;font-weight:800}
+	/* Stock */
+	.tgd-demo .stock-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding:12px 14px;border:1px solid #86efac;border-radius:10px;background:#f0fdf4;font-size:.82rem}
+	.tgd-demo .stock{border:1px solid var(--line);border-radius:10px;background:#fff;font-size:.82rem;overflow:hidden}
+	.tgd-demo .stock th{padding:10px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.62rem;letter-spacing:.1em;text-align:left;text-transform:uppercase}
+	.tgd-demo .stock td{padding:10px;border-bottom:1px solid #f1f5f9}
+	.tgd-demo .stock td:nth-child(4){font-family:var(--mono)}
+	.tgd-demo .low,.tgd-demo .ok{padding:2px 8px;border-radius:999px;font-size:.66rem;font-style:normal;font-weight:800}
+	.tgd-demo .low{background:#fee2e2;color:#b91c1c}.tgd-demo .ok{background:#dcfce7;color:#166534}
+	.tgd-demo .nav.help{background:#0c1a33;color:#93c5fd}
+	/* Help & Guide button + side panel */
+	.tgd-demo-app{position:relative}
+	.tgd-demo-top .help-btn{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:6px 12px;border:1px solid #bfdbfe;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:.76rem;font-weight:800}
+	.tgd-demo-top .help-btn span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:.7rem}
+	.tgd-demo-top .hint{margin-left:auto}.tgd-demo-top .hint+.help-btn{margin-left:0}
+	.tgd-demo .help-drawer{position:absolute;top:0;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;gap:12px;width:min(340px,100%);padding:16px;overflow:auto;border-left:1px solid var(--line);background:#fff;box-shadow:-18px 0 40px rgba(15,23,42,.18);color:var(--ink);font-size:.84rem;animation:tgd-drawer .25s ease}
+	.tgd-demo .help-drawer[hidden]{display:none}
+	@keyframes tgd-drawer{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+	.tgd-demo .help-head{display:flex;justify-content:space-between;align-items:start}
+	.tgd-demo .help-head small{display:block;color:var(--muted);font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+	.tgd-demo .help-head b{font-size:1.1rem}
+	.tgd-demo .help-x{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--muted)}
+	.tgd-demo .help-hub{padding:10px 12px;border:1px solid #fdba74;border-radius:10px;background:#fff7ed;color:#9a3412;font-weight:800;text-align:left}
+	.tgd-demo .help-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:10px;background:#f1f5f9}
+	.tgd-demo .help-tabs button{padding:7px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-weight:800}
+	.tgd-demo .help-tabs [aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+	.tgd-demo .help-pane{display:grid;gap:10px}.tgd-demo .help-pane[hidden]{display:none}.tgd-demo .help-pane p{margin:0;line-height:1.5}
+	.tgd-demo .help-new{padding:10px 12px;border:1px solid #bbf7d0;border-radius:10px;background:#f0fdf4}
+	.tgd-demo .help-new small{color:#15803d;font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+	.tgd-demo .help-new ul{margin:6px 0 0;padding-left:18px}.tgd-demo .help-new li{margin:3px 0}
+	.tgd-demo .link{padding:0;border:0;background:none;color:#1d4ed8;font-weight:800;text-decoration:underline}
+	.tgd-demo .faq{display:grid;gap:6px}
+	.tgd-demo .faq details{border:1px solid var(--line);border-radius:8px;background:#fff}
+	.tgd-demo .faq summary{padding:9px 12px;font-weight:700;cursor:pointer}
+	.tgd-demo .faq details p{margin:0;padding:0 12px 10px;color:#334155;line-height:1.5}
+	/* Business Office */
+	.tgd-demo .o-boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+	.tgd-demo .obox{padding:12px 14px;border:1px solid #bbf7d0;border-radius:10px;background:#f0fdf4}
+	.tgd-demo .obox.warn{border-color:#fcd34d;background:#fffbeb}
+	.tgd-demo .obox small{display:block;color:var(--muted);font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+	.tgd-demo .obox b{display:block;margin:4px 0 2px;font-family:var(--mono);font-size:1.3rem;font-weight:600}
+	.tgd-demo .obox span{color:var(--muted);font-size:.72rem}
+	.tgd-demo .o-search{display:flex;align-items:center;gap:8px;margin:14px 0;padding:4px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}
+	.tgd-demo .o-search input{flex:1;min-width:0;padding:8px 0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:.86rem}
+	.tgd-demo .o-search:focus-within{border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+	.tgd-demo .folders{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+	.tgd-demo .folders[hidden],.tgd-demo .o-results[hidden]{display:none}
+	.tgd-demo .folder{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;background:#fff;overflow:hidden}
+	.tgd-demo .folder summary{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;list-style:none}
+	.tgd-demo .folder summary::-webkit-details-marker{display:none}
+	.tgd-demo .folder summary:hover{background:#f8fafc}
+	.tgd-demo .f-ico{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:color-mix(in srgb,var(--c) 14%,#fff)}
+	.tgd-demo .folder b{font-size:.9rem}
+	.tgd-demo .folder em{margin-left:8px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,#fff);color:#334155;font-size:.6rem;font-style:normal;font-weight:800;text-transform:uppercase}
+	.tgd-demo .folder summary small{display:block;color:var(--muted);font-size:.72rem}
+	.tgd-demo .folder .chev{color:var(--muted);font-size:1.3rem;transition:transform .2s ease}
+	.tgd-demo .folder[open] .chev{transform:rotate(90deg)}
+	.tgd-demo .f-docs,.tgd-demo .o-results{display:grid;gap:6px}
+	.tgd-demo .f-docs{padding:0 12px 12px}
+	.tgd-demo .o-doc{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;color:var(--ink);font-size:.8rem;text-align:left}
+	.tgd-demo .o-doc:hover{border-color:#86efac;background:#f0fdf4}
+	.tgd-demo .o-doc small{display:block;color:var(--muted);font-size:.66rem}
+	/* Help & Support */
+	.tgd-demo .support{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:start}
+	.tgd-demo .sup-nav{display:grid;gap:6px}
+	.tgd-demo .sup-nav button{padding:9px 12px;border:2px solid transparent;border-radius:10px;background:#2b1305;color:#fb923c;font-size:.8rem;font-weight:800;text-align:left}
+	.tgd-demo .sup-nav button.is-active{border-color:#fb923c}
+	.tgd-demo .sup-body{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:.86rem}
+	.tgd-demo .sup-page{display:none}.tgd-demo .sup-page.is-active{display:grid;gap:10px;animation:tgd-in .25s ease}
+	.tgd-demo .sup-page h4{margin:0;font-size:1.15rem}.tgd-demo .sup-page>p{margin:0;color:#334155;line-height:1.55}
+	.tgd-demo .sup-card{display:grid;gap:8px;justify-items:start;padding:12px 14px;border:1px solid #fed7aa;border-radius:10px;background:#fff7ed}
+	.tgd-demo .sup-card p{margin:0;color:#334155}
+	.tgd-demo .vids{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+	.tgd-demo .vid{display:grid;gap:6px;padding:0;border:0;background:none;color:var(--ink);font-size:.8rem;text-align:left}
+	.tgd-demo .thumb{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#0f172a,#7c2d12)}
+	.tgd-demo .thumb i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f97316;color:#fff;font-style:normal}
+	.tgd-demo .thumb small{position:absolute;right:8px;bottom:6px;padding:1px 6px;border-radius:4px;background:rgba(0,0,0,.6);color:#fff;font-family:var(--mono);font-size:.64rem}
+	.tgd-demo .vid:hover .thumb i{transform:scale(1.1)}
+	.tgd-demo .progress{height:10px;border-radius:999px;background:#f1f5f9;overflow:hidden}
+	.tgd-demo .progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#fb923c,#22c55e);transition:width .3s ease}
+	.tgd-demo .progress-txt{margin:0;color:var(--muted);font-size:.76rem;font-weight:700}
+	.tgd-demo .q-item.check{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;margin:0 0 6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+	.tgd-demo .news{padding:10px 12px;border-left:3px solid #f97316;border-radius:0 8px 8px 0;background:#f8fafc;margin-bottom:8px}
+	.tgd-demo .news small{color:#c2410c;font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+	.tgd-demo .news b{display:block}.tgd-demo .news p{margin:2px 0 0;color:#334155}
+	.tgd-demo .sup-form{display:grid;gap:8px;justify-items:start}
+	.tgd-demo .sup-form select,.tgd-demo .sup-form textarea{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:.84rem;resize:vertical}
+	.tgd-demo .stars{display:flex;gap:4px}
+	.tgd-demo .stars button{padding:0 2px;border:0;background:none;color:#cbd5e1;font-size:1.8rem;line-height:1}
+	.tgd-demo .stars button.on{color:#f59e0b}
+	.tgd-demo .refer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px;border:1px dashed #fb923c;border-radius:10px;background:#fff7ed}
+	.tgd-demo .refer span{color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+	.tgd-demo .refer b{font-family:var(--mono);font-size:1.15rem;letter-spacing:.08em}
+	/* Start overlay + toast */
+	.tgd-demo-start{position:absolute;inset:44px 0 0;z-index:5;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;background:radial-gradient(circle,rgba(2,7,16,.55),rgba(2,7,16,.2));text-align:center;transition:opacity .35s ease}
+	.tgd-demo.is-open .tgd-demo-start{opacity:0;pointer-events:none}
+	.tgd-demo-start button{display:inline-flex;align-items:center;gap:10px;padding:18px 30px;border:0;border-radius:999px;background:#f97316;color:#fff;font-size:1.1rem;font-weight:900;box-shadow:0 18px 50px rgba(249,115,22,.45);animation:tgd-pulse 2.4s ease-in-out infinite}
+	.tgd-demo-start button:hover{background:#ea580c}
+	.tgd-demo-start p{max-width:420px;margin:0;padding:8px 14px;border-radius:10px;background:rgba(2,7,16,.72);color:#e2e8f0;font-size:.9rem}
+	@keyframes tgd-pulse{50%{box-shadow:0 18px 60px rgba(249,115,22,.75)}}
+	.tgd-demo-toast{position:absolute;left:50%;bottom:18px;z-index:6;max-width:min(560px,calc(100% - 32px));padding:12px 16px;border-radius:10px;background:#0f172a;color:#fff;font-size:.84rem;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,10px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+	.tgd-demo-toast.show{opacity:1;transform:translate(-50%,0)}
+	/* Phones and small tablets: menu becomes a scrolling row of tabs */
+	@media (max-width:820px){
+		.tgd-demo-app{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:640px}
+		.tgd-demo-side{flex-direction:row;align-items:center;gap:8px;padding:10px;overflow-x:auto;border-right:0;border-bottom:1px solid #d1d5db}
+		.tgd-demo-side .brand,.tgd-demo-side .group{display:none}
+		.tgd-demo .nav{flex:0 0 auto;min-height:34px;font-size:.78rem}
+		.tgd-demo-main{padding:0 12px 20px}.tgd-demo-top{margin:0 -12px 12px;padding:10px 12px}.tgd-demo-top .hint{display:none}
+		.tgd-demo .tiles{grid-template-columns:1fr 1fr}
+		.tgd-demo .quote{grid-template-columns:1fr}
+		.tgd-demo .sysbar span:last-child{display:none}
+		.tgd-demo .day{min-height:48px;padding:4px}.tgd-demo .day i{font-size:0;height:6px;padding:0}
+		.tgd-demo .stock th:nth-child(2),.tgd-demo .stock td:nth-child(2){display:none}
+		.tgd-demo .job summary{grid-template-columns:6px 1fr auto;gap:10px}.tgd-demo .job .amt{display:none}
+		.tgd-demo-chrome .url{display:none}
+		.tgd-demo .o-boxes{grid-template-columns:1fr 1fr}
+		.tgd-demo .folders{grid-template-columns:1fr}
+		.tgd-demo .support{grid-template-columns:1fr}
+		.tgd-demo .sup-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+		.tgd-demo .sup-nav button{flex:0 0 auto}
+		.tgd-demo .sup-body{padding:14px}
+		.tgd-demo .help-drawer{width:100%}
+		.tgd-demo-top .hint+.help-btn{margin-left:auto}
+	}
+	@media (prefers-reduced-motion:reduce){.tgd-demo *{animation:none!important;transition:none!important}}
+</style>
