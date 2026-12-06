@@ -128,8 +128,9 @@ const operationsFeatures = [
 			<section class="pt-cinematic-hero" aria-labelledby="tgd-title">
 				<div class="pt-cinematic-media" aria-hidden="true">
 					<video id="pt-hero-video" muted autoplay loop playsinline preload="metadata" poster="/images/tgd-cinematic-hero-poster.png">
-						<source src="/videos/tgd-cinematic-hero.webm" type="video/webm" />
-						<source src="/videos/tgd-cinematic-hero.mp4" type="video/mp4" />
+						<!-- Smoothed copies: the originals (kept below in /videos) only change picture about 3 times a second, which juddered. -->
+						<source src="/videos/tgd-cinematic-hero-smooth.webm" type="video/webm" />
+						<source src="/videos/tgd-cinematic-hero-smooth.mp4" type="video/mp4" />
 					</video>
 				</div>
 				<div class="pt-cinematic-shade"></div>
