@@ -1,6 +1,8 @@
 const RECIPIENT = "hello@trades-go-digital.co.uk";
 const FAILURE = "Your message could not be sent. Please try again or email hello@trades-go-digital.co.uk.";
 const fields = { Name: 120, "Business name": 160, Trade: 120, Contact: 200, Message: 4000 };
+// Which app the enquiry is about. Optional: older forms without the choice count as a TGD Trades beta application.
+export const APPS = ["TGD Trades (beta application)", "TAD The Business (register interest)", "General question"];
 
 function respond(request, body, status = 200) {
  const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
@@ -35,6 +37,8 @@ export async function handleEnquiry(request, env, send = fetch) {
    if (typeof value !== "string" || value.length > max) return fail(400, "Please check your enquiry and keep within the field limits.");
    values[name] = value.trim();
   }
+  const chosen = data.get("App");
+  const app = typeof chosen === "string" && APPS.includes(chosen) ? chosen : APPS[0];
   if (!values.Name || !values.Trade || !values.Contact || !values.Message) return fail(400, "Please enter your name, trade, contact details and message.");
   const contact = values.Contact;
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
@@ -47,8 +51,8 @@ export async function handleEnquiry(request, env, send = fetch) {
     from: "TGD Trades <orders@tgd.trades-go-digital.co.uk>",
     to: [RECIPIENT],
     ...(email ? { reply_to: contact } : {}),
-    subject: "TGD Trades website enquiry",
-    text: Object.keys(fields).map((name) => `${name}: ${values[name] || "Not supplied"}`).join("\n\n"),
+    subject: `Website enquiry: ${app}`,
+    text: [`About: ${app}`, ...Object.keys(fields).map((name) => `${name}: ${values[name] || "Not supplied"}`)].join("\n\n"),
    }),
    signal: AbortSignal.timeout(15000),
   });

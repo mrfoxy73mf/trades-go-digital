@@ -7,6 +7,14 @@ import { CONTACT_EMAIL, SITE_TITLE } from "../consts";
 export const prerender = false;
 const enquiryReady = Boolean(Astro.locals.runtime.env.RESEND_API_KEY);
 const enquirySent = Astro.url.searchParams.get("enquiry") === "sent";
+// ?app=tad opens the page set up for TAD The Business; otherwise it's the TGD Trades beta application.
+const isTad = Astro.url.searchParams.get("app") === "tad";
+const appChoices = [
+	{ value: "TGD Trades (beta application)", label: "TGD Trades: apply for a beta place", lead: "Apply for a beta place", sub: "Tell us about your trade and what you'd want TGD Trades to help with.", button: "Send application", placeholder: "How many people work in your business, and what takes up most of your admin time?" },
+	{ value: "TAD The Business (register interest)", label: "TAD The Business: register interest", lead: "Register interest in TAD The Business", sub: "Tell us about your team and we'll let you know first when it opens.", button: "Register interest", placeholder: "How many staff and subcontractors do you have, and what would you want TAD to handle?" },
+	{ value: "General question", label: "Something else", lead: "Send us a message", sub: "Ask us anything about our business apps.", button: "Send message", placeholder: "How can we help?" },
+];
+const initial = appChoices[isTad ? 1 : 0];
 
 const faqs = [
 	{
@@ -64,9 +72,19 @@ const faqs = [
 		<Header />
 		<main>
 			<section class="contact-hero">
-				<p class="eyebrow">Invite-only beta · 10 founding places</p>
-				<h1>Apply for a TGD Trades beta place.</h1>
-				<p>We're opening TGD Trades to a small founding group of 10 trade businesses. Tell us about your business below. If you're selected, we'll send you a personal invite code to create your account. Got a question instead? Use the same form or email us.</p>
+				{isTad ? (
+					<>
+						<p class="eyebrow">TAD The Business · coming soon</p>
+						<h1>Register interest in TAD The Business.</h1>
+						<p>TAD The Business is our multi-user platform for growing trade teams. It's coming soon. Tell us about your business below and we'll let you know first when it opens. Got a question instead? Use the same form or email us.</p>
+					</>
+				) : (
+					<>
+						<p class="eyebrow">Invite-only beta · 10 founding places</p>
+						<h1>Apply for a TGD Trades beta place.</h1>
+						<p>We're opening TGD Trades to a small founding group of 10 trade businesses. Tell us about your business below. If you're selected, we'll send you a personal invite code to create your account. Got a question instead? Use the same form or email us.</p>
+					</>
+				)}
 				<a class="email-card" href={`mailto:${CONTACT_EMAIL}`}>
 					<span>Email Trades Go Digital</span>
 					<strong>{CONTACT_EMAIL}</strong>
@@ -88,12 +106,18 @@ const faqs = [
 							</svg>
 						</div>
 						<div>
-							<p class="message-lead">Apply for a beta place</p>
-							<p class="message-sub">Tell us about your trade and what you'd want TGD Trades to help with.</p>
+							<p class="message-lead" data-app-lead>{initial.lead}</p>
+							<p class="message-sub" data-app-sub>{initial.sub}</p>
 						</div>
 					</div>
 					<form id="tgd-form" action="/api/enquiry" method="post">
 						<label class="enquiry-trap" aria-hidden="true">Leave this blank<input name="Website" type="text" tabindex="-1" autocomplete="off" /></label>
+						<label class="full">
+							What's it about?
+							<select name="App" data-app-choice>
+								{appChoices.map((c) => <option value={c.value} selected={c === initial} data-lead={c.lead} data-sub={c.sub} data-button={c.button} data-placeholder={c.placeholder}>{c.label}</option>)}
+							</select>
+						</label>
 						<label>
 							Your name
 							<input name="Name" type="text" autocomplete="name" maxlength="120" placeholder="Your name" required />
@@ -114,12 +138,12 @@ const faqs = [
 							Message
 							<textarea
 								name="Message" maxlength="4000"
-								placeholder="How many people work in your business, and what takes up most of your admin time?"
+								placeholder={initial.placeholder}
 								required
 							></textarea>
 						</label>
 						<button type="submit" disabled={!enquiryReady}>
-							<span>Send application</span>
+							<span data-app-button>{initial.button}</span>
 							<span aria-hidden="true">-&gt;</span>
 						</button>
 						<p class="form-note">
@@ -346,6 +370,7 @@ const faqs = [
 	}
 
 	input,
+	select,
 	textarea {
 		width: 100%;
 		min-width: 0;
@@ -362,6 +387,15 @@ const faqs = [
 	textarea {
 		min-height: 132px;
 		resize: vertical;
+	}
+
+	select {
+		cursor: pointer;
+	}
+
+	select option {
+		background: #07111f;
+		color: #ffffff;
 	}
 
 	input::placeholder,
@@ -498,6 +532,18 @@ const faqs = [
 </style>
 
 <script>
+ // Changing "What's it about?" updates the form's heading, button and hint to match.
+ const choice = document.querySelector<HTMLSelectElement>("[data-app-choice]");
+ choice?.addEventListener("change", () => {
+  const o = choice.selectedOptions[0]?.dataset;
+  if (!o) return;
+  const set = (sel: string, text = "") => { const el = document.querySelector<HTMLElement>(sel); if (el) el.textContent = text; };
+  set("[data-app-lead]", o.lead);
+  set("[data-app-sub]", o.sub);
+  set("[data-app-button]", o.button);
+  const msg = document.querySelector<HTMLTextAreaElement>('textarea[name="Message"]');
+  if (msg && o.placeholder) msg.placeholder = o.placeholder;
+ });
  const form = document.querySelector<HTMLFormElement>("#tgd-form");
  const status = document.querySelector<HTMLElement>("#enquiry-status");
  form?.addEventListener("submit", async (event) => {
