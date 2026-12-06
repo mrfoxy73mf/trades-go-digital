@@ -22,6 +22,18 @@ test('sends only to the business and confirms provider acceptance', async () => 
  assert.equal(payload.reply_to, 'example@example.com');
  assert.match(payload.text, /Launch information please/);
 });
+test('labels the email with the chosen app, defaulting to the TGD Trades beta', async () => {
+ const subjects = [];
+ const capture = async (_, init) => { const body = JSON.parse(init.body); subjects.push([body.subject, body.text.split('\n')[0]]); return Response.json({ id: 'test-delivery' }); };
+ await handleEnquiry(request({ App: 'TAD The Business (register interest)' }), env, capture);
+ await handleEnquiry(request(), env, capture);
+ await handleEnquiry(request({ App: 'something made up' }), env, capture);
+ assert.deepEqual(subjects, [
+  ['Website enquiry: TAD The Business (register interest)', 'About: TAD The Business (register interest)'],
+  ['Website enquiry: TGD Trades (beta application)', 'About: TGD Trades (beta application)'],
+  ['Website enquiry: TGD Trades (beta application)', 'About: TGD Trades (beta application)'],
+ ]);
+});
 test('accepts a phone contact without setting an email reply-to', async () => {
  const response = await handleEnquiry(request({ Contact: '07700 900000' }), env, async (_, init) => {
   assert.equal(JSON.parse(init.body).reply_to, undefined);

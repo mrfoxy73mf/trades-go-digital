@@ -51,20 +51,29 @@ const faqs = [
 <!doctype html>
 <html lang="en-GB">
   <head>
-    <BaseHead title={`Support | ${SITE_TITLE}`} description="Support and self-help for TGD Trades subscribers." />
+    <BaseHead title={`Support | ${SITE_TITLE}`} description="Support and self-help for TGD Trades and TAD The Business." />
   </head>
   <body class="support-page">
     <Header />
     <main class="support-main">
       <section class="intro">
         <p class="eyebrow">Trades Go Digital</p>
-        <h1>TGD Trades Support</h1>
-        <p>This page is for TGD Trades beta members. Find answers below. To get help with your account or report a problem, open <strong>Help &amp; Support → Support</strong> inside the app.</p>
+        <h1>Support</h1>
+        <p>Help for our business apps. Choose your app below.</p>
+      </section>
+      <section aria-labelledby="tgd-support-title">
+        <h2 id="tgd-support-title">TGD Trades</h2>
+        <p>For beta members. Find answers below. To get help with your account or report a problem, open <strong>Help &amp; Support → Support</strong> inside the app.</p>
         <p>Not a member yet? TGD Trades is in an invite-only beta with 10 founding places.</p>
         <a class="support-button" href="/contact/#tgd-enquiry">Apply for a beta place</a>
       </section>
+      <section aria-labelledby="tad-support-title">
+        <h2 id="tad-support-title">TAD The Business</h2>
+        <p>TAD The Business is coming soon. Questions before launch? Get in touch and we'll reply personally.</p>
+        <a class="support-button" href="/contact/?app=tad#tgd-enquiry">Ask about TAD The Business</a>
+      </section>
       <section aria-labelledby="help-title">
-        <h2 id="help-title">Self-help</h2>
+        <h2 id="help-title">TGD Trades self-help</h2>
         <p>In TGD Trades, select <strong>Help &amp; Guide</strong> on any page for a guide to that screen.</p>
         <div class="faq-grid">
           {faqs.map(({ question, answer }) => (
