@@ -5,7 +5,6 @@ import Footer from "../components/Footer.astro";
 import { CONTACT_EMAIL, SITE_TITLE } from "../consts";
 
 export const prerender = true;
-const appUrl = "https://president-trades.onrender.com";
 const faqs = [
 	{
 		question: "Do I need internet on site?",
@@ -60,14 +59,13 @@ const faqs = [
       <section class="intro">
         <p class="eyebrow">Trades Go Digital</p>
         <h1>TGD Trades Support</h1>
-        <p>This page is for existing TGD Trades subscribers. Find answers below or open Subscriber Support to get help with your account or report a problem.</p>
-        <a class="support-button" href="/support">Subscriber Support</a>
-        <p>You’ll need to sign in to TGD Trades to use the support portal.</p>
-        <p>Not a subscriber yet? <a href="/contact">Contact us about TGD Trades</a>.</p>
+        <p>This page is for TGD Trades beta members. Find answers below. To get help with your account or report a problem, open <strong>Help &amp; Support → Support</strong> inside the app.</p>
+        <p>Not a member yet? TGD Trades is in an invite-only beta with 10 founding places.</p>
+        <a class="support-button" href="/contact/#tgd-enquiry">Apply for a beta place</a>
       </section>
       <section aria-labelledby="help-title">
         <h2 id="help-title">Self-help</h2>
-        <p>Open <a href={appUrl}>TGD Trades</a>, sign in and select <strong>Help &amp; Guide</strong> in the app.</p>
+        <p>In TGD Trades, select <strong>Help &amp; Guide</strong> on any page for a guide to that screen.</p>
         <div class="faq-grid">
           {faqs.map(({ question, answer }) => (
             <article>
