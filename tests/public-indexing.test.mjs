@@ -1,34 +1,29 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { ARCHIVED_PAGES, ARCHIVED_ROUTES, normalizePath, PUBLIC_ENDPOINTS, PUBLIC_PAGES } from "../src/site-routes.mjs";
 
-const publicPages = [
-  "/business-tools/",
-  "/business-tools/pricing/",
-  "/business-tools/feedback/",
-  "/business-tools/support/",
-  "/business-tools/terms/",
-  "/pdf-maker/",
-  "/logo-maker/",
-];
-
-test("the public homepage and business tools are available to search engines", async () => {
-  const [workerSource, astroConfig, robots] = await Promise.all([
+test("the sitemap and access rules show the current products and supporting pages", async () => {
+  const [worker, config, robots] = await Promise.all([
     readFile(new URL("../scripts/create-locked-worker.mjs", import.meta.url), "utf8"),
     readFile(new URL("../astro.config.mjs", import.meta.url), "utf8"),
     readFile(new URL("../public/robots.txt", import.meta.url), "utf8"),
   ]);
 
-  for (const path of publicPages) {
-    assert.match(workerSource, new RegExp(`"${path.replaceAll("/", "\\/")}"`), `${path} must bypass the password gate`);
-    assert.match(astroConfig, new RegExp(`"${path.replaceAll("/", "\\/")}"`), `${path} must appear in the sitemap`);
+  assert.deepEqual(PUBLIC_PAGES, [
+    "/", "/tgd", "/tad-the-business", "/pricing", "/contact", "/support-centre", "/terms-and-conditions",
+  ]);
+  assert.equal(normalizePath("/tgd/"), "/tgd");
+  assert.match(config, /PUBLIC_PAGES\.includes\(normalizePath/);
+  assert.match(worker, /JSON\.stringify\(\[\.\.\.PUBLIC_PAGES, \.\.\.PUBLIC_ENDPOINTS\]\)/);
+  assert.match(worker, /ARCHIVED_PAGES\.has\(pathname\) \|\| ARCHIVED_ROUTES\.some/);
+  assert.doesNotMatch(worker, /Response\.redirect/);
+  for (const path of [...PUBLIC_PAGES, ...PUBLIC_ENDPOINTS]) {
+    assert.ok(!ARCHIVED_PAGES.includes(path), path);
+    assert.ok(!ARCHIVED_ROUTES.some((route) => path === route || path.startsWith(route + "/")), path);
   }
-
-  assert.equal(publicPages.length, 7);
-  assert.match(workerSource, /url\.pathname === "\/"/);
-  assert.match(workerSource, /Response\.redirect\(new URL\("\/business-tools\/", url\), 301\)/);
-  assert.doesNotMatch(workerSource, /^\s*"\/support\/?",\s*$/m, "the separate site support page must remain locked");
-
+  assert.ok(!PUBLIC_PAGES.includes("/support"), "subscriber support stays out of the sitemap");
+  assert.ok(!PUBLIC_ENDPOINTS.includes("/api/support/admin/tickets"), "admin support stays password-gated");
   assert.match(robots, /User-agent:\s*\*/i);
   assert.match(robots, /Allow:\s*\//i);
   assert.match(robots, /Sitemap:\s*https:\/\/trades-go-digital\.co\.uk\/sitemap-index\.xml/i);

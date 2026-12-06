@@ -1,35 +1,18 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { ARCHIVED_PAGES, ARCHIVED_ROUTES, PUBLIC_ENDPOINTS, PUBLIC_PAGES } from "../src/site-routes.mjs";
+
 const workerPath = join(process.cwd(), "dist", "locked-worker.js");
 
 const worker = String.raw`import astroWorker from "./_worker.js/index.js";
 
 const USERNAME = "president";
 const REALM = "Trades Go Digital";
-const PUBLIC_EXACT_PATHS = new Set([
-	"/business-tools",
-	"/business-tools/",
-	"/business-tools/pricing",
-	"/business-tools/pricing/",
-	"/business-tools/feedback",
-	"/business-tools/feedback/",
-	"/business-tools/support",
-	"/business-tools/support/",
-	"/business-tools/terms",
-	"/business-tools/terms/",
-	"/logo-maker",
-	"/logo-maker/",
-	"/pdf-maker",
-	"/pdf-maker/",
-	"/api/business-tools-feedback",
-	"/api/logo-payment/checkout",
-	"/api/logo-payment/verify",
-	"/api/pdf-payment/checkout",
-	"/api/pdf-payment/verify",
-	"/favicon.svg",
-]);
-const PUBLIC_PATH_PREFIXES = ["/_astro/", "/images/", "/fonts/"];
+const PUBLIC_EXACT_PATHS = new Set(${JSON.stringify([...PUBLIC_PAGES, ...PUBLIC_ENDPOINTS])});
+const ARCHIVED_PAGES = new Set(${JSON.stringify(ARCHIVED_PAGES)});
+const ARCHIVED_ROUTES = ${JSON.stringify(ARCHIVED_ROUTES)};
+const PUBLIC_PATH_PREFIXES = ["/_astro/", "/images/", "/fonts/", "/videos/"];
 
 const preventCaching = (response) => {
 	const result = new Response(response.body, response);
@@ -80,16 +63,17 @@ const isAuthorized = (request, env) => {
 
 export default {
 	async fetch(request, env, ctx) {
-		const url = new URL(request.url);
-		if (url.pathname === "/") {
-			return Response.redirect(new URL("/business-tools/", url), 302);
+		const requestPath = new URL(request.url).pathname;
+		const pathname = requestPath.endsWith("/") ? requestPath.slice(0, -1) || "/" : requestPath;
+		if (ARCHIVED_PAGES.has(pathname) || ARCHIVED_ROUTES.some((route) => pathname === route || pathname.startsWith(route + "/"))) {
+			return preventCaching(new Response("Page not found.", { status: 404 }));
 		}
 
-		const isPublicFulfilmentRoute =
-			PUBLIC_EXACT_PATHS.has(url.pathname) ||
-			PUBLIC_PATH_PREFIXES.some((prefix) => url.pathname.startsWith(prefix));
+		const isPublicRoute =
+			PUBLIC_EXACT_PATHS.has(pathname) ||
+			PUBLIC_PATH_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 
-		if (isPublicFulfilmentRoute) {
+		if (isPublicRoute) {
 			return astroWorker.fetch(request, env, ctx);
 		}
 

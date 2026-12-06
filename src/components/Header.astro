@@ -2,18 +2,11 @@
 import { TGD_APP_URL } from "../consts";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isLettingDesk = path.startsWith("/tgd-lettingdesk");
 const apps = [
- {name:"Business Tools",href:"/business-tools",detail:"Logo Maker and professional PDF Maker"},
  {name:"TGD Trades",href:"/tgd",detail:"Jobs, quotes and your business office"},
  {name:"TAD The Business",href:"/tad-the-business",detail:"Business management for your team"},
- {name:"TGD LettingDesk",href:"/tgd-lettingdesk",detail:"Property and agency management"},
- {name:"SafeWork AI",href:"/health-and-safety",detail:"Health and safety work-pack preparation"},
- {name:"PDF Maker",href:"/pdf-maker",detail:"Branded quotes, invoices and documents"},
- {name:"Logo Maker",href:"/logo-maker",detail:"Create your business identity"},
- {name:"Traffic Management",href:"/traffic-management",detail:"Traffic plans, drawings and guidance"},
 ];
-const active = (href: string) => path === href || (href === "/health-and-safety" && path.startsWith("/safework"));
+const active = (href: string) => path === href;
 ---
 <header class="tgd-navigation">
  <nav class="navigation-shell" aria-label="Primary navigation">
@@ -22,15 +15,14 @@ const active = (href: string) => path === href || (href === "/health-and-safety"
   <div class="navigation-links" id="tgd-navigation-links">
    <a class="navigation-link" href="/" aria-current={active("/") ? "page" : undefined}>Home</a>
    <details class="navigation-apps">
-    <summary class:list={{"apps-active":apps.some(app=>active(app.href))}}>Apps &amp; Tools <span aria-hidden="true">⌄</span></summary>
-    <div class="apps-panel"><p class="apps-label">Find the right tool for your business</p><div class="apps-grid">{apps.map(app=><a href={app.href} aria-current={active(app.href) ? "page" : undefined}><strong>{app.name}<span aria-hidden="true">↗</span></strong><small>{app.detail}</small></a>)}</div><a class="all-tools" href="/#explore">Explore everything <span aria-hidden="true">→</span></a></div>
+    <summary class:list={{"apps-active":apps.some(app=>active(app.href))}}>Business Apps <span aria-hidden="true">⌄</span></summary>
+    <div class="apps-panel"><p class="apps-label">Find the right app for your business</p><div class="apps-grid">{apps.map(app=><a href={app.href} aria-current={active(app.href) ? "page" : undefined}><strong>{app.name}<span aria-hidden="true">↗</span></strong><small>{app.detail}</small></a>)}</div><a class="all-tools" href="/#explore">Compare business apps <span aria-hidden="true">→</span></a></div>
    </details>
    <a class="navigation-link" href="/pricing" aria-current={active("/pricing") ? "page" : undefined}>Pricing</a>
-   <a class="navigation-link" href="/monthly-updates" aria-current={active("/monthly-updates") ? "page" : undefined}>Updates</a>
    <a class="navigation-link" href="/contact" aria-current={active("/contact") ? "page" : undefined}>Contact</a>
    <a class="navigation-link" href="/support-centre/" aria-current={active("/support-centre") ? "page" : undefined}>Support</a>
    <a class="navigation-link" href="/terms-and-conditions" aria-current={active("/terms-and-conditions") ? "page" : undefined}>Terms</a>
-   <a class="navigation-cta" href={isLettingDesk ? "/tgd-lettingdesk/#enquire" : TGD_APP_URL}>{isLettingDesk ? "Enquire about LettingDesk" : "Open TGD Trades"}<span aria-hidden="true">↗</span></a>
+   <a class="navigation-cta" href={TGD_APP_URL}>Open TGD Trades<span aria-hidden="true">↗</span></a>
   </div>
  </nav>
 </header>
