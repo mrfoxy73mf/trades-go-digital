@@ -2,6 +2,7 @@
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import TgdAppDemo from "../components/TgdAppDemo.astro";
 import { SITE_TITLE } from "../consts";
 
 export const prerender = false;
@@ -40,6 +41,8 @@ const tradeTypes = [
 	"Handymen",
 	"Property-maintenance businesses",
 	"Cleaning contractors",
+	"Window cleaners",
+	"Scaffolders",
 	"Solar-panel installers",
 	"Security & alarm installers",
 	"Appliance-repair engineers",
@@ -49,7 +52,35 @@ const tradeTypes = [
 	"Small construction & refurbishment firms",
 ];
 
+// Real trade photos (Unsplash, free licence) that cross-fade behind each section, top to bottom.
+// x / y = where the person is in the photo (0–100%), so they stay in view whatever the screen shape.
+const tradePhoto = (name: string, label: string, x: number, y: number) => ({
+	style: `--img:url('/images/trades/tgd-trade-${name}.webp');--img-sm:url('/images/trades/tgd-trade-${name}-sm.webp');--x:${x}%;--y:${y}%`,
+	label,
+});
+const sceneSets = {
+	videos: [tradePhoto("roofer", "Roofers", 70, 35), tradePhoto("scaffolder", "Scaffolders", 50, 30), tradePhoto("carpenter", "Carpenters & joiners", 65, 45)],
+	features: [tradePhoto("electrician", "Electricians", 78, 40), tradePhoto("plumber", "Plumbers", 58, 45), tradePhoto("bricklayer", "Bricklayers", 60, 30)],
+	faq: [tradePhoto("cleaner", "Cleaners", 65, 45), tradePhoto("painter-decorator", "Painters & decorators", 35, 45), tradePhoto("gardener", "Gardeners", 75, 35)],
+	cta: [tradePhoto("window-cleaner", "Window cleaners", 30, 50), tradePhoto("landscaper", "Landscapers", 50, 55)],
+};
+
 const operationsFeatures = [
+	{
+		label: "AUTO PARTS ORDERING",
+		title: "Supplier orders drafted for you",
+		text: "When a quote becomes a job, TGD Trades checks what is already on the van and drafts orders for the rest to your chosen suppliers. Review each draft before anything is sent.",
+	},
+	{
+		label: "TAP TO SPEAK",
+		title: "Run the office hands-free between jobs",
+		text: "Log a job, check your income or ask a trade question by voice. The AI Assistant can prepare quotes, write a polite chase email for an overdue invoice and read replies aloud.",
+	},
+	{
+		label: "SMART QUOTES",
+		title: "Quote from your own price list in minutes",
+		text: "Pick items from your materials and van stock, add labour and waste removal, and propose work dates the customer confirms when they accept. VAT is handled so you never charge it twice.",
+	},
 	{
 		label: "OFFICE MAILROOM",
 		title: "Supplier invoices and receipts land in the right place",
@@ -89,7 +120,7 @@ const operationsFeatures = [
 	<head>
 		<BaseHead
 			title="TGD Trades - Business Software Built for UK Tradesmen | Trades Go Digital"
-			description="TGD Trades is a business operating system for UK trades. One quote creates your job, calendar, PDFs, accounts and supplier orders automatically. Explore the app and register your interest."
+			description="TGD Trades is a business operating system for UK trades. One quote creates your job, calendar, PDFs, accounts and supplier orders automatically. Now in invite-only beta with 10 founding places: apply for yours."
 		/>
 		<meta property="og:site_name" content={SITE_TITLE} />
 		<meta property="og:locale" content="en_GB" />
@@ -106,22 +137,48 @@ const operationsFeatures = [
 				</div>
 				<div class="pt-cinematic-shade"></div>
 				<div class="pt-cinematic-status" aria-hidden="true">
-					<span class="status-job">Job assigned</span><span class="status-quote">Quote accepted</span><span class="status-team">Team on site</span><span class="status-paid">Invoice paid</span>
+					<div class="pt-notify pt-notify-quote">
+						<i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></svg></i>
+						<p><b>Quote accepted</b><span>Bathroom refit · £3,480</span></p><time>now</time>
+					</div>
+					<div class="pt-notify pt-notify-parts">
+						<i><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Zm-9 5L3 8m9 5 9-5m-9 5v8" /></svg></i>
+						<p><b>Parts ordered</b><span>6 items sent to your supplier</span></p><time>now</time>
+					</div>
+					<div class="pt-notify pt-notify-job">
+						<i><svg viewBox="0 0 24 24"><path d="M7 3v4m10-4v4M4 9h16M5 5h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" /></svg></i>
+						<p><b>Job booked</b><span>Mon–Wed · on your Work Calendar</span></p><time>now</time>
+					</div>
+					<div class="pt-notify pt-notify-paid">
+						<i><svg viewBox="0 0 24 24"><path d="M17 7.5A4.5 4.5 0 0 0 9 10v9m-3 0h12M6 14h8" /></svg></i>
+						<p><b>Invoice paid</b><span>£3,480 received · accounts updated</span></p><time>now</time>
+					</div>
 				</div>
 				<div class="pt-container pt-cinematic-content">
 					<div class="pt-cinematic-copy">
 						<img class="pt-cinematic-logo" src="/images/trades-go-digital-logo-stripe.png" alt="Trades Go Digital" />
+						<a class="pt-beta-badge" href="#interest"><span class="pt-beta-dot" aria-hidden="true"></span><strong>Invite-only beta</strong><span>Only 10 founding places</span><em>Apply now <span aria-hidden="true">→</span></em></a>
 						<p class="pt-eyebrow">TGD Trades · Built for UK trades</p>
 						<h1 id="tgd-title">One platform. Every trade. Every job.</h1>
 						<p>Built from real experience to help UK trades manage customers, jobs, teams, quotes, invoices and paperwork—all in one connected platform.</p>
 						<div class="pt-intro-actions">
-							<a class="pt-action pt-action-primary" href="#features">Explore the platform</a>
+							<a class="pt-action pt-action-primary" href="#interest">Apply for a beta place</a>
+							<a class="pt-action pt-action-secondary" href="#demo">Try the demo app</a>
 							<a class="pt-action pt-action-secondary" href="#videos">See how it works</a>
 						</div>
-						<p class="pt-price-note"><strong>£40 per month.</strong> Cancel anytime.</p>
+						<p class="pt-price-note">We're opening TGD Trades to a small first group by personal invite. <strong>£40 per month.</strong> Cancel anytime.</p>
 					</div>
 				</div>
 				<button id="pt-hero-toggle" class="pt-hero-toggle" type="button" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> Pause background</button>
+			</section>
+
+			<section id="demo" class="pt-section pt-app-demo" aria-labelledby="app-demo-title">
+				<div class="pt-container">
+					<p class="pt-eyebrow">Interactive demo · no sign-up</p>
+					<h2 id="app-demo-title">Try TGD Trades for yourself.</h2>
+					<p class="pt-app-demo-lead">Press the button and click around a working copy of the app: the dashboard, AI Assistant, Work Calendar, jobs, quotes, van stock, Business Office and Help &amp; Support. It's filled with sample data for a made-up plumbing firm, so nothing you do is saved or sent.</p>
+					<TgdAppDemo />
+				</div>
 			</section>
 
 			<section class="pt-section pt-trades" aria-labelledby="trades-title">
@@ -149,7 +206,10 @@ const operationsFeatures = [
 				<button id="pt-trades-toggle" class="pt-trades-toggle" type="button" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> Pause trade procession</button>
 			</section>
 
-			<section id="videos" class="pt-section pt-video-library" aria-labelledby="demo-title">
+			<section id="videos" class="pt-section pt-video-library pt-scene" aria-labelledby="demo-title">
+				<div class={`pt-scene-slides pt-slides-${sceneSets.videos.length}`} aria-hidden="true">
+					{sceneSets.videos.map((s) => <div class="pt-scene-slide" style={s.style}><span class="pt-scene-tag">On site: {s.label}</span></div>)}
+				</div>
 				<div class="pt-container">
 					<div class="pt-video-library-heading">
 						<p class="pt-eyebrow">Watch at your own pace</p>
@@ -173,7 +233,10 @@ const operationsFeatures = [
 				</div>
 			</section>
 
-			<section id="features" class="pt-section pt-operations" aria-labelledby="operations-title">
+			<section id="features" class="pt-section pt-operations pt-scene" aria-labelledby="operations-title">
+				<div class={`pt-scene-slides pt-slides-${sceneSets.features.length}`} aria-hidden="true">
+					{sceneSets.features.map((s) => <div class="pt-scene-slide" style={s.style}><span class="pt-scene-tag">On site: {s.label}</span></div>)}
+				</div>
 				<div class="pt-container">
 					<p class="pt-eyebrow">More than job sheets</p>
 					<h2 id="operations-title">Run the back office from the same app.</h2>
@@ -190,7 +253,10 @@ const operationsFeatures = [
 				</div>
 			</section>
 
-			<section class="pt-section pt-faq" aria-labelledby="faq-title">
+			<section class="pt-section pt-faq pt-scene" aria-labelledby="faq-title">
+				<div class={`pt-scene-slides pt-slides-${sceneSets.faq.length}`} aria-hidden="true">
+					{sceneSets.faq.map((s) => <div class="pt-scene-slide" style={s.style}><span class="pt-scene-tag">On site: {s.label}</span></div>)}
+				</div>
 				<div class="pt-container">
 					<p class="pt-eyebrow">Straight answers</p>
 					<h2 id="faq-title">Before you get started</h2>
@@ -198,17 +264,22 @@ const operationsFeatures = [
 						<article><h3>Can I use it on site?</h3><p>Yes. TGD Trades is designed for phones, tablets and computers, so your job details stay close wherever you are working.</p></article>
 						<article><h3>Does it replace my accountant?</h3><p>No. It keeps your records organised and produces clear reports that make working with your accountant easier.</p></article>
 						<article><h3>What happens to supplier emails?</h3><p>The AI Mailroom reads attached invoices and receipts, files them in the Business Office and helps keep connected material prices current.</p></article>
-			<article><h3>Am I tied into a contract?</h3><p>No. You can cancel anytime—there is no long-term contract.</p></article>
+						<article><h3>Am I tied into a contract?</h3><p>No. You can cancel anytime—there is no long-term contract.</p></article>
+						<article><h3>How do I get access?</h3><p>TGD Trades is in an invite-only beta. Apply for a place and tell us about your trade. If you're selected, we'll send you a personal invite code to create your account.</p></article>
+						<article><h3>Why only 10 places?</h3><p>Starting small means every founding member gets direct support from us, and their feedback shapes the app. We plan to open more places in later waves.</p></article>
 					</div>
 				</div>
 			</section>
 
-			<section id="waiting-list" class="pt-final-cta">
+			<section id="waiting-list" class="pt-final-cta pt-scene pt-scene-centred">
+				<div class={`pt-scene-slides pt-slides-${sceneSets.cta.length}`} aria-hidden="true">
+					{sceneSets.cta.map((s) => <div class="pt-scene-slide" style={s.style}><span class="pt-scene-tag">On site: {s.label}</span></div>)}
+				</div>
 				<div id="interest" class="pt-container">
-					<p class="pt-eyebrow">Ready to begin?</p>
-					<h2>Put TGD Trades to work in your business.</h2>
-					<p>TGD Trades is being prepared for launch. Contact us to show your interest and tell us what your trade business needs.</p>
-					<a class="pt-action pt-action-primary" href="/contact/#tgd-enquiry">Show your interest in TGD Trades</a>
+					<p class="pt-eyebrow">Invite-only beta · 10 founding places</p>
+					<h2>Be one of the first 10 trades on TGD Trades.</h2>
+					<p>We're inviting a small founding group to use TGD Trades first. Tell us about your trade business and what you need help with. If you're selected, we'll send you a personal invite code to set up your account.</p>
+					<a class="pt-action pt-action-primary" href="/contact/#tgd-enquiry">Apply for a beta place</a>
 				</div>
 			</section>
 		</main>
@@ -3216,10 +3287,59 @@ body.tgd-shared-background .tgd-navigation button:focus-visible{outline-color:#2
 	.pt-cinematic-copy .pt-price-note{margin-top:20px;color:#dbeafe}
 	.pt-cinematic-copy .pt-intro-actions{justify-content:flex-start;margin-top:30px}
 	.pt-cinematic-copy .pt-action-secondary{border-color:rgba(255,255,255,.65);background:rgba(3,8,18,.62);color:#fff}
-	.pt-cinematic-status{position:absolute;inset:0;z-index:-1;pointer-events:none}
-	.pt-cinematic-status span{position:absolute;padding:9px 14px;border:1px solid rgba(110,231,255,.4);border-radius:8px;background:rgba(4,15,30,.84);color:#e6fbff;font-size:.78rem;font-weight:900;letter-spacing:.04em;box-shadow:0 10px 28px rgba(0,0,0,.35);backdrop-filter:blur(8px);animation:pt-status-float 7s ease-in-out infinite}
-	.pt-cinematic-status span::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#20c9ff;box-shadow:0 0 12px #20c9ff}
-	.pt-cinematic-status .status-job{top:20%;right:8%}.pt-cinematic-status .status-quote{top:39%;right:20%;animation-delay:-2s}.pt-cinematic-status .status-team{right:6%;bottom:28%;animation-delay:-4s}.pt-cinematic-status .status-paid{right:27%;bottom:12%;border-color:rgba(249,115,22,.55);animation-delay:-6s}.pt-cinematic-status .status-paid::before{background:#f97316;box-shadow:0 0 12px #f97316}
+	/* Live app notifications over the hero video */
+	.pt-cinematic-status{position:absolute;top:50%;right:clamp(24px,5vw,80px);z-index:1;display:grid;gap:14px;width:340px;transform:translateY(-50%);pointer-events:none}
+	.pt-notify{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:12px;padding:13px 16px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(10,18,32,.84);box-shadow:0 18px 40px rgba(0,0,0,.45);backdrop-filter:blur(14px);opacity:0;animation:pt-notify 12s cubic-bezier(.2,.8,.2,1) infinite}
+	.pt-notify i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#20c9ff}
+	.pt-notify svg{width:22px;height:22px;fill:none;stroke:#03111f;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+	.pt-notify p{margin:0;max-width:none;font-size:inherit;line-height:1.3}
+	.pt-notify b{display:block;color:#fff;font-size:.98rem;font-weight:900}
+	.pt-notify p span{display:block;color:#b8c7da;font-size:.84rem;font-weight:600}
+	.pt-notify time{align-self:start;color:#8193aa;font-size:.72rem;font-weight:700}
+	.pt-notify-quote i{background:#22c55e}
+	.pt-notify-parts{animation-delay:1.6s}
+	.pt-notify-job{animation-delay:3.2s}.pt-notify-job i{background:#a78bfa}
+	.pt-notify-paid{animation-delay:4.8s;border-color:rgba(249,115,22,.5)}.pt-notify-paid i{background:#f97316}
+	@keyframes pt-notify{0%{opacity:0;transform:translateX(48px) scale(.96)}5%{opacity:1;transform:none}62%{opacity:1;transform:none}70%{opacity:0;transform:translateY(-12px) scale(.98)}100%{opacity:0}}
+	/* Beta urgency badge */
+	.pt-beta-badge{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 18px;padding:9px 18px 9px 13px;border:1px solid rgba(249,115,22,.7);border-radius:999px;background:linear-gradient(90deg,rgba(249,115,22,.26),rgba(249,115,22,.08));color:#ffedd5;font-size:.92rem;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pt-badge-glow 2.8s ease-in-out infinite}
+	.pt-beta-badge strong{color:#fff;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+	.pt-beta-badge em{color:#fdba74;font-style:normal;font-weight:900}
+	.pt-beta-badge:hover em,.pt-beta-badge:focus-visible em{color:#fff}
+	.pt-beta-dot{width:10px;height:10px;border-radius:50%;background:#f97316;box-shadow:0 0 0 0 rgba(249,115,22,.7);animation:pt-dot-pulse 1.6s infinite}
+	@keyframes pt-dot-pulse{70%{box-shadow:0 0 0 10px rgba(249,115,22,0)}100%{box-shadow:0 0 0 0 rgba(249,115,22,0)}}
+	@keyframes pt-badge-glow{50%{border-color:#fb923c;box-shadow:0 0 26px rgba(249,115,22,.38),0 10px 30px rgba(0,0,0,.35)}}
+	@media(max-width:1180px){.pt-cinematic-status{display:none}}
+	@media(max-width:620px){.pt-beta-badge{gap:4px 10px;padding:10px 14px;border-radius:14px;font-size:.88rem}}
+	/* Trade scenes: a different trade at work behind each section, top to bottom */
+	.pt-landing>section.pt-scene{position:relative;isolation:isolate;overflow:hidden;background:#030812}
+	.pt-scene-slides{position:absolute;inset:0 0 auto 0;z-index:0;height:min(100%,820px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+	.pt-scene .pt-scene-tag{top:18px;bottom:auto}
+	.pt-scene-centred .pt-scene-slides{-webkit-mask-image:none;mask-image:none}
+	.pt-scene-slide{--shade:linear-gradient(90deg,rgba(2,7,16,.74) 0%,rgba(2,7,16,.4) 40%,rgba(2,7,16,.04) 100%);position:absolute;inset:0;opacity:0;background:var(--shade),linear-gradient(180deg,rgba(2,7,16,.7),rgba(2,7,16,0) 10%,rgba(2,7,16,0) 90%,rgba(2,7,16,.7)),var(--photo) var(--x,100%) var(--y,50%)/cover no-repeat;filter:brightness(1.12);--photo:var(--img)}
+	.pt-scene-centred .pt-scene-slide{--shade:radial-gradient(ellipse at center,rgba(2,7,16,.66) 0%,rgba(2,7,16,.4) 45%,rgba(2,7,16,.08) 100%)}
+	/* Let the photos show through the cards, and keep text crisp over brighter photos */
+	.pt-scene .pt-operations-grid article,.pt-scene .pt-faq-grid article{background:rgba(4,9,18,.66);backdrop-filter:blur(6px)}
+	.pt-scene .pt-eyebrow,.pt-scene h2,.pt-scene .pt-container>p,.pt-scene .pt-video-library-heading p{text-shadow:0 2px 14px rgba(0,0,0,.85)}
+	/* Slow cross-fade: each photo holds ~6s */
+	.pt-slides-1 .pt-scene-slide{opacity:1}
+	.pt-slides-2 .pt-scene-slide{animation:pt-slide-2 12s ease-in-out infinite}
+	.pt-slides-3 .pt-scene-slide{animation:pt-slide-3 18s ease-in-out infinite}
+	.pt-scene-slides .pt-scene-slide:nth-child(1){animation-delay:-1s}.pt-scene-slides .pt-scene-slide:nth-child(2){animation-delay:5s}.pt-scene-slides .pt-scene-slide:nth-child(3){animation-delay:11s}
+	@keyframes pt-slide-2{0%{opacity:0}8%{opacity:1}50%{opacity:1}58%{opacity:0}100%{opacity:0}}
+	@keyframes pt-slide-3{0%{opacity:0}6%{opacity:1}33.3%{opacity:1}39%{opacity:0}100%{opacity:0}}
+	@media(prefers-reduced-motion:reduce){.pt-scene-slide{animation:none!important}.pt-scene-slide:first-child{opacity:1}}
+	/* Interactive app demo */
+	.pt-landing>section.pt-app-demo{padding-block:clamp(64px,7vw,96px);background:radial-gradient(ellipse at 50% 0%,rgba(249,115,22,.16),transparent 60%),linear-gradient(180deg,#050b16,#081226)}
+	.pt-app-demo>.pt-container{width:min(1240px,calc(100% - 40px));text-align:center}
+	.pt-app-demo .pt-eyebrow{display:block;margin-inline:auto;text-align:center}
+	.pt-app-demo h2{max-width:none;margin:8px auto 14px;font-size:clamp(2.2rem,4.2vw,4rem);text-align:center}
+	.pt-app-demo-lead{max-width:760px;margin:0 auto;color:#bdcbe0;font-size:1.06rem}
+	@media(max-width:620px){.pt-app-demo>.pt-container{width:calc(100% - 20px)}}
+	.pt-landing>section.pt-scene>.pt-container{position:relative;z-index:1}
+	.pt-scene-tag{position:absolute;right:24px;bottom:18px;z-index:2;max-width:none;margin:0;padding:6px 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(2,7,16,.72);color:#cbd5e1;font-size:.72rem;font-weight:800;letter-spacing:.07em;line-height:1.3;text-transform:uppercase;backdrop-filter:blur(6px)}
+	.pt-scene-tag::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#f97316;vertical-align:1px}
+	@media(max-width:900px){.pt-scene-slide{--shade:linear-gradient(rgba(2,7,16,.5),rgba(2,7,16,.5));--photo:var(--img-sm)}.pt-scene .pt-scene-tag{right:auto;left:16px;top:14px;bottom:auto;font-size:.66rem}}
 	.pt-hero-toggle{position:absolute;right:24px;bottom:24px;z-index:3;padding:10px 14px!important;border:1px solid rgba(32,201,255,.55)!important;border-radius:999px!important;background:rgba(2,7,16,.82)!important;color:#fff!important;font-weight:800;box-shadow:none!important;backdrop-filter:blur(8px);cursor:pointer}
 	.pt-video-library{padding-block:clamp(64px,7vw,96px);background:linear-gradient(180deg,rgba(3,8,18,.96),rgba(8,13,24,.9))}
 	.pt-video-library>.pt-container{width:min(1440px,calc(100% - 56px))}
@@ -3245,5 +3365,5 @@ body.tgd-shared-background .tgd-navigation button:focus-visible{outline-color:#2
 	@keyframes pt-status-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-8px,-7px,0)}}
 	@media(max-width:900px){.pt-cinematic-hero{min-height:760px}.pt-cinematic-media video,.pt-trades-procession video{display:none}.pt-cinematic-shade{background:linear-gradient(90deg,rgba(2,7,16,.95),rgba(2,7,16,.68)),linear-gradient(0deg,rgba(2,5,12,.82),transparent)}.pt-cinematic-copy{max-width:720px}.pt-cinematic-status span{display:none}.pt-video-library>.pt-container,.pt-trades>.pt-container{width:min(100% - 32px,760px)}.pt-video-library .pt-demo-selector{grid-template-columns:1fr 1fr}.pt-trades-toggle{display:none}}
 	@media(max-width:620px){.pt-cinematic-hero{min-height:720px}.pt-cinematic-content{padding:80px 0}.pt-cinematic-copy{padding:28px 20px}.pt-cinematic-copy h1{font-size:clamp(2.8rem,15vw,4.4rem)}.pt-cinematic-copy .pt-intro-actions{display:grid}.pt-cinematic-copy .pt-action{width:100%}.pt-hero-toggle{right:14px;bottom:14px}.pt-video-library .pt-demo-selector{grid-template-columns:1fr}.pt-video-library .pt-demo-video{border-radius:10px}}
-	@media(prefers-reduced-motion:reduce){.pt-cinematic-media video,.pt-trades-procession video{display:none}.pt-cinematic-status span{animation:none}.pt-hero-toggle,.pt-trades-toggle{display:none}}
+	@media(prefers-reduced-motion:reduce){.pt-cinematic-media video,.pt-trades-procession video{display:none}.pt-notify{animation:none;opacity:1}.pt-beta-badge,.pt-beta-dot{animation:none}.pt-hero-toggle,.pt-trades-toggle{display:none}}
 </style>
