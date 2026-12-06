@@ -9,7 +9,8 @@ if (accessToken && await verifySupportToken(accessToken, env.SUPPORT_PORTAL_SECR
 	return Astro.redirect("/support");
 }
 const subscriber = await verifySupportToken(Astro.cookies.get(SUPPORT_COOKIE)?.value, env.SUPPORT_PORTAL_SECRET);
-if (!subscriber) return Astro.redirect("https://president-trades.onrender.com");
+// Not signed in through the app: send visitors to the public Support page, not into the app itself.
+if (!subscriber) return Astro.redirect("/support-centre/");
 ---
 <!doctype html><html lang="en-GB"><head><BaseHead title="Support Centre | Trades Go Digital" description="Get help with TGD Trades, ask a question or create a support ticket." /></head>
 <body><header><a href="/" aria-label="Trades Go Digital home"><img src="/images/trades-go-digital-logo-stripe.png" alt="Trades Go Digital" /></a><a class="login" href="https://president-trades.onrender.com">Return to TGD Trades</a></header>

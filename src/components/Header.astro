@@ -1,5 +1,4 @@
 ---
-import { TGD_APP_URL } from "../consts";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const apps = [
@@ -22,7 +21,7 @@ const active = (href: string) => path === href;
    <a class="navigation-link" href="/contact" aria-current={active("/contact") ? "page" : undefined}>Contact</a>
    <a class="navigation-link" href="/support-centre/" aria-current={active("/support-centre") ? "page" : undefined}>Support</a>
    <a class="navigation-link" href="/terms-and-conditions" aria-current={active("/terms-and-conditions") ? "page" : undefined}>Terms</a>
-   <a class="navigation-cta" href={TGD_APP_URL}>Open TGD Trades<span aria-hidden="true">↗</span></a>
+   <a class="navigation-cta" href="/contact/#tgd-enquiry">Apply for the beta</a>
   </div>
  </nav>
 </header>
