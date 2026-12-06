@@ -65,6 +65,18 @@ const sceneSets = {
 	cta: [tradePhoto("window-cleaner", "Window cleaners", 30, 50)],
 };
 
+// Hero pop-ups: one job from quote to filed, shown as two rounds of four.
+const jobJourney = [
+	{ title: "Quote created", text: "Bathroom refit · £3,480", colour: "#20c9ff", icon: "M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Zm0 0v5h5M9 13h6m-6 4h4" },
+	{ title: "Sent to your client", text: "By email, with a link to accept", colour: "#38bdf8", icon: "M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" },
+	{ title: "Job accepted", text: "Mrs Patel accepted online", colour: "#22c55e", icon: "M20 6 9 17l-5-5" },
+	{ title: "Job pack ready", text: "Created automatically by TGD Trades", colour: "#a78bfa", icon: "M21 8 12 3 3 8v8l9 5 9-5V8Zm-9 5L3 8m9 5 9-5m-9 5v8" },
+	{ title: "Job underway", text: "Day 1 of 3 · on your Work Calendar", colour: "#fbbf24", icon: "M7 3v4m10-4v4M4 9h16M5 5h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" },
+	{ title: "Sign-off sheet signed", text: "Client signed it on site", colour: "#2dd4bf", icon: "M3 21h4L18.5 9.5a2.1 2.1 0 0 0-3-3L4 18v3Zm11-13 3 3" },
+	{ title: "Invoice paid", text: "£3,480 received", colour: "#f97316", icon: "M17 7.5A4.5 4.5 0 0 0 9 10v9m-3 0h12M6 14h8" },
+	{ title: "Saved to your Office", text: "Every document filed automatically", colour: "#4ade80", icon: "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" },
+];
+
 const operationsFeatures = [
 	{
 		label: "AUTO PARTS ORDERING",
@@ -122,22 +134,12 @@ const operationsFeatures = [
 				</div>
 				<div class="pt-cinematic-shade"></div>
 				<div class="pt-cinematic-status" aria-hidden="true">
-					<div class="pt-notify pt-notify-quote">
-						<i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></svg></i>
-						<p><b>Quote accepted</b><span>Bathroom refit · £3,480</span></p><time>now</time>
-					</div>
-					<div class="pt-notify pt-notify-parts">
-						<i><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Zm-9 5L3 8m9 5 9-5m-9 5v8" /></svg></i>
-						<p><b>Parts ordered</b><span>6 items sent to your supplier</span></p><time>now</time>
-					</div>
-					<div class="pt-notify pt-notify-job">
-						<i><svg viewBox="0 0 24 24"><path d="M7 3v4m10-4v4M4 9h16M5 5h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" /></svg></i>
-						<p><b>Job booked</b><span>Mon–Wed · on your Work Calendar</span></p><time>now</time>
-					</div>
-					<div class="pt-notify pt-notify-paid">
-						<i><svg viewBox="0 0 24 24"><path d="M17 7.5A4.5 4.5 0 0 0 9 10v9m-3 0h12M6 14h8" /></svg></i>
-						<p><b>Invoice paid</b><span>£3,480 received · accounts updated</span></p><time>now</time>
-					</div>
+					{jobJourney.map((step, i) => (
+						<div class="pt-notify" style={`--c:${step.colour};--d:${(i % 4) * 1.4 + Math.floor(i / 4) * 12}s;grid-row:${(i % 4) + 1}`}>
+							<i><svg viewBox="0 0 24 24"><path d={step.icon} /></svg></i>
+							<p><b>{step.title}</b><span>{step.text}</span></p><time>Step {i + 1}</time>
+						</div>
+					))}
 				</div>
 				<div class="pt-container pt-cinematic-content">
 					<div class="pt-cinematic-copy">
@@ -3246,11 +3248,13 @@ body.tgd-shared-background .tgd-navigation button:focus-visible{outline-color:#2
 	.pt-notify b{display:block;color:#fff;font-size:.98rem;font-weight:900}
 	.pt-notify p span{display:block;color:#b8c7da;font-size:.84rem;font-weight:600}
 	.pt-notify time{align-self:start;color:#8193aa;font-size:.72rem;font-weight:700}
-	.pt-notify-quote i{background:#22c55e}
-	.pt-notify-parts{animation-delay:1.6s}
-	.pt-notify-job{animation-delay:3.2s}.pt-notify-job i{background:#a78bfa}
-	.pt-notify-paid{animation-delay:4.8s;border-color:rgba(249,115,22,.5)}.pt-notify-paid i{background:#f97316}
-	@keyframes pt-notify{0%{opacity:0;transform:translateX(48px) scale(.96)}5%{opacity:1;transform:none}62%{opacity:1;transform:none}70%{opacity:0;transform:translateY(-12px) scale(.98)}100%{opacity:0}}
+	/* 8 steps in two rounds of 4 sharing the same 4 rows: steps 1–4 pop in, fade, then 5–8 take their place */
+	.pt-cinematic-status{grid-template-rows:repeat(4,auto)}
+	.pt-notify{grid-column:1;animation:pt-notify 24s cubic-bezier(.2,.8,.2,1) infinite;animation-delay:var(--d,0s)}
+	.pt-notify i{background:var(--c,#20c9ff)}
+	.pt-notify time{color:var(--c,#8193aa);text-transform:uppercase;letter-spacing:.06em}
+	@keyframes pt-notify{0%{opacity:0;transform:translateX(48px) scale(.96)}2.5%{opacity:1;transform:none}36%{opacity:1;transform:none}41%{opacity:0;transform:translateY(-12px) scale(.98)}100%{opacity:0}}
+	@media(prefers-reduced-motion:reduce){.pt-notify:nth-child(n+5){display:none}}
 	/* Beta urgency badge */
 	.pt-beta-badge{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 18px;padding:9px 18px 9px 13px;border:1px solid rgba(249,115,22,.7);border-radius:999px;background:linear-gradient(90deg,rgba(249,115,22,.26),rgba(249,115,22,.08));color:#ffedd5;font-size:.92rem;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pt-badge-glow 2.8s ease-in-out infinite}
 	.pt-beta-badge strong{color:#fff;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
