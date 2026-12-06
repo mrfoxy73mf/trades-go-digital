@@ -13,6 +13,11 @@ const PUBLIC_EXACT_PATHS = new Set(${JSON.stringify([...PUBLIC_PAGES, ...PUBLIC_
 const ARCHIVED_PAGES = new Set(${JSON.stringify(ARCHIVED_PAGES)});
 const ARCHIVED_ROUTES = ${JSON.stringify(ARCHIVED_ROUTES)};
 const PUBLIC_PATH_PREFIXES = ["/_astro/", "/images/", "/fonts/", "/videos/"];
+// Only these private areas ask for the site password. Any other unknown address
+// (a typo, an old link) gets the friendly "page not found" page instead of a password box.
+const PRIVATE_PATH_PREFIXES = ["/api/", "/fulfilment/", "/safework/"];
+const isPrivatePath = (pathname) =>
+	PRIVATE_PATH_PREFIXES.some((prefix) => pathname.startsWith(prefix) || pathname === prefix.slice(0, -1));
 
 const preventCaching = (response) => {
 	const result = new Response(response.body, response);
@@ -61,6 +66,13 @@ const isAuthorized = (request, env) => {
 	return false;
 };
 
+// Fetch the site's /404 page and send it with a real 404 status.
+const renderNotFound = async (request, env, ctx) => {
+	const notFoundUrl = new URL("/404", request.url);
+	const page = await astroWorker.fetch(new Request(notFoundUrl, { method: "GET", headers: { Accept: "text/html" } }), env, ctx);
+	return new Response(page.body, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } });
+};
+
 export default {
 	async fetch(request, env, ctx) {
 		const requestPath = new URL(request.url).pathname;
@@ -75,6 +87,10 @@ export default {
 
 		if (isPublicRoute) {
 			return astroWorker.fetch(request, env, ctx);
+		}
+
+		if (!isPrivatePath(pathname)) {
+			return preventCaching(await renderNotFound(request, env, ctx));
 		}
 
 		if (!isAuthorized(request, env)) {

@@ -43,7 +43,7 @@ test('accepts a phone contact without setting an email reply-to', async () => {
 });
 test('rejects cross-origin submissions', async () => assert.equal((await handleEnquiry(request({}, { Origin: 'https://example.com' }), env, neverSend)).status, 403));
 test('rejects invalid and missing fields', async () => {
- for (const fields of [{ Name: '' }, { Contact: 'bad' }, { Message: 'x'.repeat(4001) }, { Website: 'spam' }]) assert.equal((await handleEnquiry(request(fields), env, neverSend)).status, 400);
+ for (const fields of [{ Name: '' }, { Contact: 'bad' }, { Message: 'x'.repeat(4001) }, { tgd_check: 'spam' }]) assert.equal((await handleEnquiry(request(fields), env, neverSend)).status, 400);
 });
 test('rate limits before sending', async () => assert.equal((await handleEnquiry(request(), { ...env, TRAFFIC_MAP_RATE_LIMITER: { limit: async () => ({ success: false }) } }, neverSend)).status, 429));
 test('does not claim success when email is not configured', async () => {
