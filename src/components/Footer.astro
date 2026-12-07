@@ -46,9 +46,6 @@ const productLinks = [
 <footer class="site-footer">
 	<div class="footer-main">
 		<section class="footer-brand" aria-label="Trades Go Digital">
-			<a href="/" aria-label="Trades Go Digital home">
-				<img src="/images/trades-go-digital-logo-stripe.png" alt="Trades Go Digital" />
-			</a>
 			<p>Practical business software for UK tradespeople and growing teams.</p>
 		</section>
 
@@ -59,12 +56,17 @@ const productLinks = [
 
 
 		<nav aria-label="Company">
-			<h2>Company</h2>
+			<div class="footer-company-heading">
+				<h2>Company</h2>
+				<a class="footer-logo" href="/" aria-label="Trades Go Digital home">
+					<img src="/images/trades-go-digital-logo-stripe.png" alt="Trades Go Digital" />
+				</a>
+			</div>
 			<a href="/">Home</a>
 			<a href="/pricing">Pricing</a>
 			<a href="/contact">Contact</a>
 			<a href="/support-centre/">Support Centre</a>
-			<a href="/terms-and-conditions">Terms &amp; Conditions</a>
+			<a href="/terms-and-conditions" aria-label="Terms and Conditions">T&amp;C</a>
 			<slot name="support-links" />
 		</nav>
 		<section class="footer-social" aria-label="Follow us">
@@ -78,7 +80,7 @@ const productLinks = [
 	</div>
 
 	<div class="footer-bottom">
-		<span>&copy; {today.getFullYear()} Trades Go Digital</span>
+		<span>Copyright &copy; {today.getFullYear()} Trades Go Digital</span>
 		<a href="mailto:hello@trades-go-digital.co.uk">hello@trades-go-digital.co.uk</a>
 		<span class="footer-origin"><span class="england-flag" role="img" aria-label="England flag"></span> Built in the UK</span>
 	</div>
@@ -122,32 +124,29 @@ const productLinks = [
 
 	.site-footer .footer-brand {
 		grid-column: 1 / -1;
-		grid-template-columns: minmax(0, 1fr) auto;
-		align-items: center;
-		gap: 12px;
 		padding: 8px 14px;
 		background: rgba(5, 13, 24, .52);
 	}
 
 	.site-footer .footer-brand p {
-		grid-area: 1 / 1;
 		max-width: none;
 		color: #e2e8f0;
 		font-size: .85rem;
 		line-height: 1.4;
 	}
 
-	.site-footer .footer-brand > a:first-child {
+	.site-footer .footer-logo {
 		position: relative;
-		grid-area: 1 / 2;
-		width: 140px;
-		height: 42px;
+		width: 100px;
+		height: 28px;
+		flex: 0 0 auto;
+		background: #fff;
 		padding: 0;
 		overflow: hidden;
 		border-radius: 6px;
 	}
 
-	.site-footer .footer-brand img {
+	.site-footer .footer-logo img {
 		position: absolute;
 		top: 50%;
 		width: 100%;
@@ -164,19 +163,32 @@ const productLinks = [
 	.site-footer nav {
 		display: flex;
 		flex-wrap: wrap;
+		align-content: start;
 		gap: 0 14px;
 	}
 
 	.site-footer h2 {
 		width: 100%;
-		margin: 0;
+		margin: 0 0 4px;
 		color: #77ddf7;
+		font-size: .78rem;
+		line-height: 1.3;
 	}
 
-	.site-footer nav a {
+	.footer-company-heading {
+		display: flex;
+		align-items: start;
+		justify-content: space-between;
+		gap: 8px;
+		width: 100%;
+	}
+
+	.footer-company-heading h2 { width: auto; }
+
+	.site-footer nav > a {
 		display: inline-flex;
 		align-items: center;
-		min-height: 28px;
+		min-height: 30px;
 		font-size: .82rem;
 	}
 
@@ -196,7 +208,7 @@ const productLinks = [
 		display: flex;
 		flex-wrap: wrap;
 		gap: 5px;
-		margin: 4px 0 0;
+		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
@@ -224,8 +236,8 @@ const productLinks = [
 		}
 
 		.site-footer .footer-brand > a:first-child {
-			width: 108px;
-			height: 34px;
+			width: 68px;
+			height: 23px;
 		}
 	}
 </style>
