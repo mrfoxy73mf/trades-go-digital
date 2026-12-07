@@ -5,6 +5,15 @@ import Footer from "../components/Footer.astro";
 import RotatingBackdrop from "../components/RotatingBackdrop.astro";
 import { SITE_TITLE } from "../consts";
 
+const heroFeatures = [
+	["Your Team", "Staff, wages and job allocation"],
+	["Your Jobs", "Quotes, invoices and schedules"],
+	["Your Safety", "Risk assessments and permits"],
+	["Your Data", "Records and supplier paperwork"],
+	["Your Plant", "Tools, vehicles and equipment"],
+	["Your Profit", "Income, costs and job margins"],
+];
+
 const backgrounds: [{ src: string }, ...{ src: string }[]] = [
 	{ src: "/images/trade-systems-building-site-daylight.webp" },
 	{ src: "/images/trade-systems-carpentry.webp" },
@@ -71,12 +80,17 @@ const officeCards = [
 						</div>
 					</div>
 					<!-- Logo panel. The old TAD The Business logo (images/tad-the-business-hero.png) is kept but no longer shown. -->
-					<div class="tad-hero-image tad-name-panel" aria-hidden="true">
+					<div class="tad-hero-image tad-name-panel">
 						<img class="tad-logo" src="/images/trade-systems-logo.webp" alt="" width="512" height="601" />
 
 						<p class="tad-name-line">Trades are digital</p>
-						<ul>
-							<li>Your team</li><li>Your jobs</li><li>Your safety</li><li>Your data</li><li>Your plant</li><li>Your profit</li>
+						<ul class="tad-hero-notifications" aria-label="What Trade Systems brings together">
+							{heroFeatures.map(([name, detail], index) => (
+								<li style={`--delay: ${index * 340}ms`}>
+									<strong>{name}</strong>
+									<span>{detail}</span>
+								</li>
+							))}
 						</ul>
 						<p class="tad-name-strap">One system. Every part. <span>One business.</span></p>
 					</div>
@@ -325,25 +339,44 @@ const officeCards = [
 		text-transform: uppercase;
 	}
 
-	.tad-name-panel ul {
+	.tad-hero-notifications {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 10px;
-		margin: 6px 0 0;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+		margin: 0;
 		padding: 0;
 		list-style: none;
+		text-align: left;
 	}
 
-	.tad-name-panel li {
-		padding: 8px 4px;
+	.tad-hero-notifications li {
+		padding: 8px 10px;
 		border: 1px solid rgba(255, 107, 0, 0.32);
+		border-inline-start: 3px solid var(--accent);
 		border-radius: 9px;
-		background: rgba(255, 255, 255, 0.04);
+		background: rgba(10, 13, 18, 0.9);
+		box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
 		color: var(--fg);
-		font-size: 0.82rem;
-		font-weight: 850;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		line-height: 1.35;
+	}
+
+	.tad-hero-notifications strong,
+	.tad-hero-notifications span {
+		display: block;
+	}
+
+	.tad-hero-notifications strong { font-size: 0.88rem; }
+	.tad-hero-notifications span { margin-top: 2px; color: var(--muted); font-size: 0.76rem; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.tad-hero-notifications li {
+			animation: tad-notification-in 420ms ease-out var(--delay) both;
+		}
+	}
+
+	@keyframes tad-notification-in {
+		from { opacity: 0; transform: translateX(12px) scale(0.97); }
+		to { opacity: 1; transform: none; }
 	}
 
 	.tad-name-strap {
