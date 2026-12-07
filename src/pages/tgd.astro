@@ -3157,9 +3157,12 @@ const operationsFeatures = [
 
 <style is:global>
 body.tgd-shared-background{position:relative;isolation:isolate;background:#05080d}
-body.tgd-shared-background .pt-landing,body.tgd-shared-background>footer.footer-tgd-trades{background:transparent}
-body.tgd-shared-background>footer.footer-tgd-trades{border-top:0}
-body.tgd-shared-background footer .footer-brand,body.tgd-shared-background footer .footer-bottom{background:rgba(8,13,20,.84);border:0;border-radius:10px;padding:24px;color:#cbd5e1}
+body.tgd-shared-background .pt-landing,body.tgd-shared-background>footer.site-footer{background:transparent}
+body.tgd-shared-background>footer.site-footer{border-top:1px solid rgba(148,163,184,.28)}
+body.tgd-shared-background footer .footer-brand,
+body.tgd-shared-background footer nav,
+body.tgd-shared-background footer .footer-bottom{background:rgba(8,13,20,.56);border:0;border-radius:10px;padding:18px;color:#e2e8f0}
+body.tgd-shared-background footer .footer-brand p{color:#e2e8f0}
 body.tgd-shared-background .tgd-navigation .navigation-brand b,
 body.tgd-shared-background .tgd-navigation .navigation-link:hover,
 body.tgd-shared-background .tgd-navigation summary:hover,
@@ -3209,7 +3212,6 @@ body.tgd-shared-background .tgd-navigation button:focus-visible{outline-color:#2
 	@keyframes pt-badge-glow{50%{border-color:#fb923c;box-shadow:0 0 26px rgba(249,115,22,.38),0 10px 30px rgba(0,0,0,.35)}}
 	@media(max-width:1180px){.pt-cinematic-status{display:none}}
 	@media(max-width:620px){.pt-beta-badge{gap:4px 10px;padding:10px 14px;border-radius:14px;font-size:.88rem}}
-	/* Trade scenes: a different trade at work behind each section, top to bottom */
 	.pt-landing>section.pt-scene{position:relative;isolation:isolate;overflow:hidden;background:transparent}
 	/* Let the photos show through the cards, and keep text crisp over brighter photos */
 	.pt-scene .pt-operations-grid article,.pt-scene .pt-faq-grid article{background:rgba(4,9,18,.66);backdrop-filter:blur(6px)}
@@ -3229,7 +3231,7 @@ body.tgd-shared-background .tgd-navigation button:focus-visible{outline-color:#2
 	@media(max-width:760px){.pt-trades-all ul{grid-template-columns:1fr 1fr}}
 	@media(max-width:460px){.pt-trades-all ul{grid-template-columns:1fr}}
 	.pt-landing>section.pt-scene>.pt-container{position:relative;z-index:1}
-	.pt-video-library{padding-block:clamp(64px,7vw,96px);background:linear-gradient(180deg,rgba(3,8,18,.96),rgba(8,13,24,.9))}
+	.pt-video-library{padding-block:clamp(64px,7vw,96px)}
 	.pt-video-library>.pt-container{width:min(1440px,calc(100% - 56px))}
 	.pt-video-library-heading{max-width:980px;margin-bottom:30px}.pt-video-library-heading h2{margin:8px 0 14px;font-size:clamp(2.5rem,4.5vw,4.4rem)}.pt-video-library-heading>p:last-child{color:#bdcbe0;font-size:1.08rem}
 	.pt-video-library-grid{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
@@ -3251,7 +3253,6 @@ body.tgd-shared-background .tgd-navigation button:focus-visible{outline-color:#2
 		.pt-video-library .pt-demo-video{width:100%;max-width:820px}
 	}
 	.pt-trades{position:relative;isolation:isolate;overflow:hidden;min-height:660px}
-	.pt-landing>section.pt-trades.pt-scene{background:#030812}
 	.pt-trades-procession,.pt-trades-procession-shade{position:absolute;inset:0}
 	.pt-trades-procession{z-index:-3}
 	.pt-trades-procession video{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.96) contrast(1.06) brightness(1.08)}
