@@ -75,7 +75,14 @@ const renderNotFound = async (request, env, ctx) => {
 
 export default {
 	async fetch(request, env, ctx) {
-		const requestPath = new URL(request.url).pathname;
+		const url = new URL(request.url);
+		if (url.protocol === "http:" &&
+			(url.hostname === "trades-go-digital.co.uk" || url.hostname === "www.trades-go-digital.co.uk")) {
+			url.protocol = "https:";
+			return Response.redirect(url, 308);
+		}
+
+		const requestPath = url.pathname;
 		const pathname = requestPath.endsWith("/") ? requestPath.slice(0, -1) || "/" : requestPath;
 		if (ARCHIVED_PAGES.has(pathname) || ARCHIVED_ROUTES.some((route) => pathname === route || pathname.startsWith(route + "/"))) {
 			return preventCaching(new Response("Page not found.", { status: 404 }));

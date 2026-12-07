@@ -17,7 +17,7 @@ test("the sitemap and access rules show the current products and supporting page
   assert.match(config, /PUBLIC_PAGES\.includes\(normalizePath/);
   assert.match(worker, /JSON\.stringify\(\[\.\.\.PUBLIC_PAGES, \.\.\.PUBLIC_ENDPOINTS\]\)/);
   assert.match(worker, /ARCHIVED_PAGES\.has\(pathname\) \|\| ARCHIVED_ROUTES\.some/);
-  assert.doesNotMatch(worker, /Response\.redirect/);
+  assert.match(worker, /url\.protocol === "http:"[\s\S]*?url\.protocol = "https:";\s*return Response\.redirect\(url, 308\);/);
   for (const path of [...PUBLIC_PAGES, ...PUBLIC_ENDPOINTS]) {
     assert.ok(!ARCHIVED_PAGES.includes(path), path);
     assert.ok(!ARCHIVED_ROUTES.some((route) => path === route || path.startsWith(route + "/")), path);
