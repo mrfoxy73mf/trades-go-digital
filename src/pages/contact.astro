@@ -11,7 +11,7 @@ const enquirySent = Astro.url.searchParams.get("enquiry") === "sent";
 const isTad = ["trade-systems", "tad"].includes(Astro.url.searchParams.get("app") ?? "");
 const appChoices = [
 	{ value: "TGD Trades (beta application)", label: "TGD Trades: apply for a beta place", lead: "Apply for a beta place", sub: "Tell us about your trade and what you'd want TGD Trades to help with.", button: "Send application", placeholder: "How many people work in your business, and what takes up most of your admin time?" },
-	{ value: "Trade Systems (register interest)", label: "Trade Systems: register interest", lead: "Register interest in Trade Systems", sub: "Tell us about your team and we'll let you know first when it opens.", button: "Register interest", placeholder: "How many staff and subcontractors do you have, and what would you want TAD to handle?" },
+	{ value: "Trade Systems (register interest)", label: "Trade Systems: register interest", lead: "Register interest in Trade Systems", sub: "Tell us about your team and we'll let you know first when it opens.", button: "Register interest", placeholder: "How many staff and subcontractors do you have, and what would you want Trade Systems to handle?" },
 	{ value: "General question", label: "Something else", lead: "Send us a message", sub: "Ask us anything about our business apps.", button: "Send message", placeholder: "How can we help?" },
 ];
 const initial = appChoices[isTad ? 1 : 0];
@@ -35,7 +35,7 @@ const initial = appChoices[isTad ? 1 : 0];
 					<>
 						<p class="eyebrow">Trade Systems · coming soon</p>
 						<h1>Register interest in Trade Systems.</h1>
-						<p>Trade Systems is our multi-user platform for growing trade teams. It's coming soon. Tell us about your business below and we'll let you know first when it opens. Got a question instead? Use the same form or email us.</p>
+						<p>Got a team and clients? Trade Systems runs your business, whatever the trade. It's coming soon. Tell us about your business below and we'll let you know first when it opens. Got a question instead? Use the same form or email us.</p>
 					</>
 				) : (
 					<>

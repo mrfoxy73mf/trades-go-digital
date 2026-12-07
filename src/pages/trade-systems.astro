@@ -33,8 +33,8 @@ const officeCards = [
 <html lang="en">
 	<head>
 		<BaseHead
-			title="Trade Systems - UK Trades Business Management App | Trades Go Digital"
-			description="Trade Systems is a multi-user app platform for UK trades, bringing jobs, customers, quotes, invoices, expenses, wages, supplier paperwork and customer communication into one system."
+			title="Trade Systems - Business Management App for UK Trade Businesses | Trades Go Digital"
+			description="Got a team and clients? Trade Systems runs your business. A multi-user app for UK trade businesses, from builders and electricians to plumbers, roofers and landscapers, bringing jobs, staff, wages and CIS, safety paperwork, tools, quotes, invoices and supplier paperwork into one system."
 		/>
 		<meta property="og:site_name" content={SITE_TITLE} />
 		<meta property="og:locale" content="en_GB" />
@@ -45,12 +45,13 @@ const officeCards = [
 			<section class="tad-hero" aria-labelledby="tad-title">
 				<div class="tad-container tad-hero-grid">
 					<div class="tad-copy">
-						<p class="tad-eyebrow">Coming soon · new app platform</p>
+						<p class="tad-eyebrow">Coming soon · for every trade with a team</p>
 						<h1 id="tad-title">Trade Systems</h1>
 						<p class="tad-lead">
-							A multi-user business platform for UK tradespeople, built to keep jobs, customers,
-							quotes, invoices, expenses, supplier paperwork, wages, tax records and customer
-							communication in one connected app.
+							Got a team and clients? Trade Systems runs your business, whether you're a builder,
+							electrician, plumber, roofer, landscaper or groundworker. It keeps jobs, customers, staff,
+							wages and CIS, safety paperwork, tools and vans, quotes, invoices, supplier paperwork and
+							customer communication in one connected app.
 						</p>
 						<div class="tad-actions">
 							<a href="#features">Explore features</a>
@@ -115,6 +116,14 @@ const officeCards = [
 							</article>
 						))}
 					</div>
+					<aside class="tad-tax" aria-labelledby="tad-tax-title">
+						<p class="tad-eyebrow">Coming in 2027</p>
+						<h3 id="tad-tax-title">Tax made easy</h3>
+						<p>
+							Your income, expenses, mileage, wages and VAT records are already kept in Trade Systems.
+							In 2027 we're adding tools to make tax time easier, so the figures are ready when you need them.
+						</p>
+					</aside>
 				</div>
 			</section>
 
@@ -392,6 +401,25 @@ const officeCards = [
 	}
 
 	.tad-install-box p:last-child {
+		margin-bottom: 0;
+	}
+
+	.tad-tax {
+		margin-top: 18px;
+		padding: 26px;
+		border: 1px solid rgba(255, 107, 0, 0.55);
+		border-left-width: 5px;
+		border-radius: 10px;
+		background: var(--panel);
+		box-shadow: 0 20px 54px rgba(0, 0, 0, 0.34);
+	}
+
+	.tad-tax h3 {
+		font-size: 1.5rem;
+	}
+
+	.tad-tax p:last-child {
+		max-width: 760px;
 		margin-bottom: 0;
 	}
 

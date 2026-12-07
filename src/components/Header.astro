@@ -3,7 +3,7 @@
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const apps = [
  {name:"TGD Trades",href:"/tgd",detail:"Jobs, quotes and your business office"},
- {name:"Trade Systems",href:"/trade-systems",detail:"Business management for your team"},
+ {name:"Trade Systems",href:"/trade-systems",detail:"Business management for trade teams"},
 ];
 const active = (href: string) => path === href;
 ---
