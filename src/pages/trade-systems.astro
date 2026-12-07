@@ -116,6 +116,14 @@ const officeCards = [
 							</article>
 						))}
 					</div>
+					<aside class="tad-tax" aria-labelledby="tad-tax-title">
+						<p class="tad-eyebrow">Coming in 2027</p>
+						<h3 id="tad-tax-title">Tax made easy</h3>
+						<p>
+							Your income, expenses, mileage, wages and VAT records are already kept in Trade Systems.
+							In 2027 we're adding tools to make tax time easier, so the figures are ready when you need them.
+						</p>
+					</aside>
 				</div>
 			</section>
 
@@ -393,6 +401,25 @@ const officeCards = [
 	}
 
 	.tad-install-box p:last-child {
+		margin-bottom: 0;
+	}
+
+	.tad-tax {
+		margin-top: 18px;
+		padding: 26px;
+		border: 1px solid rgba(255, 107, 0, 0.55);
+		border-left-width: 5px;
+		border-radius: 10px;
+		background: var(--panel);
+		box-shadow: 0 20px 54px rgba(0, 0, 0, 0.34);
+	}
+
+	.tad-tax h3 {
+		font-size: 1.5rem;
+	}
+
+	.tad-tax p:last-child {
+		max-width: 760px;
 		margin-bottom: 0;
 	}
 
