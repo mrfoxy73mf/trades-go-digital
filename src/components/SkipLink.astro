@@ -1,0 +1,27 @@
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<style>
+	.skip-link {
+		position: fixed;
+		inset: 12px auto auto 12px;
+		z-index: 1000;
+		padding: 10px 14px;
+		border-radius: 6px;
+		background: #07111f;
+		color: #fff;
+		font: 700 1rem/1.4 system-ui, sans-serif;
+	}
+
+	.skip-link:not(:focus) {
+		clip-path: inset(50%);
+	}
+
+	.skip-link:focus {
+		outline: 3px solid #ff8a36;
+		outline-offset: 2px;
+	}
+
+	@media print {
+		.skip-link { display: none; }
+	}
+</style>
