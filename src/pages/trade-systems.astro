@@ -86,7 +86,7 @@ const officeCards = [
 						<p class="tad-name-line">Trades are digital</p>
 						<ul class="tad-hero-notifications" aria-label="What Trade Systems brings together">
 							{heroFeatures.map(([name, detail], index) => (
-								<li style={`--delay: ${index * 340}ms`}>
+								<li style={`--slot: ${index % 3 + 1}; --delay: ${(index % 3) * 1.4 + Math.floor(index / 3) * 12}s`}>
 									<strong>{name}</strong>
 									<span>{detail}</span>
 								</li>
@@ -369,14 +369,23 @@ const officeCards = [
 	.tad-hero-notifications span { margin-top: 2px; color: var(--muted); font-size: 0.76rem; }
 
 	@media (prefers-reduced-motion: no-preference) {
+		.tad-hero-notifications {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
 		.tad-hero-notifications li {
-			animation: tad-notification-in 420ms ease-out var(--delay) both;
+			grid-column: 1;
+			grid-row: var(--slot);
+			opacity: 0;
+			animation: tad-notification-cycle 24s cubic-bezier(.2, .8, .2, 1) var(--delay) infinite;
 		}
 	}
 
-	@keyframes tad-notification-in {
-		from { opacity: 0; transform: translateX(12px) scale(0.97); }
-		to { opacity: 1; transform: none; }
+	@keyframes tad-notification-cycle {
+		0% { opacity: 0; transform: translateX(48px) scale(.96); }
+		2.5%, 36% { opacity: 1; transform: none; }
+		41% { opacity: 0; transform: translateY(-12px) scale(.98); }
+		100% { opacity: 0; }
 	}
 
 	.tad-name-strap {
