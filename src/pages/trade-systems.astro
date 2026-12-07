@@ -98,6 +98,15 @@ const officeCards = [
 							Your browser does not support the video tag.
 						</video>
 					</div>
+					<details class="tad-demo-walkthrough">
+						<summary>Read the video walkthrough</summary>
+						<ol>
+							<li>The dashboard shows job schedules, income and outstanding payments. Business Office brings together certificates, insurance and office records.</li>
+							<li>Open a job to plan staff, vehicles and tools, then review safety paperwork, permits, daily records, site visitors and deliveries.</li>
+							<li>Build a quote with materials and labour and check the PDF preview. The demo also shows staff and customer portals, the work calendar and the Notebook.</li>
+							<li>Use Office Mailroom for incoming documents and Business Identity settings for the details shown on customer paperwork.</li>
+						</ol>
+					</details>
 				</div>
 			</section>
 
@@ -359,6 +368,26 @@ const officeCards = [
 	.tad-demo h2 {
 		font-size: clamp(1.9rem, 3.5vw, 3rem);
 	}
+
+	.tad-demo-walkthrough {
+		margin-top: 16px;
+		padding: 14px 18px;
+		border: 1px solid var(--soft);
+		border-radius: 10px;
+		background: var(--panel);
+	}
+
+	.tad-demo-walkthrough summary {
+		cursor: pointer;
+		font-weight: 750;
+	}
+
+	.tad-demo-walkthrough ol {
+		margin: 12px 0 0;
+		color: var(--muted);
+	}
+
+	.tad-demo-walkthrough li + li { margin-top: 6px; }
 
 	.tad-video-frame {
 		margin-top: 20px;

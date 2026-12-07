@@ -189,6 +189,26 @@ const operationsFeatures = [
 							</video>
 						</div>
 					</div>
+					<details class="pt-demo-walkthrough">
+						<summary>Read the video walkthrough</summary>
+						<div data-demo-walkthrough="pageTour">
+							<ol>
+								<li>Start at the dashboard to see jobs and figures that need attention. The tour opens TGD AI and shows how to capture notes before booking work in the calendar.</li>
+								<li>Create a job, build a quote with the live PDF preview, then set up a customer portal. The monthly calendar shows booked work across the business.</li>
+								<li>Open Business Office for paperwork, then review material prices, van stock, suppliers and vehicle mileage.</li>
+								<li>Update your business details in Settings. The tour finishes with the built-in quote guide and the Office Mailroom for processing incoming paperwork.</li>
+							</ol>
+						</div>
+						<div data-demo-walkthrough="advert" hidden>
+							<p>A tradesperson moves from a bathroom job to managing the paperwork in TGD Trades. The demo shows how jobs, quotes, invoices and customer records share the same details. It also shows how to collect a customer sign-off and use a customer portal to share documents and messages.</p>
+						</div>
+						<div data-demo-walkthrough="bathroomAdvert" hidden>
+							<p>The video follows a bathroom fitting job from the work on site to the paperwork. On-screen examples show the quote, the invoice and customer sign-off. The demo also highlights AI Mailroom, the customer portal, material pricing, van stock and Business Office.</p>
+						</div>
+						<div data-demo-walkthrough="paperworkTour" hidden>
+							<p>The demo shows example quotes, invoices, customer sign-off sheets and wage records. It then shows reports for the accountant, certificates and sign-offs, and examples of dividend board minutes and a dividend voucher.</p>
+						</div>
+					</details>
 				</div>
 			</section>
 
@@ -237,6 +257,7 @@ const operationsFeatures = [
 			const demoTitle = document.querySelector<HTMLElement>("#demo-title");
 			const demoDescription = document.querySelector<HTMLElement>("#demo-description");
 			const demoButtons = document.querySelectorAll<HTMLButtonElement>("[data-demo]");
+			const demoWalkthroughs = document.querySelectorAll<HTMLElement>("[data-demo-walkthrough]");
 			const demos = {
 				pageTour: {
 					title: "Take the complete TGD Trades tour.",
@@ -248,12 +269,14 @@ const operationsFeatures = [
 					title: "See TGD Trades in action.",
 					description: "See how TGD Trades gives busy tradespeople less paperwork and more time for their business and family.",
 					src: "/videos/tgd-trades-advert.mp4?v=40-month-flat",
+					captions: "/videos/tgd-trades-advert.en.vtt",
 					poster: "/images/tgd-trades-advert-poster-clear.jpg",
 				},
 				bathroomAdvert: {
 					title: "From bathroom fitting to finished paperwork.",
 					description: "See TGD Trades connect the job, quote, invoice and customer sign-off while highlighting more tools available across the app.",
 					src: "/videos/tgd-trades-bathroom-advert-plumbing-continuity.mp4?v=40-month-flat",
+					captions: "/videos/tgd-bathroom-advert.en.vtt",
 					poster: "/images/tgd-trades-advert-poster-clear.jpg",
 				},
 				paperworkTour: {
@@ -274,9 +297,21 @@ const operationsFeatures = [
 					demoPlayer.currentTime = 0;
 					demoPlayer.src = demo.src;
 					demoPlayer.poster = demo.poster;
+					demoPlayer.querySelector("track")?.remove();
+					if ("captions" in demo && demo.captions) {
+						const track = document.createElement("track");
+						track.kind = "captions";
+						track.srclang = "en";
+						track.label = "English";
+						track.src = demo.captions;
+						demoPlayer.append(track);
+					}
 					demoPlayer.load();
 					demoTitle.textContent = demo.title;
 					demoDescription.textContent = demo.description;
+					demoWalkthroughs.forEach((walkthrough) => {
+						walkthrough.hidden = walkthrough.dataset.demoWalkthrough !== key;
+					});
 					demoButtons.forEach((item) => {
 						const active = item === button;
 						item.classList.toggle("is-active", active);
@@ -3227,6 +3262,10 @@ body.tgd-shared-background .tgd-navigation button:focus-visible{outline-color:#2
 	@media(max-width:460px){.pt-trades-all ul{grid-template-columns:1fr}}
 	.pt-landing>section.pt-scene>.pt-container{position:relative;z-index:1}
 	.pt-video-library{padding-block:clamp(64px,7vw,96px)}
+	.pt-demo-walkthrough{margin:20px auto 0;max-width:820px;padding:14px 18px;border:1px solid rgba(148,163,184,.34);border-radius:10px;background:rgba(8,17,32,.9);color:#f8fafc}
+	.pt-demo-walkthrough summary{cursor:pointer;font-weight:750}
+	.pt-demo-walkthrough p,.pt-demo-walkthrough ol{margin:12px 0 0;color:#dbe7f5}
+	.pt-demo-walkthrough li+li{margin-top:6px}
 	.pt-video-library>.pt-container{width:min(1440px,calc(100% - 56px))}
 	.pt-video-library-heading{max-width:980px;margin-bottom:30px}.pt-video-library-heading h2{margin:8px 0 14px;font-size:clamp(2.5rem,4.5vw,4.4rem)}.pt-video-library-heading>p:last-child{color:#bdcbe0;font-size:1.08rem}
 	.pt-video-library-grid{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
