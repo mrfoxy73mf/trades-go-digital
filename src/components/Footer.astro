@@ -47,6 +47,9 @@ const productLinks = [
 	<div class="footer-main">
 		<section class="footer-brand" aria-label="Trades Go Digital">
 			<p>Practical business software for UK tradespeople and growing teams.</p>
+			<a class="footer-logo" href="/" aria-label="Trades Go Digital home">
+				<img src="/images/trades-go-digital-logo-stripe.png" alt="Trades Go Digital" />
+			</a>
 		</section>
 
 		<nav aria-label="Products">
@@ -56,12 +59,7 @@ const productLinks = [
 
 
 		<nav aria-label="Company">
-			<div class="footer-company-heading">
-				<h2>Company</h2>
-				<a class="footer-logo" href="/" aria-label="Trades Go Digital home">
-					<img src="/images/trades-go-digital-logo-stripe.png" alt="Trades Go Digital" />
-				</a>
-			</div>
+			<h2>Company</h2>
 			<a href="/terms-and-conditions" aria-label="Terms and Conditions">T&amp;C</a>
 			<a href="/">Home</a>
 			<a href="/pricing">Pricing</a>
@@ -124,6 +122,9 @@ const productLinks = [
 
 	.site-footer .footer-brand {
 		grid-column: 1 / -1;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 12px;
 		padding: 8px 14px;
 		background: rgba(5, 13, 24, .52);
 	}
@@ -175,17 +176,6 @@ const productLinks = [
 		font-size: .78rem;
 		line-height: 1.3;
 	}
-
-	.footer-company-heading {
-		display: flex;
-		align-items: start;
-		justify-content: space-between;
-		gap: 8px;
-		width: 100%;
-		margin-bottom: 4px;
-	}
-
-	.footer-company-heading h2 { width: auto; margin-bottom: 0; }
 
 	.site-footer nav > a {
 		display: inline-flex;
