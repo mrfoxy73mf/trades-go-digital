@@ -57,9 +57,10 @@ const officeCards = [
 							<a href="/contact/?app=trade-systems#tgd-enquiry">Talk to us</a>
 						</div>
 					</div>
-					<!-- Name panel. The old TAD The Business logo (images/tad-the-business-hero.png) is kept but no longer shown. -->
+					<!-- Logo panel. The old TAD The Business logo (images/tad-the-business-hero.png) is kept but no longer shown. -->
 					<div class="tad-hero-image tad-name-panel" aria-hidden="true">
-						<p class="tad-name">Trade <span>Systems</span></p>
+						<img class="tad-logo" src="/images/trade-systems-logo.webp" alt="" width="512" height="601" />
+
 						<p class="tad-name-line">Trades are digital</p>
 						<ul>
 							<li>Your team</li><li>Your jobs</li><li>Your safety</li><li>Your data</li><li>Your plant</li><li>Your profit</li>
@@ -78,7 +79,7 @@ const officeCards = [
 							controls
 							playsinline
 							preload="metadata"
-							poster="/images/trade-systems-demo-poster.jpg?v=trade-systems"
+							poster="/images/trade-systems-demo-poster.jpg?v=logo"
 							src="/videos/trade-systems-demo.mp4"
 						>
 							Your browser does not support the video tag.
@@ -275,16 +276,15 @@ const officeCards = [
 		margin: 0;
 	}
 
-	.tad-name {
-		color: #f8fafc;
-		font-size: clamp(2.6rem, 6.5vw, 4.6rem);
-		font-weight: 950;
-		letter-spacing: -0.03em;
-		line-height: 1;
-		text-transform: uppercase;
+	.tad-name-panel .tad-logo {
+		width: min(300px, 70%);
+		height: auto;
+		margin: 0 auto;
+		border: 0;
+		box-shadow: none;
+		filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.55));
 	}
 
-	.tad-name span,
 	.tad-name-strap span {
 		color: var(--accent);
 	}
