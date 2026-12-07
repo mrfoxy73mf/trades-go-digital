@@ -4,6 +4,16 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE_TITLE } from "../consts";
 
+const backgrounds = [
+	"/images/trade-systems-building-site-daylight.webp",
+	"/images/trade-systems-carpentry.webp",
+	"/images/trade-systems-electrical.webp",
+	"/images/trade-systems-plumbing.webp",
+	"/images/trade-systems-roofing.webp",
+	"/images/trade-systems-landscaping.webp",
+	"/images/tad-building-site-bg.png",
+];
+
 const featureCards = [
 	["Dashboard", "Income, profit, paid and outstanding figures, recent work, schedules and alerts."],
 	["Jobs", "Private and agency jobs with labour, materials, VAT, photos, notes and status tracking."],
@@ -40,6 +50,10 @@ const officeCards = [
 		<meta property="og:locale" content="en_GB" />
 	</head>
 	<body class="tad-site-background">
+		<div class="tad-backdrop" aria-hidden="true" data-backgrounds={JSON.stringify(backgrounds)}>
+			<img class="is-visible" src={backgrounds[0]} alt="" fetchpriority="high" />
+			<img alt="" />
+		</div>
 		<Header />
 		<main class="tad-page">
 			<section class="tad-hero" aria-labelledby="tad-title">
@@ -146,18 +160,84 @@ const officeCards = [
 	</body>
 </html>
 
+<script>
+	const backdrop = document.querySelector<HTMLElement>(".tad-backdrop");
+	const layers = backdrop?.querySelectorAll("img");
+	const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+	if (backdrop?.dataset.backgrounds && layers?.length === 2) {
+		const backgrounds: string[] = JSON.parse(backdrop.dataset.backgrounds);
+		let current = layers[0];
+		let incoming = layers[1];
+		let nextIndex = 1;
+		let loading = false;
+
+		window.setInterval(async () => {
+			if (document.hidden || motionPreference.matches || loading) return;
+
+			incoming.src = backgrounds[nextIndex];
+			nextIndex = (nextIndex + 1) % backgrounds.length;
+			loading = true;
+			try {
+				await incoming.decode();
+				if (document.hidden || motionPreference.matches) return;
+
+				incoming.classList.add("is-visible");
+				current.classList.remove("is-visible");
+				[current, incoming] = [incoming, current];
+			} catch {
+				// Keep the current photo if the next image fails to load.
+			} finally {
+				loading = false;
+			}
+		}, 8000);
+	}
+</script>
+
 <style>
+	.tad-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+	}
+
+	.tad-backdrop img,
+	.tad-backdrop::after {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.tad-backdrop img {
+		object-fit: cover;
+		object-position: 68% top;
+		opacity: 0;
+		transition: opacity 1.2s ease;
+	}
+
+	.tad-backdrop img.is-visible {
+		opacity: 1;
+	}
+
+	.tad-backdrop::after {
+		content: "";
+		background: linear-gradient(90deg, rgba(3, 4, 7, 0.76), rgba(3, 4, 7, 0.4) 72%);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.tad-backdrop img {
+			transition: none;
+		}
+	}
+
 	.tad-page {
-		--bg: #030407;
 		--panel: rgba(10, 13, 18, 0.84);
 		--fg: #f8fafc;
 		--muted: #c7d0dc;
 		--soft: rgba(255, 107, 0, 0.22);
 		--accent: #ff6b00;
-		background:
-			linear-gradient(180deg, rgba(3, 4, 7, 0.02), rgba(3, 4, 7, 0.24) 42%, rgba(3, 4, 7, 0.36)),
-			url("/images/tad-building-site-bg.png") center top / cover fixed,
-			var(--bg);
 		color: var(--fg);
 		overflow-x: hidden;
 	}
@@ -451,7 +531,6 @@ const officeCards = [
 
 <style is:global>
 body.tad-site-background{position:relative;isolation:isolate;background:#030407}
-body.tad-site-background::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(3,4,7,.02),rgba(3,4,7,.24) 42%,rgba(3,4,7,.36)),url('/images/tad-building-site-bg.png') center top / cover no-repeat}
 body.tad-site-background .tad-page,body.tad-site-background>footer{background:transparent}
 body.tad-site-background>footer{border-top:0}
 body.tad-site-background footer .footer-brand,body.tad-site-background footer .footer-contact-list,body.tad-site-background footer .footer-links,body.tad-site-background footer .footer-bottom{background:rgba(10,13,18,.84);border:0;border-radius:10px;padding:24px;color:#c7d0dc}
