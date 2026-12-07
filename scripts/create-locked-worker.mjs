@@ -9,6 +9,8 @@ const worker = String.raw`import astroWorker from "./_worker.js/index.js";
 
 const USERNAME = "president";
 const REALM = "Trades Go Digital";
+const SITE_HOSTS = new Set(["trades-go-digital.co.uk", "www.trades-go-digital.co.uk"]);
+const HSTS_POLICY = "max-age=86400";
 const PUBLIC_EXACT_PATHS = new Set(${JSON.stringify([...PUBLIC_PAGES, ...PUBLIC_ENDPOINTS])});
 const ARCHIVED_PAGES = new Set(${JSON.stringify(ARCHIVED_PAGES)});
 const ARCHIVED_ROUTES = ${JSON.stringify(ARCHIVED_ROUTES)};
@@ -73,38 +75,46 @@ const renderNotFound = async (request, env, ctx) => {
 	return new Response(page.body, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } });
 };
 
+const routeRequest = async (request, env, ctx, requestPath) => {
+	const pathname = requestPath.endsWith("/") ? requestPath.slice(0, -1) || "/" : requestPath;
+	if (ARCHIVED_PAGES.has(pathname) || ARCHIVED_ROUTES.some((route) => pathname === route || pathname.startsWith(route + "/"))) {
+		return preventCaching(new Response("Page not found.", { status: 404 }));
+	}
+
+	const isPublicRoute =
+		PUBLIC_EXACT_PATHS.has(pathname) ||
+		PUBLIC_PATH_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+
+	if (isPublicRoute) {
+		return astroWorker.fetch(request, env, ctx);
+	}
+
+	if (!isPrivatePath(pathname)) {
+		return preventCaching(await renderNotFound(request, env, ctx));
+	}
+
+	if (!isAuthorized(request, env)) {
+		return preventCaching(unauthorized());
+	}
+
+	return preventCaching(await astroWorker.fetch(request, env, ctx));
+};
+
 export default {
 	async fetch(request, env, ctx) {
 		const url = new URL(request.url);
-		if (url.protocol === "http:" &&
-			(url.hostname === "trades-go-digital.co.uk" || url.hostname === "www.trades-go-digital.co.uk")) {
+		const isSiteHost = SITE_HOSTS.has(url.hostname);
+		if (url.protocol === "http:" && isSiteHost) {
 			url.protocol = "https:";
 			return Response.redirect(url, 308);
 		}
 
-		const requestPath = url.pathname;
-		const pathname = requestPath.endsWith("/") ? requestPath.slice(0, -1) || "/" : requestPath;
-		if (ARCHIVED_PAGES.has(pathname) || ARCHIVED_ROUTES.some((route) => pathname === route || pathname.startsWith(route + "/"))) {
-			return preventCaching(new Response("Page not found.", { status: 404 }));
-		}
+		const response = await routeRequest(request, env, ctx, url.pathname);
+		if (!isSiteHost || url.protocol !== "https:" || response.status === 101) return response;
 
-		const isPublicRoute =
-			PUBLIC_EXACT_PATHS.has(pathname) ||
-			PUBLIC_PATH_PREFIXES.some((prefix) => pathname.startsWith(prefix));
-
-		if (isPublicRoute) {
-			return astroWorker.fetch(request, env, ctx);
-		}
-
-		if (!isPrivatePath(pathname)) {
-			return preventCaching(await renderNotFound(request, env, ctx));
-		}
-
-		if (!isAuthorized(request, env)) {
-			return preventCaching(unauthorized());
-		}
-
-		return preventCaching(await astroWorker.fetch(request, env, ctx));
+		const secured = new Response(response.body, response);
+		secured.headers.set("Strict-Transport-Security", HSTS_POLICY);
+		return secured;
 	},
 };
 `;
