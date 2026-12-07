@@ -2,7 +2,9 @@ const RECIPIENT = "hello@trades-go-digital.co.uk";
 const FAILURE = "Your message could not be sent. Please try again or email hello@trades-go-digital.co.uk.";
 const fields = { Name: 120, "Business name": 160, Trade: 120, Contact: 200, Message: 4000 };
 // Which app the enquiry is about. Optional: older forms without the choice count as a TGD Trades beta application.
-export const APPS = ["TGD Trades (beta application)", "TAD The Business (register interest)", "General question"];
+export const APPS = ["TGD Trades (beta application)", "Trade Systems (register interest)", "General question"];
+// Forms still open in someone's browser from before the rename send the old name.
+const RENAMED = { "TAD The Business (register interest)": "Trade Systems (register interest)" };
 
 function respond(request, body, status = 200) {
  const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
@@ -42,7 +44,8 @@ export async function handleEnquiry(request, env, send = fetch) {
    values[name] = value.trim();
   }
   const chosen = data.get("App");
-  const app = typeof chosen === "string" && APPS.includes(chosen) ? chosen : APPS[0];
+  const choice = RENAMED[chosen] ?? chosen;
+  const app = typeof choice === "string" && APPS.includes(choice) ? choice : APPS[0];
   if (!values.Name || !values.Trade || !values.Contact || !values.Message) return fail(400, "Please enter your name, trade, contact details and message.");
   const contact = values.Contact;
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);

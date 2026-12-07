@@ -1,7 +1,7 @@
 export const PUBLIC_PAGES = [
 	"/",
 	"/tgd",
-	"/tad-the-business",
+	"/trade-systems",
 	"/pricing",
 	"/contact",
 	"/support-centre",
@@ -9,6 +9,8 @@ export const PUBLIC_PAGES = [
 ];
 
 export const PUBLIC_ENDPOINTS = [
+	// Old address of the Trade Systems page (it was TAD The Business); redirects to /trade-systems.
+	"/tad-the-business",
 	"/support",
 	"/api/enquiry",
 	"/api/support/chat",
