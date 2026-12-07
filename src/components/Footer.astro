@@ -62,11 +62,11 @@ const productLinks = [
 					<img src="/images/trades-go-digital-logo-stripe.png" alt="Trades Go Digital" />
 				</a>
 			</div>
+			<a href="/terms-and-conditions" aria-label="Terms and Conditions">T&amp;C</a>
 			<a href="/">Home</a>
 			<a href="/pricing">Pricing</a>
 			<a href="/contact">Contact</a>
 			<a href="/support-centre/">Support Centre</a>
-			<a href="/terms-and-conditions" aria-label="Terms and Conditions">T&amp;C</a>
 			<slot name="support-links" />
 		</nav>
 		<section class="footer-social" aria-label="Follow us">
@@ -169,6 +169,7 @@ const productLinks = [
 
 	.site-footer h2 {
 		width: 100%;
+		min-height: 28px;
 		margin: 0 0 4px;
 		color: #77ddf7;
 		font-size: .78rem;
@@ -181,9 +182,10 @@ const productLinks = [
 		justify-content: space-between;
 		gap: 8px;
 		width: 100%;
+		margin-bottom: 4px;
 	}
 
-	.footer-company-heading h2 { width: auto; }
+	.footer-company-heading h2 { width: auto; margin-bottom: 0; }
 
 	.site-footer nav > a {
 		display: inline-flex;
