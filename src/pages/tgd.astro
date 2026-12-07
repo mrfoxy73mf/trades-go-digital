@@ -2,6 +2,7 @@
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import RotatingBackdrop from "../components/RotatingBackdrop.astro";
 import { SITE_TITLE } from "../consts";
 
 export const prerender = false;
@@ -51,19 +52,19 @@ const tradeTypes = [
 	"Small construction & refurbishment firms",
 ];
 
-// Real trade photos (Unsplash, free licence) that cross-fade behind each section, top to bottom.
-// x / y = where the person is in the photo (0–100%), so they stay in view whatever the screen shape.
-const tradePhoto = (name: string, label: string, x: number, y: number) => ({
-	style: `--img:url('/images/trades/tgd-trade-${name}.webp');--img-sm:url('/images/trades/tgd-trade-${name}-sm.webp');--x:${x}%;--y:${y}%`,
-	label,
-});
-const sceneSets = {
-	trades: [tradePhoto("scaffolder", "Scaffolders", 50, 30), tradePhoto("electrician", "Electricians", 78, 40), tradePhoto("plumber", "Plumbers", 58, 45), tradePhoto("gardener", "Gardeners", 75, 35)],
-	videos: [tradePhoto("roofer", "Roofers", 70, 35), tradePhoto("carpenter", "Carpenters & joiners", 65, 45)],
-	features: [tradePhoto("bricklayer", "Bricklayers", 60, 30), tradePhoto("painter-decorator", "Painters & decorators", 35, 45)],
-	faq: [tradePhoto("cleaner", "Cleaners", 65, 45), tradePhoto("landscaper", "Landscapers", 50, 55)],
-	cta: [tradePhoto("window-cleaner", "Window cleaners", 30, 50)],
-};
+const backgrounds: [{ src: string; position: string }, ...{ src: string; position: string }[]] = [
+	{ src: "/images/trades/tgd-trade-scaffolder.webp", position: "50% 30%" },
+	{ src: "/images/trades/tgd-trade-electrician.webp", position: "78% 40%" },
+	{ src: "/images/trades/tgd-trade-plumber.webp", position: "58% 45%" },
+	{ src: "/images/trades/tgd-trade-gardener.webp", position: "75% 35%" },
+	{ src: "/images/trades/tgd-trade-roofer.webp", position: "70% 35%" },
+	{ src: "/images/trades/tgd-trade-carpenter.webp", position: "65% 45%" },
+	{ src: "/images/trades/tgd-trade-bricklayer.webp", position: "60% 30%" },
+	{ src: "/images/trades/tgd-trade-painter-decorator.webp", position: "35% 45%" },
+	{ src: "/images/trades/tgd-trade-cleaner.webp", position: "65% 45%" },
+	{ src: "/images/trades/tgd-trade-landscaper.webp", position: "50% 55%" },
+	{ src: "/images/trades/tgd-trade-window-cleaner.webp", position: "30% 50%" },
+];
 
 // Hero pop-ups: one job from quote to filed, shown as two rounds of four.
 const jobJourney = [
@@ -123,17 +124,10 @@ const operationsFeatures = [
 		<meta property="og:locale" content="en_GB" />
 	</head>
 	<body class="tgd-shared-background">
+		<RotatingBackdrop backgrounds={backgrounds} />
 		<Header />
 		<main class="pt-landing">
 			<section class="pt-cinematic-hero" aria-labelledby="tgd-title">
-				<div class="pt-cinematic-media" aria-hidden="true">
-					<video id="pt-hero-video" muted autoplay loop playsinline preload="metadata" poster="/images/tgd-cinematic-hero-poster.png">
-						<!-- Smoothed copies: the originals (kept below in /videos) only change picture about 3 times a second, which juddered. -->
-						<source src="/videos/tgd-cinematic-hero-smooth.webm" type="video/webm" />
-						<source src="/videos/tgd-cinematic-hero-smooth.mp4" type="video/mp4" />
-					</video>
-				</div>
-				<div class="pt-cinematic-shade"></div>
 				<div class="pt-cinematic-status" aria-hidden="true">
 					{jobJourney.map((step, i) => (
 						<div class="pt-notify" style={`--c:${step.colour};--d:${(i % 4) * 1.4 + Math.floor(i / 4) * 12}s;grid-row:${(i % 4) + 1}`}>
@@ -160,10 +154,6 @@ const operationsFeatures = [
 			</section>
 
 			<section class="pt-section pt-trades pt-scene" aria-labelledby="trades-title">
-				<!-- The trade procession video (public/videos/tgd-trades-procession.*) is kept on the site, just not shown here. -->
-				<div class={`pt-scene-slides pt-slides-${sceneSets.trades.length}`} aria-hidden="true">
-					{sceneSets.trades.map((s) => <div class="pt-scene-slide" style={s.style}><span class="pt-scene-tag">On site: {s.label}</span></div>)}
-				</div>
 				<div class="pt-container">
 					<p class="pt-eyebrow">Built for UK trades</p>
 					<h2 id="trades-title">Made for the people who keep work moving.</h2>
@@ -179,9 +169,6 @@ const operationsFeatures = [
 			</section>
 
 			<section id="videos" class="pt-section pt-video-library pt-scene" aria-labelledby="demo-title">
-				<div class={`pt-scene-slides pt-slides-${sceneSets.videos.length}`} aria-hidden="true">
-					{sceneSets.videos.map((s) => <div class="pt-scene-slide" style={s.style}><span class="pt-scene-tag">On site: {s.label}</span></div>)}
-				</div>
 				<div class="pt-container">
 					<div class="pt-video-library-heading">
 						<p class="pt-eyebrow">Watch at your own pace</p>
@@ -206,9 +193,6 @@ const operationsFeatures = [
 			</section>
 
 			<section id="features" class="pt-section pt-operations pt-scene" aria-labelledby="operations-title">
-				<div class={`pt-scene-slides pt-slides-${sceneSets.features.length}`} aria-hidden="true">
-					{sceneSets.features.map((s) => <div class="pt-scene-slide" style={s.style}><span class="pt-scene-tag">On site: {s.label}</span></div>)}
-				</div>
 				<div class="pt-container">
 					<p class="pt-eyebrow">More than job sheets</p>
 					<h2 id="operations-title">Run the back office from the same app.</h2>
@@ -226,9 +210,6 @@ const operationsFeatures = [
 			</section>
 
 			<section class="pt-section pt-faq pt-scene" aria-labelledby="faq-title">
-				<div class={`pt-scene-slides pt-slides-${sceneSets.faq.length}`} aria-hidden="true">
-					{sceneSets.faq.map((s) => <div class="pt-scene-slide" style={s.style}><span class="pt-scene-tag">On site: {s.label}</span></div>)}
-				</div>
 				<div class="pt-container">
 					<p class="pt-eyebrow">Straight answers</p>
 					<h2 id="faq-title">Before you get started</h2>
@@ -241,10 +222,7 @@ const operationsFeatures = [
 				</div>
 			</section>
 
-			<section id="waiting-list" class="pt-final-cta pt-scene pt-scene-centred">
-				<div class={`pt-scene-slides pt-slides-${sceneSets.cta.length}`} aria-hidden="true">
-					{sceneSets.cta.map((s) => <div class="pt-scene-slide" style={s.style}><span class="pt-scene-tag">On site: {s.label}</span></div>)}
-				</div>
+			<section id="waiting-list" class="pt-final-cta pt-scene">
 				<div id="interest" class="pt-container">
 					<p class="pt-eyebrow">Invite-only beta · 10 founding places</p>
 					<h2>Be one of the first 10 trades on TGD Trades.</h2>
@@ -255,16 +233,6 @@ const operationsFeatures = [
 		</main>
 		<Footer />
 		<script>
-			const heroVideo = document.querySelector<HTMLVideoElement>("#pt-hero-video");
-			const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-			const startBackgroundVideo = (video: HTMLVideoElement | null) => {
-				if (!video || reducedMotion.matches) return;
-				video.muted = true;
-				void video.play().catch(() => undefined);
-			};
-			if (reducedMotion.matches) heroVideo?.pause(); else startBackgroundVideo(heroVideo);
-			heroVideo?.addEventListener("canplay", () => startBackgroundVideo(heroVideo), { once: true });
-
 			const demoPlayer = document.querySelector<HTMLVideoElement>("#pt-demo-player");
 			const demoTitle = document.querySelector<HTMLElement>("#demo-title");
 			const demoDescription = document.querySelector<HTMLElement>("#demo-description");
@@ -347,10 +315,6 @@ const operationsFeatures = [
 		--accent-purple: #7c3aed;
 		--accent-glow: rgba(32, 201, 255, 0.28);
 		--ok: #22c55e;
-		background:
-			linear-gradient(180deg, rgba(2, 5, 10, 0.12), rgba(2, 5, 10, 0.48) 52%, rgba(2, 5, 10, 0.7)),
-			url("/images/tgd-tools-background.png") center top / cover fixed,
-			#05080d;
 		color: var(--fg);
 		overflow-x: hidden;
 	}
@@ -3193,7 +3157,6 @@ const operationsFeatures = [
 
 <style is:global>
 body.tgd-shared-background{position:relative;isolation:isolate;background:#05080d}
-body.tgd-shared-background::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(2,5,10,.12),rgba(2,5,10,.48) 52%,rgba(2,5,10,.7)),url('/images/tgd-tools-background.png') center top / cover no-repeat}
 body.tgd-shared-background .pt-landing,body.tgd-shared-background>footer.footer-tgd-trades{background:transparent}
 body.tgd-shared-background>footer.footer-tgd-trades{border-top:0}
 body.tgd-shared-background footer .footer-brand,body.tgd-shared-background footer .footer-bottom{background:rgba(8,13,20,.84);border:0;border-radius:10px;padding:24px;color:#cbd5e1}
@@ -3211,12 +3174,7 @@ body.tgd-shared-background .tgd-navigation button:focus-visible{outline-color:#2
 </style>
 
 <style>
-	.pt-cinematic-hero{position:relative;min-height:min(860px,88vh);display:flex;align-items:center;overflow:hidden;background:#030812;color:#fff;isolation:isolate}
-	.pt-cinematic-media,.pt-cinematic-shade{position:absolute;inset:0}
-	.pt-cinematic-media{z-index:-3;background:url('/images/tgd-cinematic-hero-poster.png') center/cover no-repeat}
-	.pt-cinematic-media video{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.9) contrast(1.06)}
-	.pt-cinematic-shade{z-index:-2;background:linear-gradient(90deg,rgba(2,7,16,.96) 0%,rgba(2,7,16,.84) 34%,rgba(2,7,16,.43) 66%,rgba(2,7,16,.2) 100%),linear-gradient(0deg,rgba(2,5,12,.72),transparent 58%)}
-	.pt-cinematic-shade::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 24%,rgba(32,201,255,.12),transparent 32%),radial-gradient(circle at 84% 72%,rgba(249,115,22,.12),transparent 28%)}
+	.pt-cinematic-hero{position:relative;min-height:min(860px,88vh);display:flex;align-items:center;overflow:hidden;background:transparent;color:#fff;isolation:isolate}
 	.pt-cinematic-content{width:100%;padding-block:clamp(90px,12vw,150px)}
 	.pt-cinematic-copy{max-width:850px;padding:clamp(26px,4vw,48px);border-left:4px solid #20c9ff;background:linear-gradient(90deg,rgba(2,7,16,.82),rgba(2,7,16,.42) 78%,transparent);backdrop-filter:blur(3px)}
 	.pt-cinematic-logo{display:block;width:min(270px,62vw);margin-bottom:24px;padding:9px 13px;border-radius:8px;background:rgba(255,255,255,.94)}
@@ -3252,25 +3210,11 @@ body.tgd-shared-background .tgd-navigation button:focus-visible{outline-color:#2
 	@media(max-width:1180px){.pt-cinematic-status{display:none}}
 	@media(max-width:620px){.pt-beta-badge{gap:4px 10px;padding:10px 14px;border-radius:14px;font-size:.88rem}}
 	/* Trade scenes: a different trade at work behind each section, top to bottom */
-	.pt-landing>section.pt-scene{position:relative;isolation:isolate;overflow:hidden;background:#030812}
-	.pt-scene-slides{position:absolute;inset:0 0 auto 0;z-index:0;height:min(100%,820px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-	.pt-scene .pt-scene-tag{top:18px;bottom:auto}
-	.pt-scene-centred .pt-scene-slides{-webkit-mask-image:none;mask-image:none}
-	.pt-scene-slide{--shade:linear-gradient(90deg,rgba(2,7,16,.74) 0%,rgba(2,7,16,.4) 40%,rgba(2,7,16,.04) 100%);position:absolute;inset:0;opacity:0;background:var(--shade),linear-gradient(180deg,rgba(2,7,16,.7),rgba(2,7,16,0) 10%,rgba(2,7,16,0) 90%,rgba(2,7,16,.7)),var(--photo) var(--x,100%) var(--y,50%)/cover no-repeat;filter:brightness(1.12);--photo:var(--img)}
-	.pt-scene-centred .pt-scene-slide{--shade:radial-gradient(ellipse at center,rgba(2,7,16,.66) 0%,rgba(2,7,16,.4) 45%,rgba(2,7,16,.08) 100%)}
+	.pt-landing>section.pt-scene{position:relative;isolation:isolate;overflow:hidden;background:transparent}
 	/* Let the photos show through the cards, and keep text crisp over brighter photos */
 	.pt-scene .pt-operations-grid article,.pt-scene .pt-faq-grid article{background:rgba(4,9,18,.66);backdrop-filter:blur(6px)}
 	.pt-scene .pt-eyebrow,.pt-scene h2,.pt-scene .pt-container>p,.pt-scene .pt-video-library-heading p{text-shadow:0 2px 14px rgba(0,0,0,.85)}
 	/* Slow cross-fade: each photo holds ~6s */
-	.pt-slides-1 .pt-scene-slide{opacity:1}
-	.pt-slides-2 .pt-scene-slide{animation:pt-slide-2 12s ease-in-out infinite}
-	.pt-slides-3 .pt-scene-slide{animation:pt-slide-3 18s ease-in-out infinite}
-	.pt-scene-slides .pt-scene-slide:nth-child(1){animation-delay:-1s}.pt-scene-slides .pt-scene-slide:nth-child(2){animation-delay:5s}.pt-scene-slides .pt-scene-slide:nth-child(3){animation-delay:11s}
-	@keyframes pt-slide-2{0%{opacity:0}8%{opacity:1}50%{opacity:1}58%{opacity:0}100%{opacity:0}}
-	@keyframes pt-slide-3{0%{opacity:0}6%{opacity:1}33.3%{opacity:1}39%{opacity:0}100%{opacity:0}}
-	@media(prefers-reduced-motion:reduce){.pt-scene-slide{animation:none!important}.pt-scene-slide:first-child{opacity:1}}
-	.pt-slides-4 .pt-scene-slide{animation:pt-slide-4 24s ease-in-out infinite}
-	.pt-scene-slides .pt-scene-slide:nth-child(4){animation-delay:17s}
 	/* Short trades line + "See all trades" drop-down */
 	.pt-trades .pt-trades-headline{max-width:760px;margin:26px 0 0;color:#fff;font-size:clamp(1.3rem,2.2vw,1.75rem);font-weight:800;line-height:1.35;text-shadow:0 4px 18px rgba(0,0,0,.9)}
 	.pt-trades-headline span{color:#20c9ff}
@@ -3284,11 +3228,7 @@ body.tgd-shared-background .tgd-navigation button:focus-visible{outline-color:#2
 	.pt-trades-all li::before{content:"◆";position:absolute;left:0;color:#20c9ff;font-size:.6rem;top:.35em}
 	@media(max-width:760px){.pt-trades-all ul{grid-template-columns:1fr 1fr}}
 	@media(max-width:460px){.pt-trades-all ul{grid-template-columns:1fr}}
-	@keyframes pt-slide-4{0%{opacity:0}4.5%{opacity:1}25%{opacity:1}29.5%{opacity:0}100%{opacity:0}}
 	.pt-landing>section.pt-scene>.pt-container{position:relative;z-index:1}
-	.pt-scene-tag{position:absolute;right:24px;bottom:18px;z-index:2;max-width:none;margin:0;padding:6px 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(2,7,16,.72);color:#cbd5e1;font-size:.72rem;font-weight:800;letter-spacing:.07em;line-height:1.3;text-transform:uppercase;backdrop-filter:blur(6px)}
-	.pt-scene-tag::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#f97316;vertical-align:1px}
-	@media(max-width:900px){.pt-scene-slide{--shade:linear-gradient(rgba(2,7,16,.5),rgba(2,7,16,.5));--photo:var(--img-sm)}.pt-scene .pt-scene-tag{right:auto;left:16px;top:14px;bottom:auto;font-size:.66rem}}
 	.pt-video-library{padding-block:clamp(64px,7vw,96px);background:linear-gradient(180deg,rgba(3,8,18,.96),rgba(8,13,24,.9))}
 	.pt-video-library>.pt-container{width:min(1440px,calc(100% - 56px))}
 	.pt-video-library-heading{max-width:980px;margin-bottom:30px}.pt-video-library-heading h2{margin:8px 0 14px;font-size:clamp(2.5rem,4.5vw,4.4rem)}.pt-video-library-heading>p:last-child{color:#bdcbe0;font-size:1.08rem}
@@ -3310,7 +3250,7 @@ body.tgd-shared-background .tgd-navigation button:focus-visible{outline-color:#2
 		.pt-video-library .pt-demo-selector button{min-height:0;padding:14px 18px}
 		.pt-video-library .pt-demo-video{width:100%;max-width:820px}
 	}
-	.pt-trades{position:relative;isolation:isolate;overflow:hidden;min-height:660px;background:#03070d url('/images/tgd-cinematic-scene-terrace.png') center/cover no-repeat}
+	.pt-trades{position:relative;isolation:isolate;overflow:hidden;min-height:660px}
 	.pt-landing>section.pt-trades.pt-scene{background:#030812}
 	.pt-trades-procession,.pt-trades-procession-shade{position:absolute;inset:0}
 	.pt-trades-procession{z-index:-3}
@@ -3324,7 +3264,7 @@ body.tgd-shared-background .tgd-navigation button:focus-visible{outline-color:#2
 	.pt-trades-toggle:hover{border-color:#20c9ff;color:#fff}
 	.pt-trades-grid li{position:relative;padding-left:42px}.pt-trades-grid li::before{content:"◆";position:absolute;left:18px;color:#20c9ff;font-size:.72rem}
 	@keyframes pt-status-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-8px,-7px,0)}}
-	@media(max-width:900px){.pt-cinematic-hero{min-height:760px}.pt-cinematic-media video,.pt-trades-procession video{display:none}.pt-cinematic-shade{background:linear-gradient(90deg,rgba(2,7,16,.95),rgba(2,7,16,.68)),linear-gradient(0deg,rgba(2,5,12,.82),transparent)}.pt-cinematic-copy{max-width:720px}.pt-cinematic-status span{display:none}.pt-video-library>.pt-container,.pt-trades>.pt-container{width:min(100% - 32px,760px)}.pt-video-library .pt-demo-selector{grid-template-columns:1fr 1fr}.pt-trades-toggle{display:none}}
+	@media(max-width:900px){.pt-cinematic-hero{min-height:760px}.pt-trades-procession video{display:none}.pt-cinematic-copy{max-width:720px}.pt-cinematic-status span{display:none}.pt-video-library>.pt-container,.pt-trades>.pt-container{width:min(100% - 32px,760px)}.pt-video-library .pt-demo-selector{grid-template-columns:1fr 1fr}.pt-trades-toggle{display:none}}
 	@media(max-width:620px){.pt-cinematic-hero{min-height:720px}.pt-cinematic-content{padding:80px 0}.pt-cinematic-copy{padding:28px 20px}.pt-cinematic-copy h1{font-size:clamp(2.8rem,15vw,4.4rem)}.pt-cinematic-copy .pt-intro-actions{display:grid}.pt-cinematic-copy .pt-action{width:100%}.pt-video-library .pt-demo-selector{grid-template-columns:1fr}.pt-video-library .pt-demo-video{border-radius:10px}}
-	@media(prefers-reduced-motion:reduce){.pt-cinematic-media video,.pt-trades-procession video{display:none}.pt-notify{animation:none;opacity:1}.pt-beta-badge,.pt-beta-dot{animation:none}.pt-trades-toggle{display:none}}
+	@media(prefers-reduced-motion:reduce){.pt-trades-procession video{display:none}.pt-notify{animation:none;opacity:1}.pt-beta-badge,.pt-beta-dot{animation:none}.pt-trades-toggle{display:none}}
 </style>

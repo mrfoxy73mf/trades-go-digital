@@ -2,16 +2,17 @@
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import RotatingBackdrop from "../components/RotatingBackdrop.astro";
 import { SITE_TITLE } from "../consts";
 
-const backgrounds = [
-	"/images/trade-systems-building-site-daylight.webp",
-	"/images/trade-systems-carpentry.webp",
-	"/images/trade-systems-electrical.webp",
-	"/images/trade-systems-plumbing.webp",
-	"/images/trade-systems-roofing.webp",
-	"/images/trade-systems-landscaping.webp",
-	"/images/tad-building-site-bg.png",
+const backgrounds: [{ src: string }, ...{ src: string }[]] = [
+	{ src: "/images/trade-systems-building-site-daylight.webp" },
+	{ src: "/images/trade-systems-carpentry.webp" },
+	{ src: "/images/trade-systems-electrical.webp" },
+	{ src: "/images/trade-systems-plumbing.webp" },
+	{ src: "/images/trade-systems-roofing.webp" },
+	{ src: "/images/trade-systems-landscaping.webp" },
+	{ src: "/images/tad-building-site-bg.png" },
 ];
 
 const featureCards = [
@@ -50,10 +51,7 @@ const officeCards = [
 		<meta property="og:locale" content="en_GB" />
 	</head>
 	<body class="tad-site-background">
-		<div class="tad-backdrop" aria-hidden="true" data-backgrounds={JSON.stringify(backgrounds)}>
-			<img class="is-visible" src={backgrounds[0]} alt="" fetchpriority="high" />
-			<img alt="" />
-		</div>
+		<RotatingBackdrop backgrounds={backgrounds} />
 		<Header />
 		<main class="tad-page">
 			<section class="tad-hero" aria-labelledby="tad-title">
@@ -160,78 +158,7 @@ const officeCards = [
 	</body>
 </html>
 
-<script>
-	const backdrop = document.querySelector<HTMLElement>(".tad-backdrop");
-	const layers = backdrop?.querySelectorAll("img");
-	const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-	if (backdrop?.dataset.backgrounds && layers?.length === 2) {
-		const backgrounds: string[] = JSON.parse(backdrop.dataset.backgrounds);
-		let current = layers[0];
-		let incoming = layers[1];
-		let nextIndex = 1;
-		let loading = false;
-
-		window.setInterval(async () => {
-			if (document.hidden || motionPreference.matches || loading) return;
-
-			incoming.src = backgrounds[nextIndex];
-			nextIndex = (nextIndex + 1) % backgrounds.length;
-			loading = true;
-			try {
-				await incoming.decode();
-				if (document.hidden || motionPreference.matches) return;
-
-				incoming.classList.add("is-visible");
-				current.classList.remove("is-visible");
-				[current, incoming] = [incoming, current];
-			} catch {
-				// Keep the current photo if the next image fails to load.
-			} finally {
-				loading = false;
-			}
-		}, 8000);
-	}
-</script>
-
 <style>
-	.tad-backdrop {
-		position: fixed;
-		inset: 0;
-		z-index: -1;
-		pointer-events: none;
-	}
-
-	.tad-backdrop img,
-	.tad-backdrop::after {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-	}
-
-	.tad-backdrop img {
-		object-fit: cover;
-		object-position: 68% top;
-		opacity: 0;
-		transition: opacity 1.2s ease;
-	}
-
-	.tad-backdrop img.is-visible {
-		opacity: 1;
-	}
-
-	.tad-backdrop::after {
-		content: "";
-		background: linear-gradient(90deg, rgba(3, 4, 7, 0.76), rgba(3, 4, 7, 0.4) 72%);
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.tad-backdrop img {
-			transition: none;
-		}
-	}
-
 	.tad-page {
 		--panel: rgba(10, 13, 18, 0.84);
 		--fg: #f8fafc;
