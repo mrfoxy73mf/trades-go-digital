@@ -15,7 +15,6 @@ const productLinks = [
 				<img src="/images/trades-go-digital-logo-stripe.png" alt="Trades Go Digital" />
 			</a>
 			<p>Practical business software for UK tradespeople and growing teams.</p>
-			<a class="footer-cta" href="/contact">Contact Trades Go Digital</a>
 		</section>
 
 		<nav aria-label="Products">
@@ -31,16 +30,132 @@ const productLinks = [
 			<a href="/contact">Contact</a>
 			<a href="/support-centre/">Support Centre</a>
 			<a href="/terms-and-conditions">Terms &amp; Conditions</a>
+			<slot name="support-links" />
 		</nav>
 	</div>
 
 	<div class="footer-bottom">
 		<span>&copy; {today.getFullYear()} Trades Go Digital</span>
 		<a href="mailto:hello@trades-go-digital.co.uk">hello@trades-go-digital.co.uk</a>
-		<span>Built in the UK</span>
+		<span class="footer-origin"><span class="england-flag" role="img" aria-label="England flag"></span> Built in the UK</span>
 	</div>
 </footer>
 
 <style>
-	.site-footer{box-sizing:border-box;background:#07111f;color:#c7d8e8;border-top:1px solid #6dc7ff24;padding:48px 16px 24px;font-family:Inter,ui-sans-serif,system-ui,sans-serif}.site-footer *{box-sizing:border-box}.footer-main{display:grid;grid-template-columns:minmax(250px,1.4fr) repeat(2,minmax(145px,.7fr));gap:32px;width:min(1180px,100%);margin:auto}.footer-brand{display:grid;align-content:start;justify-items:start;gap:16px}.footer-brand>a:first-child{display:inline-flex;padding:7px 10px;border-radius:10px;background:#fff}.footer-brand img{display:block;width:min(230px,70vw);height:auto}.footer-brand p{max-width:350px;margin:0;color:#aebdcc;line-height:1.6}.footer-cta{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:11px 16px;border-radius:8px;background:#ff8a36;color:#07111f!important;font-weight:900}.site-footer nav{display:grid;align-content:start;gap:10px}.site-footer h2{margin:0 0 8px;color:#ffad70;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}.site-footer a{color:#d8e6f3;font-size:.88rem;font-weight:750;text-decoration:none}.site-footer a:hover{color:#ffad70}.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1180px,100%);margin:36px auto 0;padding-top:18px;border-top:1px solid #6dc7ff24;color:#91a4b8;font-size:.8rem}.footer-bottom a{font-size:inherit}@media(max-width:900px){.footer-main{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}@media(max-width:560px){.site-footer{padding:36px 18px 22px}.footer-main{grid-template-columns:1fr;gap:28px}.footer-brand{grid-column:auto}.footer-cta{width:100%}.footer-bottom{align-items:flex-start;flex-direction:column;gap:8px}}@media print{.site-footer{display:none!important}}
+	.site-footer {
+		box-sizing: border-box;
+		color: #d8e6f3;
+		font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+	}
+	.site-footer * { box-sizing: border-box; }
+	.footer-main, .footer-bottom { width: min(1180px, 100%); margin-inline: auto; }
+	.footer-main, .footer-brand { display: grid; }
+	.site-footer a { color: inherit; text-decoration: none; font-weight: 650; }
+	.site-footer a:hover { text-decoration: underline; }
+	.site-footer a:focus-visible { outline: 2px solid #77ddf7; outline-offset: 3px; }
+	.footer-bottom { display: flex; border-top: 1px solid rgba(148,163,184,.24); font-size: .8rem; }
+	.footer-origin { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+	.england-flag {
+		display: inline-block;
+		width: 18px;
+		height: 12px;
+		flex: 0 0 auto;
+		border-radius: 1px;
+		background: linear-gradient(90deg, transparent 40%, #c8102e 40% 60%, transparent 60%),
+			linear-gradient(transparent 36%, #c8102e 36% 64%, transparent 64%), #fff;
+	}
+	@media print { .site-footer { display: none; } }
+
+	.site-footer {
+		padding: 12px 16px 16px;
+		background: rgba(7, 17, 31, .62);
+		border-color: rgba(148, 163, 184, .28);
+	}
+
+	.site-footer .footer-main {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		gap: 0;
+	}
+
+	.site-footer .footer-brand {
+		grid-column: 1 / -1;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 12px;
+		padding: 8px 14px;
+		background: rgba(5, 13, 24, .52);
+	}
+
+	.site-footer .footer-brand p {
+		grid-area: 1 / 1;
+		max-width: none;
+		color: #e2e8f0;
+		font-size: .85rem;
+		line-height: 1.4;
+	}
+
+	.site-footer .footer-brand > a:first-child {
+		position: relative;
+		grid-area: 1 / 2;
+		width: 140px;
+		height: 42px;
+		padding: 0;
+		overflow: hidden;
+		border-radius: 6px;
+	}
+
+	.site-footer .footer-brand img {
+		position: absolute;
+		top: 50%;
+		width: 100%;
+		transform: translateY(-50%);
+	}
+
+	.site-footer nav,
+	.site-footer .footer-bottom {
+		padding: 8px 14px;
+		background: rgba(8, 19, 34, .84);
+	}
+
+	.site-footer nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 14px;
+	}
+
+	.site-footer h2 {
+		width: 100%;
+		margin: 0;
+		color: #77ddf7;
+	}
+
+	.site-footer nav a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 28px;
+		font-size: .82rem;
+	}
+
+	.site-footer .footer-bottom {
+		flex-flow: row wrap;
+		justify-content: space-between;
+		gap: 4px 14px;
+		margin-top: 0;
+		color: #cbd5e1;
+	}
+
+	.site-footer .footer-bottom a {
+		overflow-wrap: anywhere;
+	}
+
+	@media (max-width: 560px) {
+		.site-footer .footer-main {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+		}
+
+		.site-footer .footer-brand > a:first-child {
+			width: 108px;
+			height: 34px;
+		}
+	}
 </style>
