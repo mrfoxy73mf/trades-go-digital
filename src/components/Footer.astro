@@ -1,4 +1,9 @@
 ---
+interface Props {
+	clearSurround?: boolean;
+}
+
+const { clearSurround = false } = Astro.props;
 const today = new Date();
 
 // Brand icons by Fonticons, Inc. (Font Awesome Free 6.7.2, CC BY 4.0).
@@ -43,7 +48,7 @@ const productLinks = [
 
 ---
 
-<footer class="site-footer">
+<footer class:list={["site-footer", { "footer-clear-surround": clearSurround }]}>
 	<div class="footer-main">
 		<section class="footer-brand" aria-label="Trades Go Digital">
 			<p>Practical business software for UK tradespeople and growing teams.</p>
@@ -114,6 +119,12 @@ const productLinks = [
 		background: rgba(7, 17, 31, .62);
 		border-color: rgba(148, 163, 184, .28);
 	}
+
+	.site-footer.footer-clear-surround { background: transparent; }
+	.site-footer.footer-clear-surround .footer-brand { background: #303843; }
+	.site-footer.footer-clear-surround nav,
+	.site-footer.footer-clear-surround .footer-social,
+	.site-footer.footer-clear-surround .footer-bottom { background: #16202e; }
 
 	.site-footer .footer-main {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
