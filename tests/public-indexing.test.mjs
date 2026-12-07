@@ -11,7 +11,7 @@ test("the sitemap and access rules show the current products and supporting page
   ]);
 
   assert.deepEqual(PUBLIC_PAGES, [
-    "/", "/tgd", "/tad-the-business", "/pricing", "/contact", "/support-centre", "/terms-and-conditions",
+    "/", "/tgd", "/trade-systems", "/pricing", "/contact", "/support-centre", "/terms-and-conditions",
   ]);
   assert.equal(normalizePath("/tgd/"), "/tgd");
   assert.match(config, /PUBLIC_PAGES\.includes\(normalizePath/);
