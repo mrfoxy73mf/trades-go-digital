@@ -1,4 +1,5 @@
 ---
+import SkipLink from "./SkipLink.astro";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const apps = [
@@ -7,6 +8,7 @@ const apps = [
 ];
 const active = (href: string) => path === href;
 ---
+<SkipLink />
 <header class="tgd-navigation">
  <nav class="navigation-shell" aria-label="Primary navigation">
   <a class="navigation-brand" href="/" aria-label="Trades Go Digital home"><img src="/images/trades-go-digital-icon-stripe.png" width="46" height="46" alt="" /><span>Trades <b>Go</b> Digital<small>Tools for your working day</small></span></a>
