@@ -15,8 +15,7 @@ const first = backgrounds[0];
 <script>
 	const backdrop = document.querySelector<HTMLElement>(".page-backdrop");
 	const layers = backdrop?.querySelectorAll("img");
-	const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-
+	
 	if (backdrop?.dataset.backgrounds && layers?.length === 2) {
 		const backgrounds: { src: string; position?: string }[] = JSON.parse(backdrop.dataset.backgrounds);
 		let current = layers[0];
@@ -25,7 +24,7 @@ const first = backgrounds[0];
 		let loading = false;
 
 		window.setInterval(async () => {
-			if (document.hidden || motionPreference.matches || loading) return;
+			if (document.hidden || loading) return;
 
 			const next = backgrounds[nextIndex];
 			incoming.src = next.src;
@@ -34,7 +33,7 @@ const first = backgrounds[0];
 			loading = true;
 			try {
 				await incoming.decode();
-				if (document.hidden || motionPreference.matches) return;
+				if (document.hidden) return;
 
 				incoming.classList.add("is-visible");
 				current.classList.remove("is-visible");
