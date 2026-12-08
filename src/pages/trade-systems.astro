@@ -368,17 +368,15 @@ const officeCards = [
 	.tad-hero-notifications strong { font-size: 0.88rem; }
 	.tad-hero-notifications span { margin-top: 2px; color: var(--muted); font-size: 0.76rem; }
 
-	@media (prefers-reduced-motion: no-preference) {
-		.tad-hero-notifications {
-			grid-template-columns: minmax(0, 1fr);
-		}
+	.tad-hero-notifications {
+		grid-template-columns: minmax(0, 1fr);
+	}
 
-		.tad-hero-notifications li {
-			grid-column: 1;
-			grid-row: var(--slot);
-			opacity: 0;
-			animation: tad-notification-cycle 24s cubic-bezier(.2, .8, .2, 1) var(--delay) infinite;
-		}
+	.tad-hero-notifications li {
+		grid-column: 1;
+		grid-row: var(--slot);
+		opacity: 0;
+		animation: tad-notification-cycle 24s cubic-bezier(.2, .8, .2, 1) var(--delay) infinite;
 	}
 
 	@keyframes tad-notification-cycle {
@@ -386,6 +384,18 @@ const officeCards = [
 		2.5%, 36% { opacity: 1; transform: none; }
 		41% { opacity: 0; transform: translateY(-12px) scale(.98); }
 		100% { opacity: 0; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.tad-hero-notifications li {
+			animation-name: tad-notification-cycle-reduced;
+		}
+	}
+
+	@keyframes tad-notification-cycle-reduced {
+		0% { opacity: 0; }
+		2.5%, 36% { opacity: 1; }
+		41%, 100% { opacity: 0; }
 	}
 
 	.tad-name-strap {
