@@ -129,7 +129,8 @@ const initial = appChoices[isTad ? 1 : 0];
 	body {
 		margin: 0;
 		background:
-			radial-gradient(circle at 78% 12%, rgba(54, 178, 255, 0.18), transparent 28%),
+			linear-gradient(90deg, rgba(7, 17, 31, 0.85) 0%, rgba(7, 17, 31, 0.6) 45%, rgba(7, 17, 31, 0.3) 100%),
+			url('/images/tgd-contact-kitchen-table.webp') center / cover fixed,
 			#07111f;
 		color: #ffffff;
 		font-family:
@@ -475,6 +476,13 @@ const initial = appChoices[isTad ? 1 : 0];
 			height: 52px;
 		}
 	}
+
+	/* Gold see-through look, matching the rest of the site */
+	.email-card,.message-panel,.faq-list article{border:1px solid rgba(240,200,90,.7);border-radius:16px;background:rgba(7,17,31,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+	.email-card span{color:#ffad70}
+	form button{background:linear-gradient(135deg,#f0c85a,#d6a935);color:#07111f;box-shadow:0 8px 24px rgba(240,200,90,.22)}
+	form button:hover{background:linear-gradient(135deg,#f5d575,#e0b442)}
+	.safe-note a,.form-note a{color:#f0c85a}
 </style>
 
 <script>

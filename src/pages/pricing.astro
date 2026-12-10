@@ -12,4 +12,17 @@ export const prerender = false;
 </main><Footer clearSurround /></body></html>
 <style>
 :global(*){box-sizing:border-box}:global(body){margin:0;background:#f3f6f9;color:#0b1930;font-family:Inter,ui-sans-serif,system-ui,sans-serif}main{width:min(1050px,calc(100% - 32px));margin:auto;padding:70px 0}.hero{max-width:760px;margin-bottom:38px}.eyebrow{margin:0 0 12px;color:#a84300;font-size:.76rem;font-weight:900;letter-spacing:.1em}.hero h1{margin:0 0 18px;font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.02}.lead{color:#536174;font-size:1.18rem}.card{display:grid;grid-template-columns:1fr 1fr;gap:42px;padding:38px;border-radius:18px;background:#fff;box-shadow:0 18px 50px #07111f17;border-top:5px solid #ff7900}.card h2{margin:0;font-size:2rem}.price{margin:18px 0 6px;font-size:3.4rem;font-weight:900}.price span{font-size:1rem;font-weight:600}.included{padding:10px 0}.included h3{font-size:1.4rem}.included li{margin:12px 0}.button{display:inline-flex;margin-top:16px;padding:14px 20px;border-radius:8px;background:#ff7900;color:#07111f;font-weight:900;text-decoration:none}.button:hover{background:#ff9b3e}.beta{margin:18px 0 0;padding:12px 14px;border:1px solid #fed7aa;border-radius:10px;background:#fff7ed;color:#7c2d12;font-size:.95rem;line-height:1.45}.pricing{display:grid;gap:26px}.card-tad{border-top-color:#2563eb}.card-tad .button{background:#2563eb;color:#fff}.card-tad .button:hover{background:#3b82f6}.card-tad .beta{border-color:#bfdbfe;background:#eff6ff;color:#1e3a8a}.card-tad .eyebrow{color:#1d4ed8}.price.soon{font-size:2.4rem}.more a{color:#1d4ed8;font-weight:800;text-decoration:none}.legal{margin-top:22px;color:#536174;font-size:.9rem}.legal a{font-weight:800;color:#0b1930}@media(max-width:700px){main{padding:45px 0}.card{grid-template-columns:1fr;padding:26px;gap:18px}.hero h1{font-size:2.5rem}}
+
+/* Dark gold look, matching the rest of the site */
+:global(body){background:linear-gradient(90deg,rgba(7,17,31,.92) 0%,rgba(7,17,31,.78) 45%,rgba(7,17,31,.55) 100%),url('/images/tgd-pricing-van-evening.webp') center/cover fixed #07111f;color:#fff}
+.eyebrow,.card-tad .eyebrow{color:#ffad70}
+.lead,.legal{color:#c7d8e8}
+.legal a{color:#f0c85a}
+.card,.card-tad{border:1px solid rgba(240,200,90,.7);border-top:1px solid rgba(240,200,90,.7);border-radius:16px;background:rgba(7,17,31,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 28px rgba(0,0,0,.35);color:#fff}
+.card p,.included li{color:#d6dee8}
+.card h2,.price,.included h3{color:#fff}
+.button,.card-tad .button{background:linear-gradient(135deg,#f0c85a,#d6a935);color:#07111f}
+.button:hover,.card-tad .button:hover{background:linear-gradient(135deg,#f5d575,#e0b442)}
+.beta,.card-tad .beta{border-color:rgba(240,200,90,.45);background:rgba(240,200,90,.1);color:#f6e3b0}
+.more a{color:#f0c85a}
 </style>

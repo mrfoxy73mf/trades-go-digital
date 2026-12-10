@@ -96,7 +96,7 @@ const faqs = [
 <style>
   .support-page {
     margin: 0;
-    background: radial-gradient(ellipse at top right, #102d43, #0a1320 65%);
+    background: linear-gradient(90deg, rgba(7,17,31,.88) 0%, rgba(7,17,31,.65) 45%, rgba(7,17,31,.35) 100%), url('/images/tgd-support-bathroom-job.webp') center / cover fixed, #07111f;
     color: #fff;
   }
   .support-main { width: min(100% - 2rem, 68rem); margin-inline: auto; padding-block: clamp(2rem, 6vw, 5rem); }
@@ -112,4 +112,10 @@ const faqs = [
   article { padding: 1.125rem; border-radius: .75rem; border: 1px solid #294158; background: #151f2d; }
   article p { margin-bottom: 0; }
   @media (max-width: 42rem) { .faq-grid { grid-template-columns: 1fr; } }
+
+  /* Gold see-through look, matching the rest of the site */
+  article { border: 1px solid rgba(240,200,90,.7); border-radius: 16px; background: rgba(7,17,31,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 28px rgba(0,0,0,.35); }
+  .support-button { background: linear-gradient(135deg,#f0c85a,#d6a935); color: #07111f; }
+  .eyebrow { color: #ffad70; }
+  a:not(.support-button) { color: #f0c85a; }
 </style>
