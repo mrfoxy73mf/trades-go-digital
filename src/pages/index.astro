@@ -35,7 +35,7 @@ export const prerender = false;
 <p class="hero-text">Manage jobs, customers, paperwork and day-to-day admin with TGD Trades or Trade Systems.</p>
 <div class="hero-actions"><a class="button button-primary" href="#platforms">Choose your platform</a><a class="button button-secondary" href="/pricing/">View pricing</a></div>
 <ul class="hero-proof" aria-label="Our approach"><li>Designed for UK businesses</li><li>Clear product choices</li><li>Friendly UK support</li></ul>
-</div></div></section>
+</div><figure class="hero-visual"><img src="/images/home-office-in-your-pocket.webp" alt="A phone showing the Business Office app, with a lit office desk rising out of it" width="1672" height="941" /></figure></div></section>
 <section id="explore" class="section products-section"><div class="container">
 <div id="platforms" class="products-heading"><p class="eyebrow">Business apps</p><h2>Choose the system that fits your business.</h2><p>Each platform has a clear purpose. Start with the one that matches how your business operates today.</p></div>
 <div class="product-grid platform-grid">
@@ -458,11 +458,13 @@ export const prerender = false;
 
 <style>
 .hero{min-height:auto;padding:88px 0}.hero-grid{grid-template-columns:minmax(0,900px)}
+.hero .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:40px}.hero-visual{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px #07111f40;background:#07111f}.hero-visual img{display:block;width:100%;height:auto}
 #explore{scroll-margin-top:24px}.products-section{border:0}.product-card h3{font-size:1.8rem}.product-card p{flex:1}.product-card .button{font-size:.94rem}
 .platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tools-heading{margin-top:44px}
 .featured-product{box-shadow:inset 0 4px #ff8a36,0 8px 28px #07111f18!important}
 .coming-soon-card,.support-strip{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:22px;padding:28px 32px;border-radius:16px;background:rgba(7,17,31,.94);color:#fff;box-shadow:0 8px 28px #07111f2b}.coming-soon-card h3,.support-strip h3{margin:8px 0;color:#fff!important;font-size:1.55rem}.coming-soon-card p,.support-strip p{max-width:720px;margin:0;color:#c9d6e3}.coming-soon-card .button,.support-strip .button{flex:0 0 auto}.coming-soon-card .product-tag,.support-strip .product-tag{color:#ffad70!important}
 .journey-title,.journey-grid h3{color:#0b1930}.journey-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}.journey-grid h3{font-size:1.6rem;margin-top:14px}.journey-grid p{color:#334155}.journey-grid .product-tag{color:#9a4200}.journey-grid a,.terms-note a{text-decoration:underline;text-underline-offset:3px;font-weight:700}.magic-room .terms-note{margin:26px 0 0;font-size:.9rem}.magic-room .button{margin-top:0}a:focus-visible{outline:3px solid #f97316;outline-offset:5px}
+@media(max-width:980px){.hero .hero-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.hero{padding:58px 0}.journey-grid,.platform-grid,.tool-grid{grid-template-columns:1fr;gap:24px}.magic-room{padding:24px}.coming-soon-card,.support-strip{align-items:stretch;flex-direction:column;padding:24px}.coming-soon-card .button,.support-strip .button{width:100%}}
 </style>
 
