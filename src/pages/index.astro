@@ -467,17 +467,26 @@ export const prerender = false;
 </style>
 
 <style is:global>
-body.tgd-home-office{position:relative;isolation:isolate;background:#edf0f2;color:#07111f}
-body.tgd-home-office::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#ffffff0d,#ffffff0d),url('/images/tgd-home-office-clean.png') center / cover no-repeat}
+body.tgd-home-office{position:relative;isolation:isolate;background:#07111f;color:#07111f}
+body.tgd-home-office::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#07111f40,#07111f40),url('/images/home-office-in-your-pocket.webp') center / cover no-repeat}
 body.tgd-home-office main .hero,body.tgd-home-office main .section{background:transparent;border:0}
 body.tgd-home-office .hero-bg{display:none}
-body.tgd-home-office .hero-copy,body.tgd-home-office .products-heading,body.tgd-home-office .product-card,body.tgd-home-office .story-section>.container,body.tgd-home-office .solution-section>.container{background:rgba(255,255,255,.94);border:0;border-radius:16px;padding:32px;box-shadow:0 8px 28px #07111f18}
-body.tgd-home-office .hero-copy{max-width:790px}
-body.tgd-home-office main h1,body.tgd-home-office main h2,body.tgd-home-office main h3{color:#07111f}
-body.tgd-home-office .hero-text,body.tgd-home-office .hero-proof,body.tgd-home-office .product-card p,body.tgd-home-office .products-heading>p:last-child{color:#334155}
-body.tgd-home-office .eyebrow,body.tgd-home-office .product-tag{color:#984000}
-body.tgd-home-office .hero-proof li::before{color:#984000}
-body.tgd-home-office .product-card p.product-status{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:#fff1e6;color:#9a3412;font-size:.78rem;font-weight:800}
+body.tgd-home-office .hero-copy,body.tgd-home-office .products-heading,body.tgd-home-office .product-card,body.tgd-home-office .story-section>.container,body.tgd-home-office .solution-section>.container{background:rgba(7,17,31,.55);border:1px solid rgba(240,200,90,.7);border-radius:16px;padding:32px;box-shadow:0 8px 28px #0005;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body.tgd-home-office .hero-copy{max-width:600px}
+body.tgd-home-office main h1,body.tgd-home-office main h2,body.tgd-home-office main h3,body.tgd-home-office .journey-title,body.tgd-home-office .journey-grid h3{color:#fff}
+body.tgd-home-office main .hero-text,body.tgd-home-office main .hero-proof,body.tgd-home-office main .hero-proof li,body.tgd-home-office main .product-card p,body.tgd-home-office main .products-heading>p:last-child,body.tgd-home-office main .solution-section p,body.tgd-home-office main .journey-grid p,body.tgd-home-office main .terms-note{color:#d6dee8;opacity:1}
+body.tgd-home-office main .terms-note a,body.tgd-home-office main .journey-grid a{color:#ffad70}
+body.tgd-home-office .eyebrow,body.tgd-home-office .product-tag,body.tgd-home-office .journey-grid .product-tag{color:#ffad70!important}
+body.tgd-home-office .hero-proof li::before{color:#ffad70}
+body.tgd-home-office .product-card p.product-status{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:rgba(249,115,22,.18);color:#ffc499;font-size:.78rem;font-weight:800}
+body.tgd-home-office main .magic-room{background:rgba(255,255,255,.05);border:1px solid rgba(240,200,90,.45)}
+body.tgd-home-office .site-footer .footer-main{border:1px solid rgba(240,200,90,.7);border-bottom:0;border-radius:16px 16px 0 0;overflow:hidden}
+body.tgd-home-office .site-footer .footer-bottom{border:1px solid rgba(240,200,90,.7);border-top:1px solid rgba(255,255,255,.08);border-radius:0 0 16px 16px;overflow:hidden}
+body.tgd-home-office main .featured-product{box-shadow:0 8px 28px #0005!important}
+body.tgd-home-office main .support-strip,body.tgd-home-office main .coming-soon-card{border:1px solid rgba(240,200,90,.7);background:rgba(7,17,31,.7);backdrop-filter:blur(10px)}
+body.tgd-home-office main .story-copy,body.tgd-home-office main .story-copy h2,body.tgd-home-office main .magic-room h2{color:#fff!important}
+body.tgd-home-office main .story-copy p:not(.eyebrow),body.tgd-home-office main .magic-room p{color:#d6dee8!important}
+body.tgd-home-office main .product-card p.product-status{width:fit-content;flex:0 0 auto}
 body.tgd-home-office main .section{padding:44px 0}
 @media(max-width:760px){body.tgd-home-office .hero-copy,body.tgd-home-office .products-heading,body.tgd-home-office .product-card,body.tgd-home-office .story-section>.container,body.tgd-home-office .solution-section>.container{padding:24px}body.tgd-home-office main .section{padding:28px 0}}
 </style>
