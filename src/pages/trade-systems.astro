@@ -83,7 +83,6 @@ const officeCards = [
 					<div class="tad-hero-image tad-name-panel">
 						<img class="tad-logo" src="/images/trade-systems-logo.webp" alt="" width="512" height="601" />
 
-						<p class="tad-name-line">Trades are digital</p>
 						<ul class="tad-hero-notifications" aria-label="What Trade Systems brings together">
 							{heroFeatures.map(([name, detail], index) => (
 								<li style={`--slot: ${index % 3 + 1}; --delay: ${(index % 3) * 1.4 + Math.floor(index / 3) * 12}s`}>
@@ -552,4 +551,13 @@ const officeCards = [
 body.tad-site-background{position:relative;isolation:isolate;background:#030407}
 body.tad-site-background .tad-page,body.tad-site-background>footer{background:transparent}
 body.tad-site-background>footer{border-top:0}
+body.tad-site-background{--ts-gold:rgba(240,200,90,.7);--ts-glass:rgba(7,17,31,.55)}
+body.tad-site-background .tad-copy{padding:clamp(22px,3vw,32px);border:1px solid var(--ts-gold);border-radius:16px;background:var(--ts-glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 28px #0005}
+body.tad-site-background .tad-name-panel,body.tad-site-background .tad-video-frame{border-color:var(--ts-gold)!important;border-radius:16px!important;box-shadow:0 8px 28px #0006!important}
+body.tad-site-background .tad-name-panel{background:var(--ts-glass)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body.tad-site-background .tad-feature-grid article,body.tad-site-background .tad-office-grid article,body.tad-site-background .tad-install-box,body.tad-site-background .tad-tax{border:1px solid var(--ts-gold)!important;border-radius:16px!important;background:var(--ts-glass)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 28px #0005!important}
+body.tad-site-background .tad-actions a,body.tad-site-background .tad-install-box>a{border-color:#d6a935!important;background:linear-gradient(135deg,#f0c85a,#d6a935)!important;color:#07111f!important}
+body.tad-site-background .tad-actions a:nth-child(2){border-color:var(--ts-gold)!important;background:rgba(7,17,31,.55)!important;color:#fff!important}
+body.tad-site-background .site-footer .footer-main{border:1px solid var(--ts-gold);border-bottom:0;border-radius:16px 16px 0 0;overflow:hidden}
+body.tad-site-background .site-footer .footer-bottom{border:1px solid var(--ts-gold);border-top:1px solid rgba(255,255,255,.08);border-radius:0 0 16px 16px;overflow:hidden}
 </style>
