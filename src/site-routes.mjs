@@ -2,6 +2,7 @@ export const PUBLIC_PAGES = [
 	"/",
 	"/tgd",
 	"/trade-systems",
+	"/features",
 	"/pricing",
 	"/contact",
 	"/support-centre",

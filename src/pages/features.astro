@@ -1,0 +1,123 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+const features = [
+  {
+    id: "quotes-invoices", title: "Quotes and invoices", label: "YOUR BUSINESS, YOUR LOOK",
+    text: "Create professional PDFs with your own logo and colours. Choose from 5 free designs to give every quote and invoice a consistent look.",
+    icon: "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8M8 17h5",
+  },
+  {
+    id: "premium-designs", title: "Premium trade designs", label: "MADE FOR YOUR TRADE", comingSoon: true,
+    text: "Designs for plumbing, electrical, gas, building, roofing and more. £9.99 per design, or any 3 for £19.99 with the Multi-trade pack.",
+    icon: "m12 3 9 5-9 5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5",
+  },
+  {
+    id: "customer-portal", title: "Customer portal", label: "KEEP CUSTOMERS IN THE LOOP",
+    text: "Give your customer one place to see their quotes, invoices and certificates. They can review and sign online from their phone.",
+    icon: "M15 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2m18 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
+  },
+  {
+    id: "get-paid", title: "Get paid", label: "STRAIGHT TO YOUR ACCOUNT", comingSoon: true,
+    text: "Planned payment options: PayPal, Stripe, SumUp, Square or bank transfer, with money going straight to you. Pay buttons will appear once the job is signed off.",
+    icon: "M3 5h18v14H3Zm0 4h18M7 15h3m5 0h2",
+  },
+  {
+    id: "certificates", title: "Certificates", label: "FINISH THE PAPERWORK",
+    text: "Create CP12, CP1, CP14, EIC, EICR and MEIWC certificates, plus job sign-off sheets. Keep the paperwork with the job and share it with your customer.",
+    icon: "M14 3H5v18h14V8Zm0 0v5h5M8 12h8M8 16l2 2 5-5",
+  },
+  {
+    id: "jobs-calendar", title: "Jobs and calendar", label: "KNOW WHAT’S NEXT",
+    text: "Keep job details and job sheets together as work progresses. Use the work calendar to see what’s booked and plan your working day.",
+    icon: "M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2ZM7 14h2m4 0h2m-8 4h2",
+  },
+  {
+    id: "business-office", title: "Business office", label: "YOUR RECORDS, TOGETHER",
+    text: "Keep track of expenses, mileage, wages and payslips. Prepare dividends, manage company loans and put together reports for your accountant.",
+    icon: "M3 7h7l2 2h9v11H3Zm0 0V4h7l2 3M8 13v3m4-5v5m4-2v2",
+  },
+  {
+    id: "mailroom", title: "Mailroom", label: "LESS PAPER TO CHASE",
+    text: "Bring supplier receipts straight into the app. Review the details and file them where they belong, with optional AI help that you control.",
+    icon: "M3 4h18v16H3Zm0 1 9 7 9-7M8 16h8",
+  },
+  {
+    id: "help", title: "Help built in", label: "A HAND WHEN YOU NEED IT",
+    text: "Find a guide, training and video help on every page. Follow the steps while you work, or come back for a quick reminder.",
+    icon: "M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4m.1 3h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z",
+  },
+];
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <BaseHead title="TGD Trades Features | Trades Go Digital" description="Explore TGD Trades: quotes, invoices, customer portals, certificates, jobs, your business office and built-in help. See what’s available and what’s coming soon." />
+  </head>
+  <body>
+    <Header />
+    <main id="main-content" tabindex="-1">
+      <section class="hero" aria-labelledby="features-title">
+        <p class="eyebrow">TGD TRADES · FEATURES</p>
+        <h1 id="features-title">Less paperwork.<br /><span>More time on the tools.</span></h1>
+        <p class="lead">From the first quote to the final paperwork, keep your jobs and your business office in one place.</p>
+        <p class="availability">Explore the tools below. Anything still on the way is clearly marked <strong>Coming soon</strong>.</p>
+      </section>
+      <div class="features-grid" aria-label="TGD Trades features">
+        {features.map(feature => (
+          <section class:list={["feature", { "feature-planned": feature.comingSoon }]} aria-labelledby={feature.id} data-feature={feature.id}>
+            <div class="feature-top">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d={feature.icon} /></svg></span>
+              {feature.comingSoon && <span class="status">Coming soon</span>}
+            </div>
+            <p class="feature-label">{feature.label}</p>
+            <h2 id={feature.id}>{feature.title}</h2>
+            <p class="feature-copy">{feature.text}</p>
+          </section>
+        ))}
+      </div>
+      <section class="next-step" aria-labelledby="next-title">
+        <div><p class="eyebrow">MADE FOR YOUR WORKING DAY</p><h2 id="next-title">See how TGD Trades fits your business.</h2><p>Watch the walkthrough or get in touch through our contact page.</p></div>
+        <div class="actions"><a class="button primary" href="/contact/">Get in touch <span aria-hidden="true">→</span></a><a class="button secondary" href="/tgd/#videos">Watch the walkthrough</a></div>
+      </section>
+    </main>
+    <Footer />
+  </body>
+</html>
+<style>
+  :global(body) { background: radial-gradient(ellipse at top right, #153248, #07111f 68%); color: #f8fafc; }
+  main { width: min(1180px, calc(100% - 32px)); margin-inline: auto; padding-block: 42px 48px; }
+  .hero { max-width: 820px; margin-bottom: 30px; }
+  .eyebrow { margin: 0 0 12px; color: #ffad70; font-size: .76rem; font-weight: 850; letter-spacing: .1em; }
+  h1 { margin: 0 0 20px; font-size: clamp(2.25rem, 6vw, 4.25rem); letter-spacing: -.035em; line-height: 1.08; }
+  h1 span { color: #f0c85a; }
+  .lead { max-width: 660px; margin: 0 0 14px; color: #d5dfeb; font-size: 1.12rem; line-height: 1.65; }
+  .availability { margin: 0; color: #b8c9d9; font-size: .94rem; }
+  .availability strong { color: #f6d87a; font-weight: 650; }
+  .features-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .feature { min-width: 0; padding: 24px; border: 1px solid #837044; border-radius: 16px; background: #0b192b; box-shadow: 0 8px 28px #0002; }
+  .feature-planned { border-color: #aa8950; }
+  .feature-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .feature-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: #213345; color: #f0c85a; }
+  .feature-icon svg { width: 25px; height: 25px; }
+  .status { padding: 5px 10px; border: 1px solid #ad8d46; border-radius: 999px; color: #ffe2a0; background: #30291a; font-size: .76rem; font-weight: 750; }
+  .feature-label { margin: 0 0 8px; color: #b8c9d9; font-size: .69rem; font-weight: 750; letter-spacing: .08em; }
+  .feature h2 { margin: 0 0 10px; color: #fff; font-size: 1.38rem; letter-spacing: -.015em; line-height: 1.3; }
+  .feature-copy { margin: 0; color: #c7d8e8; font-size: .99rem; line-height: 1.65; }
+  .next-step { display: grid; gap: 24px; margin-top: 32px; padding: 26px; border: 1px solid #837044; border-radius: 16px; background: #102237; }
+  .next-step h2 { max-width: 600px; margin: 0 0 12px; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; }
+  .next-step p:not(.eyebrow) { margin: 0; color: #c7d8e8; }
+  .actions { display: flex; flex-direction: column; gap: 12px; }
+  .button { min-height: 48px; display: inline-flex; justify-content: center; align-items: center; gap: 14px; padding: 12px 18px; border: 1px solid #b19751; border-radius: 9px; font-size: .95rem; font-weight: 800; text-decoration: none; }
+  .primary { background: linear-gradient(135deg, #f0c85a, #d6a935); color: #07111f; }
+  .primary:hover { background: #f5d575; }
+  .secondary { background: #0b192b; color: #f8fafc; }
+  .secondary:hover { background: #213345; }
+  .button:focus-visible { outline: 3px solid #ffad70; outline-offset: 4px; }
+  @media (min-width: 640px) { main { padding-block: 60px; } .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .actions { flex-direction: row; flex-wrap: wrap; } }
+  @media (min-width: 1000px) { .features-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .feature { padding: 28px; } .next-step { padding: 32px; } }
+  @media (prefers-reduced-motion: reduce) { :global(html) { scroll-behavior: auto; } }
+  @media print { :global(body) { background: #fff; color: #07111f; } .feature, .next-step { background: #fff; box-shadow: none; break-inside: avoid; border-color: #64748b; } h1 span, .feature h2, .feature-copy, .feature-label, .lead, .availability, .next-step h2, .next-step p:not(.eyebrow), .eyebrow { color: #07111f; } .actions { display: none; } }
+</style>
