@@ -40,7 +40,8 @@
 		"test:enquiry": "node --test tests/enquiry.test.mjs",
 		"test:fulfilment": "node --test tests/fulfilment.test.mjs tests/safework-editor.test.mjs",
 		"test:traffic": "node --test tests/traffic*.test.mjs",
-		"test:indexing": "node --test tests/public-indexing.test.mjs"
+		"test:indexing": "node --test tests/public-indexing.test.mjs",
+		"test:features": "npm run build && node --test tests/features.test.mjs"
 	},
 	"type": "module"
 }
