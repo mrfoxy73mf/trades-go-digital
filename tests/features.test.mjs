@@ -3,19 +3,20 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 // Run after npm run build: checks rendered content and the real generated access wrapper.
-test("built Features copy separates live tools from upcoming payments/designs", async () => {
+test("built Features copy separates live tools from upcoming premium designs", async () => {
   const html = await readFile(new URL("../dist/features/index.html", import.meta.url), "utf8");
   const sections = [...html.matchAll(/<section[^>]*data-feature="([^"]+)"[\s\S]*?<\/section>/g)];
   assert.equal(sections.length, 9);
   for (const [, id] of sections) {
     const section = sections.find(s => s[1] === id)[0];
-    assert.equal(section.includes('class="status"'), ["premium-designs", "get-paid"].includes(id), id);
+    assert.equal(section.includes('class="status"'), ["premium-designs"].includes(id), id);
     assert.match(section, /aria-hidden="true"[\s\S]*?<svg/);
   }
   assert.match(html, /5 free designs/);
   assert.match(html, /£9\.99[\s\S]*?£19\.99/);
-  assert.match(html, /PayPal, Stripe, SumUp, Square or bank transfer/);
-  assert.match(html, /Pay buttons will appear once the job is signed off/);
+  assert.match(html, /Take payments through PayPal, Stripe, SumUp, Square or bank transfer/);
+  assert.ok(!html.includes("Planned payment options"));
+  assert.match(html, /Pay buttons appear once the job is signed off/);
   assert.match(html, /CP12, CP1, CP14, EIC, EICR and MEIWC/);
   assert.match(html, /manage company loans/);
   assert.ok(!html.includes('href="tel:'));

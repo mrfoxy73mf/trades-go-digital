@@ -50,7 +50,7 @@ try {
       return{overflow:document.documentElement.scrollWidth>innerWidth+1,cards:document.querySelectorAll('[data-feature]').length,planned:[...document.querySelectorAll('[data-feature]')].filter(el=>el.querySelector('.status')).map(el=>el.dataset.feature),small,contrast:Math.min(...contrast),active:nav.getAttribute('aria-current'),footer:!!document.querySelector('footer a[href="/features"]'),title:document.querySelectorAll('h1').length,errors:[...document.images].filter(img=>!img.complete||!img.naturalWidth).map(img=>img.src)};
     })()`);
     assert.equal(result.overflow,false,`No horizontal overflow at ${width}px`);
-    assert.equal(result.cards,9);assert.deepEqual(result.planned,['premium-designs','get-paid']);
+    assert.equal(result.cards,9);assert.deepEqual(result.planned,['premium-designs']);
     assert.deepEqual(result.small,[],`44px tap targets at ${width}px`);
     assert.ok(result.contrast>=4.5,`Text contrast ${result.contrast}`);
     assert.equal(result.active,'page');assert.equal(result.footer,true);assert.equal(result.title,1);assert.deepEqual(result.errors,[]);
@@ -71,14 +71,14 @@ try {
     }
     console.log(`Passed ${width}px: 9 sections, coming-soon labels, menu/footer, 44px targets, contrast ${result.contrast.toFixed(2)}:1 and no overflow`);
   }
-  await send('Page.navigate',{url});
-  await new Promise(resolve=>setTimeout(resolve,250));
+  const keyboardLoaded=new Promise(resolve=>ws.addEventListener('message',function load({data}){if(JSON.parse(data).method==='Page.loadEventFired'){ws.removeEventListener('message',load);resolve();}}));
+  await send('Page.navigate',{url});await keyboardLoaded;
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
   assert.equal(await evaluate(`document.activeElement.className`),'skip-link');
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
-  assert.equal(await evaluate(`document.activeElement.id`),'main-content');
+  assert.equal(await evaluate(`(async()=>{const deadline=Date.now()+2000;while(document.activeElement.id!=='main-content'&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,20));return document.activeElement.id;})()`),'main-content');
   assert.deepEqual(errors,[]);ws.close();
   console.log('Passed keyboard skip-link focus; desktop and phone screenshots saved.');
 }finally{clearTimeout(timeout);browser.kill();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
