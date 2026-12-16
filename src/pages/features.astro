@@ -97,11 +97,12 @@ const features = [
     z-index: -1;
     pointer-events: none;
     background:
-      linear-gradient(rgba(7,17,31,.35), rgba(7,17,31,.35)),
-      url('/images/tgd-features-background.webp') center / cover no-repeat,
+      linear-gradient(rgba(7,17,31,.3), rgba(7,17,31,.3)),
+      url('/images/tgd-features-background-wide.webp') center bottom / cover no-repeat,
       #07111f;
   }
-  @media (max-width: 760px) {
+  /* Phones and tall screens use the tall version of the picture. */
+  @media (max-width: 760px), (max-aspect-ratio: 4/5) {
     :global(body)::before {
       background:
         linear-gradient(rgba(7,17,31,.25), rgba(7,17,31,.45)),
