@@ -87,21 +87,25 @@ const features = [
   </body>
 </html>
 <style>
-  /* Photo background, darker on the left so the text stays easy to read (same pattern as Pricing and Support). */
-  :global(body) {
+  /* Glowing paperwork icons down both sides of a dark centre. A fixed layer fills the
+     whole screen on every device (no "fixed background" jumps on phones). */
+  :global(body) { background: #07111f; color: #f8fafc; }
+  :global(body)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background:
-      linear-gradient(90deg, rgba(7,17,31,.9) 0%, rgba(7,17,31,.72) 45%, rgba(7,17,31,.5) 100%),
-      url('/images/tgd-features-background.webp') center / cover fixed,
-      radial-gradient(ellipse at top right, #153248, #07111f 68%);
-    background-color: #07111f;
-    color: #f8fafc;
+      linear-gradient(rgba(7,17,31,.35), rgba(7,17,31,.35)),
+      url('/images/tgd-features-background.webp') center / cover no-repeat,
+      #07111f;
   }
-  /* Phones scroll the picture with the page (fixed backgrounds jump on mobile browsers). */
   @media (max-width: 760px) {
-    :global(body) {
+    :global(body)::before {
       background:
-        linear-gradient(180deg, rgba(7,17,31,.82), rgba(7,17,31,.92)),
-        url('/images/tgd-features-background.webp') center top / cover scroll,
+        linear-gradient(rgba(7,17,31,.25), rgba(7,17,31,.45)),
+        url('/images/tgd-features-background.webp') center / cover no-repeat,
         #07111f;
     }
   }
@@ -136,5 +140,5 @@ const features = [
   @media (min-width: 640px) { main { padding-block: 60px; } .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .actions { flex-direction: row; flex-wrap: wrap; } }
   @media (min-width: 1000px) { .features-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .feature { padding: 28px; } .next-step { padding: 32px; } }
   @media (prefers-reduced-motion: reduce) { :global(html) { scroll-behavior: auto; } }
-  @media print { :global(body) { background: #fff; color: #07111f; } .feature, .next-step { background: #fff; box-shadow: none; break-inside: avoid; border-color: #64748b; } h1 span, .feature h2, .feature-copy, .feature-label, .lead, .availability, .next-step h2, .next-step p:not(.eyebrow), .eyebrow { color: #07111f; } .actions { display: none; } }
+  @media print { :global(body) { background: #fff; color: #07111f; } :global(body)::before { display: none; } .feature, .next-step { background: #fff; box-shadow: none; break-inside: avoid; border-color: #64748b; } h1 span, .feature h2, .feature-copy, .feature-label, .lead, .availability, .next-step h2, .next-step p:not(.eyebrow), .eyebrow { color: #07111f; } .actions { display: none; } }
 </style>
