@@ -1,6 +1,9 @@
 ---
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import { getAssistantFeatures } from "../lib/assistant-features.mjs";
+
+const { mate } = getAssistantFeatures();
 
 export const prerender = false;
 ---
@@ -42,6 +45,11 @@ export const prerender = false;
 <article class="product-card featured-product"><span class="product-tag">For sole traders and small trade businesses</span><h3>TGD Trades</h3><p class="product-status">Invite-only beta · 10 founding places</p><p>Manage customers, quotes, jobs, invoices, supplier orders and business records in one connected office.</p><a class="button button-primary" href="/tgd/">Explore TGD Trades</a></article>
 <article class="product-card"><span class="product-tag">For trade businesses with a team</span><h3>Trade Systems</h3><p class="product-status">Coming soon</p><p>Got a team and clients? Trade Systems runs your business: jobs, staff, wages, safety paperwork, tools and supplier paperwork, whatever your trade. Tax made easy is coming in 2027.</p><a class="button button-primary" href="/trade-systems/">Explore Trade Systems</a></article>
 </div>
+<aside class="mate-mention" aria-labelledby="home-mate-title" data-feature="mate">
+  <div class="mate-mention-heading"><h3 id="home-mate-title">MATE, your voice assistant</h3><span class:list={["mate-status", { "mate-status-available": mate.status === "Available now" }]}>{mate.status}</span></div>
+  <p>{mate.home} {mate.homeApproval}</p>
+  <p class="mate-extra">{mate.extra} <a href="/features/#mate">More about MATE <span aria-hidden="true">→</span></a></p>
+</aside>
 <div class="support-strip"><div><h3>Support</h3><p>Help with TGD Trades, and answers about Trade Systems before it launches.</p></div><a class="button button-primary" href="/support-centre/">Visit the Support Centre</a></div>
 </div></section>
 <section class="section solution-section"><div class="container story-copy"><p class="eyebrow">About Trades Go Digital</p><h2>Built from a real business need.</h2><p>Trades Go Digital began with a tradesperson who needed help organising jobs, customers, paperwork and enquiries. A few practical spreadsheets grew into software shaped around everyday work.</p><p>Today, that same approach runs through our business apps: help people spend less time on admin and more time on their business.</p><div class="magic-room"><h2>Let’s find your next step.</h2><p>See our pricing or tell us what your business needs.</p><div class="hero-actions"><a class="button button-primary" href="/pricing/">View pricing</a><a class="button button-secondary" href="/contact/#tgd-enquiry">Talk to us</a></div><p class="terms-note">Read our <a href="/terms-and-conditions/">Terms &amp; Conditions</a> for the details of using our services.</p></div></div></section>
@@ -84,6 +92,16 @@ export const prerender = false;
       #091727;
     border-block: 1px solid rgba(109, 199, 255, 0.14);
   }
+
+  .mate-mention { margin-top: 24px; padding: 24px; border: 1px solid #837044; border-radius: 16px; background: rgba(11,25,43,.84); }
+  .mate-mention-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .mate-mention h3 { margin: 0; color: #f8fafc; font-size: 1.3rem; line-height: 1.35; }
+  .mate-mention p { max-width: 880px; margin: 14px 0 0; color: #c7d8e8; }
+  .mate-mention .mate-extra { color: #b8c9d9; font-size: .92rem; }
+  .mate-extra a { display: inline-block; padding-block: 6px; color: #f0c85a; text-underline-offset: 4px; }
+  .mate-extra a:focus-visible { outline: 3px solid #ffad70; outline-offset: 4px; }
+  .mate-status { padding: 5px 10px; border: 1px solid #ad8d46; border-radius: 999px; color: #ffe2a0; background: #30291a; font-size: .76rem; font-weight: 750; white-space: nowrap; }
+  .mate-status-available { border-color: #479b83; color: #b9f3dc; background: #12372b; }
 
   .products-heading {
     max-width: 780px;
