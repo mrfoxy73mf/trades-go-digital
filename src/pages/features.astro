@@ -13,11 +13,6 @@ const features = [
     icon: "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8M8 17h5",
   },
   {
-    id: "premium-designs", title: "Premium trade designs", label: "MADE FOR YOUR TRADE", comingSoon: true,
-    text: "Designs for plumbing, electrical, gas, building, roofing and more. £9.99 per design, or any 3 for £19.99 with the Multi-trade pack.",
-    icon: "m12 3 9 5-9 5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5",
-  },
-  {
     id: "customer-portal", title: "Customer portal", label: "KEEP CUSTOMERS IN THE LOOP",
     text: "Give your customer one place to see their quotes, invoices and certificates. They can review and sign online from their phone.",
     icon: "M15 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2m18 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
@@ -70,10 +65,9 @@ const features = [
       </section>
       <div class="features-grid" aria-label="TGD Trades features">
         {features.map(feature => (
-          <section class:list={["feature", { "feature-planned": feature.comingSoon }]} aria-labelledby={feature.id} data-feature={feature.id}>
+          <section class="feature" aria-labelledby={feature.id} data-feature={feature.id}>
             <div class="feature-top">
               <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d={feature.icon} /></svg></span>
-              {feature.comingSoon && <span class="status">Coming soon</span>}
             </div>
             <p class="feature-label">{feature.label}</p>
             <h2 id={feature.id}>{feature.title}</h2>
