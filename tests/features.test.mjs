@@ -4,17 +4,18 @@ import test from "node:test";
 import { ASSISTANT_STATUSES, getAssistantFeatures } from "../src/lib/assistant-features.mjs";
 
 // Run after npm run build: checks rendered content and the real generated access wrapper.
-test("built Features copy separates live tools from upcoming premium designs", async () => {
+test("built Features copy separates live tools from upcoming assistants", async () => {
   const html = await readFile(new URL("../dist/features/index.html", import.meta.url), "utf8");
   const sections = [...html.matchAll(/<section[^>]*data-feature="([^"]+)"[\s\S]*?<\/section>/g)];
-  assert.equal(sections.length, 11);
+  assert.equal(sections.length, 10);
   for (const [, id] of sections) {
     const section = sections.find(s => s[1] === id)[0];
-    assert.equal(section.includes('class="status"'), ["premium-designs", "mate", "ai-receptionist"].includes(id), id);
+    assert.equal(section.includes('class="status"'), ["mate", "ai-receptionist"].includes(id), id);
     assert.match(section, /aria-hidden="true"[\s\S]*?<svg/);
   }
   assert.match(html, /5 free designs/);
-  assert.match(html, /£9\.99[\s\S]*?£19\.99/);
+  assert.ok(!html.includes('data-feature="premium-designs"'));
+  assert.ok(!html.includes("£9.99") && !html.includes("£19.99"));
   assert.match(html, /Take payments through PayPal, Stripe, SumUp, Square or bank transfer/);
   assert.ok(!html.includes("Planned payment options"));
   assert.match(html, /Pay buttons appear once the job is signed off/);
