@@ -531,6 +531,21 @@ body.tgd-home-office[data-home-season="christmas"] {
   --season-ink: #ffe5bb;
 }
 
+body.tgd-home-office[data-home-season="christmas"] .tgd-navigation::after,
+body.tgd-home-office[data-home-season="christmas"] .site-footer::before {
+  content: "";
+  display: block;
+  height: clamp(12px, 1.5vw, 20px);
+  background: url('/images/home-christmas-tinsel.webp') center / auto 100% repeat-x;
+  pointer-events: none;
+}
+
+body.tgd-home-office[data-home-season="christmas"] .site-footer::before {
+  width: min(1180px, 100%);
+  margin: 0 auto 10px;
+  border-radius: 3px;
+}
+
 body.tgd-home-office[data-home-season="new-year"] {
   --homepage-artwork: url('/images/home-new-year.webp');
   --season-border: #c29a58;
