@@ -2,8 +2,11 @@
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import { getAssistantFeatures } from "../lib/assistant-features.mjs";
+import { getHomepageSeason } from "../lib/homepage-season.mjs";
 
 const { mate } = getAssistantFeatures();
+const { theme, nextChange } = getHomepageSeason();
+if (nextChange !== null) Astro.response.headers.set("Cache-Control", "no-cache");
 
 export const prerender = false;
 ---
@@ -28,11 +31,13 @@ export const prerender = false;
     <meta property="og:image" content="https://trades-go-digital.co.uk/images/trades-go-digital-logo-stripe.png" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body class="tgd-home-office">
+  <body class="tgd-home-office" data-home-season={theme ?? undefined}>
     <Header />
 
 <main id="main-content" tabindex="-1">
 <section class="hero"><div class="hero-bg" aria-hidden="true"></div><div class="container hero-grid"><div class="hero-copy">
+<p class="season-greeting season-greeting--christmas">Merry Christmas <span>and a Happy New Year</span></p>
+<p class="season-greeting season-greeting--new-year">Happy New Year</p>
 <p class="eyebrow">Business software built around real work</p>
 <h1>Run the work.<br />Keep the business connected.</h1>
 <p class="hero-text">Manage jobs, customers, paperwork and day-to-day admin with TGD Trades or Trade Systems.</p>
@@ -55,6 +60,31 @@ export const prerender = false;
 <section class="section solution-section"><div class="container story-copy"><p class="eyebrow">About Trades Go Digital</p><h2>Built from a real business need.</h2><p>Trades Go Digital began with a tradesperson who needed help organising jobs, customers, paperwork and enquiries. A few practical spreadsheets grew into software shaped around everyday work.</p><p>Today, that same approach runs through our business apps: help people spend less time on admin and more time on their business.</p><div class="magic-room"><h2>Let’s find your next step.</h2><p>See our pricing or tell us what your business needs.</p><div class="hero-actions"><a class="button button-primary" href="/pricing/">View pricing</a><a class="button button-secondary" href="/contact/#tgd-enquiry">Talk to us</a></div><p class="terms-note">Read our <a href="/terms-and-conditions/">Terms &amp; Conditions</a> for the details of using our services.</p></div></div></section>
 </main>
     <Footer clearSurround />
+    <script>
+      import { getHomepageSeason } from "../lib/homepage-season.mjs";
+
+      let updateTimer: number;
+      function refreshSeason() {
+        const now = Date.now();
+        const { theme, nextChange } = getHomepageSeason(now);
+        if (theme) {
+          document.body.dataset.homeSeason = theme;
+        } else {
+          delete document.body.dataset.homeSeason;
+        }
+
+        window.clearTimeout(updateTimer);
+        if (nextChange !== null) {
+          updateTimer = window.setTimeout(refreshSeason, Math.min(nextChange - now, 2_147_483_647));
+        }
+      }
+
+      refreshSeason();
+      window.addEventListener("pageshow", refreshSeason);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") refreshSeason();
+      });
+    </script>
   </body>
 </html>
 
@@ -485,8 +515,39 @@ export const prerender = false;
 </style>
 
 <style is:global>
-body.tgd-home-office{position:relative;isolation:isolate;background:#07111f;color:#07111f}
-body.tgd-home-office::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#07111f40,#07111f40),url('/images/home-office-in-your-pocket.webp') center / cover no-repeat}
+body.tgd-home-office {
+  --homepage-artwork: url('/images/home-office-in-your-pocket-corrected.webp');
+  --homepage-artwork-position: center;
+  position: relative;
+  isolation: isolate;
+  background: #07111f;
+  color: #07111f;
+}
+
+body.tgd-home-office[data-home-season="christmas"] {
+  --homepage-artwork: url('/images/home-christmas.webp');
+  --season-border: #ba8a53;
+  --season-panel: rgba(19, 14, 17, .89);
+  --season-ink: #ffe5bb;
+}
+
+body.tgd-home-office[data-home-season="new-year"] {
+  --homepage-artwork: url('/images/home-new-year.webp');
+  --season-border: #c29a58;
+  --season-panel: rgba(7, 13, 32, .88);
+  --season-ink: #ffe9b3;
+}
+
+body.tgd-home-office::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(#07111f40, #07111f40),
+    var(--homepage-artwork) var(--homepage-artwork-position) / cover no-repeat;
+}
 body.tgd-home-office main .hero,body.tgd-home-office main .section{background:transparent;border:0}
 body.tgd-home-office .hero-bg{display:none}
 body.tgd-home-office .hero-copy,body.tgd-home-office .products-heading,body.tgd-home-office .product-card,body.tgd-home-office .story-section>.container,body.tgd-home-office .solution-section>.container{background:rgba(7,17,31,.55);border:1px solid rgba(240,200,90,.7);border-radius:16px;padding:32px;box-shadow:0 8px 28px #0005;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -507,5 +568,54 @@ body.tgd-home-office main .story-copy p:not(.eyebrow),body.tgd-home-office main 
 body.tgd-home-office main .product-card p.product-status{width:fit-content;flex:0 0 auto}
 body.tgd-home-office main .section{padding:44px 0}
 @media(max-width:760px){body.tgd-home-office .hero-copy,body.tgd-home-office .products-heading,body.tgd-home-office .product-card,body.tgd-home-office .story-section>.container,body.tgd-home-office .solution-section>.container{padding:24px}body.tgd-home-office main .section{padding:28px 0}}
+
+body.tgd-home-office .season-greeting {
+  display: none;
+  width: fit-content;
+  margin: 0 0 1.4rem;
+  padding-bottom: .85rem;
+  border-bottom: 1px solid var(--season-border);
+  color: var(--season-ink);
+  font: 700 clamp(2.1rem, 4.2vw, 3.65rem)/1.05 Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+body.tgd-home-office[data-home-season="christmas"] .season-greeting--christmas,
+body.tgd-home-office[data-home-season="new-year"] .season-greeting--new-year {
+  display: block;
+}
+
+body.tgd-home-office .season-greeting span {
+  display: block;
+  margin-top: .2em;
+  font-size: .57em;
+  font-style: italic;
+  letter-spacing: 0;
+}
+
+body.tgd-home-office[data-home-season] .hero-copy,
+body.tgd-home-office[data-home-season] .products-heading,
+body.tgd-home-office[data-home-season] .product-card,
+body.tgd-home-office[data-home-season] .support-strip,
+body.tgd-home-office[data-home-season] .solution-section > .container {
+  border-color: var(--season-border);
+  background: var(--season-panel);
+}
+
+body.tgd-home-office[data-home-season] .hero-copy {
+  box-shadow: 0 14px 50px #0008;
+}
+
+@media (max-width: 760px) {
+  body.tgd-home-office[data-home-season] {
+    --homepage-artwork-position: right center;
+  }
+
+  body.tgd-home-office[data-home-season] main .hero {
+    padding-top: clamp(115px, 24vh, 218px);
+    padding-bottom: 38px;
+  }
+}
+
 </style>
 
