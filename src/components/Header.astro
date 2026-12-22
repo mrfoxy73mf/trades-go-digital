@@ -1,5 +1,6 @@
 ---
 import SkipLink from "./SkipLink.astro";
+import ChristmasTinsel from "./ChristmasTinsel.astro";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const apps = [
@@ -27,6 +28,7 @@ const active = (href: string) => path === href;
    <a class="navigation-cta" href="/contact/">Get in touch</a>
   </div>
  </nav>
+ <ChristmasTinsel />
 </header>
 <script>
  const header=document.querySelector<HTMLElement>('.tgd-navigation');

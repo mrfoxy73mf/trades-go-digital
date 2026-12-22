@@ -1,4 +1,6 @@
 ---
+import ChristmasTinsel from "./ChristmasTinsel.astro";
+
 interface Props {
 	clearSurround?: boolean;
 }
@@ -25,6 +27,7 @@ const productLinks = [
 ---
 
 <footer class:list={["site-footer", { "footer-clear-surround": clearSurround }]}>
+	<ChristmasTinsel footer />
 	<div class="footer-main">
 		<section class="footer-brand" aria-label="Trades Go Digital">
 			<p>Practical business software for UK tradespeople and growing teams.</p>
