@@ -1,6 +1,7 @@
 ---
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import ChristmasTree from "../components/ChristmasTree.astro";
 import { getAssistantFeatures } from "../lib/assistant-features.mjs";
 import { getHomepageSeason } from "../lib/homepage-season.mjs";
 
@@ -35,7 +36,7 @@ export const prerender = false;
     <Header />
 
 <main id="main-content" tabindex="-1">
-<section class="hero"><div class="hero-bg" aria-hidden="true"></div><div class="container hero-grid"><div class="hero-copy">
+<section class="hero"><div class="hero-bg" aria-hidden="true"></div><div class="container hero-grid"><ChristmasTree /><div class="hero-copy">
 <p class="season-greeting season-greeting--christmas">Merry Christmas <span>and a Happy New Year</span></p>
 <p class="season-greeting season-greeting--new-year">Happy New Year</p>
 <p class="eyebrow">Business software built around real work</p>
@@ -581,6 +582,19 @@ body.tgd-home-office[data-home-season] .hero-copy {
   box-shadow: 0 14px 50px #0008;
 }
 
+body.tgd-home-office[data-home-season="christmas"] .hero-grid {
+  width: min(1480px, calc(100% - 32px));
+  grid-template-columns: minmax(0, 360px) minmax(0, 600px);
+  gap: clamp(24px, 3vw, 52px);
+}
+
+@media (min-width: 761px) and (max-width: 1080px) {
+  body.tgd-home-office[data-home-season="christmas"] .hero-grid {
+    grid-template-columns: minmax(0, 28%) minmax(0, 1fr);
+  }
+}
+
+
 @media (max-width: 760px) {
   body.tgd-home-office[data-home-season] {
     --homepage-artwork-position: right center;
@@ -589,6 +603,15 @@ body.tgd-home-office[data-home-season] .hero-copy {
   body.tgd-home-office[data-home-season] main .hero {
     padding-top: clamp(115px, 24vh, 218px);
     padding-bottom: 38px;
+  }
+
+  body.tgd-home-office[data-home-season="christmas"] main .hero {
+    padding-top: 24px;
+  }
+
+  body.tgd-home-office[data-home-season="christmas"] .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 }
 
