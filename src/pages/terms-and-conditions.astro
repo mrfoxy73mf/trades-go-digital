@@ -110,8 +110,8 @@ const policies = [
 
 			<section class="policy-list" aria-label="Legal and policy dropdowns">
 				{
-					policies.map((policy, index) => (
-						<details id={policy.title === "Privacy Notice" ? "privacy-notice" : undefined} class="policy-item" open={index === 0}>
+					policies.map((policy) => (
+						<details id={policy.title === "Privacy Notice" ? "privacy-notice" : undefined} class="policy-item">
 							<summary>
 								<span>{policy.title}</span>
 								<span class="summary-icon" aria-hidden="true">&gt;</span>
